@@ -8,7 +8,7 @@
     <ul class="block">
         <li>
             是由my97开发的, 目前为止发现的功能最完善稳定的日期控件 使用手册:
-            <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/integrated/http:/www.my97.net/demo/index.htm" target="_blank">在线版</a>
+            <a href="http://www.my97.net/demo/index.htm" target="_blank">在线版</a>
             <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/wDate.zip">离线版</a>
         </li>
         <li>虽然, wDate 需要商业许可, 但是您可以通过基于 OF 的系统来免费使用该控件</li>

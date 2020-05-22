@@ -26,7 +26,7 @@ class&nbsp;demo&nbsp;extends&nbsp;L&nbsp;{
     </div>
     <h2 class="bottomBorder arguement">
         XSS 详细描述
-        <span class="fontSize"><a href="helpManual-http:-www.freebuf.com-articles-web-9977" target="_blank">原文地址</a></span>
+        <span class="fontSize"><a href="http://www.freebuf.com/articles/web/9977.html" target="_blank">原文地址</a></span>
     </h2>
     <div class="block">
         <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/helpManual/xssFilter_dom.png" style="width: 100%;">

@@ -7,7 +7,7 @@
     </h2>
     <div class="block">
         zTree 是一个依靠 jQuery 实现的多功能 &quot;树插件&quot;,
-        手册 <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/integrated/http:/www.treejs.cn/v3/main.php" target="_blank">在线版</a> <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/zTree.zip">离线版</a>
+        手册 <a href="http://www.treejs.cn/v3/main.php" target="_blank">在线版</a> <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/zTree.zip">离线版</a>
     </div>
     <h2 class="bottomBorder">
         集成演示

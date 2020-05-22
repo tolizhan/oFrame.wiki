@@ -9,8 +9,8 @@
         <li>
             良心UI 出品, 兼容 IE6+ 的 bootstrap v3, 使用手册:
             <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/bsui.zip">离线版</a>
-            <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/integrated/http:/www.eb8.me/" target="_blank">在线版</a>
-            <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/integrated/http:/v3.bootcss.com/" target="_blank">官方版</a>
+            <a href="http://www.eb8.me/" target="_blank">在线版</a>
+            <a href="http://v3.bootcss.com/" target="_blank">官方版</a>
         </li>
         <li>
             通过框架配置

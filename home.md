@@ -7,12 +7,12 @@
     </h2>
     <ul class="block">
         <li>
-            <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/gettingStarted/https:/github.com/tolizhan/oFrame/" target="_blank">
+            <a href="https://github.com/tolizhan/oFrame/" target="_blank">
                 <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/preface_download.png" style="margin-bottom: -5px;">
                 orange-framework
             </a>
             是模块化易迁移易分布的轻量级php框架, 简称 OF,
-            <a target="_blank" href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/gettingStarted/https:/github.com/tolizhan/oFrame/blob/master/changelog.txt">变更日志</a>
+            <a target="_blank" href="https://github.com/tolizhan/oFrame/blob/master/changelog.txt">变更日志</a>
             <br>
             <ul class="block">
                 <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/solution.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~7.x</a></li>

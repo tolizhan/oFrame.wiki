@@ -7,7 +7,7 @@
     </h2>
     <div class="block">
         这个是百度开发的图表描绘工具,支持IE6+浏览器,框架集成了非地图全版本,
-        手册 <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/integrated/http:/echarts.baidu.com/echarts2/" target="_blank">在线版</a> <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/echarts.zip">离线版</a>
+        手册 <a href="http://echarts.baidu.com/echarts2/" target="_blank">在线版</a> <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/echarts.zip">离线版</a>
     </div>
     <h2 class="bottomBorder">
         集成演示

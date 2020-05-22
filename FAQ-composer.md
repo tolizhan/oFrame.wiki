@@ -80,7 +80,7 @@ echo&nbsp;get_class(new&nbsp;Monolog\Logger(&#039;name&#039;));&nbsp;&nbsp;&nbsp
     </div>
     <h2 class="bottomBorder arguement">
         Composer的介绍
-        <span class="fontSize"><a href="FAQ-https:-www.cnblogs.com-52fhy-p-5246013" target="_blank">原文地址</a></span>
+        <span class="fontSize"><a href="https://www.cnblogs.com/52fhy/p/5246013.html" target="_blank">原文地址</a></span>
     </h2>
     <div class="block">
         <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/FAQ/composer_use.png" style="width: 100%;">
