@@ -1,88 +1,129 @@
-﻿<ul title="OF 框架">
-    <li>
-        <span>入门指引</span>
-        <ul>
-            <li><a href="gettingStarted-preface"><span>序言</span><span>轻量级核心开发框架</span></a></li>
-            <li><a href="gettingStarted-deploy"><span>部署说明</span><span>框架部署及简单介绍</span></a></li>
-            <li><a href="gettingStarted-introduction"><span>入门演示</span><span>正式部署后的演示实例</span></a></li>
-            <li><a href="gettingStarted-config"><span>配置文件</span><span>配置参数的写法和定义规则</span></a></li>
-            <li><a href="gettingStarted-Lphp"><span>php L类</span><span>是框架辅助类</span></a></li>
-            <li><a href="gettingStarted-L.js"><span>js L对象</span><span>是js端封装包</span></a></li>
-            <li><a href="gettingStarted-pageTable"><span>分页列表</span><span>服务端常用方法之一</span></a></li>
-            <li><a href="gettingStarted-language"><span>多语言包</span><span>通过对接加载不同语言</span></a></li>
-            <li><a href="gettingStarted-demo"><span>综合演示</span><span>了解程序开发流程</span></a></li>
-        </ul>
-    </li>
-    <li>
-        <span>疑难解答</span>
-        <ul>
-            <li><a href="FAQ-issue"><span>部署时会遇到的那些常见问题</span><span>简单却容易忽视</span></a></li>
-            <li><a href="FAQ-management"><span>框架内置有哪些管理界面</span><span>生产模式进入界面需用 __OF_DEBUG__</span></a></li>
-            <li><a href="FAQ-architect"><span>如何定制不同的架构模式</span><span>通过配置入口文件中调度方法的参数即可</span></a></li>
-            <li><a href="FAQ-namespace"><span>如何面向命名空间开发</span><span>of_xx 类可以按照命名空间方式调用</span></a></li>
-            <li><a href="FAQ-ofDebug"><span>如何设置不同的部署模式</span><span>通过_of.debug设置 开发,测试,生产 模式</span></a></li>
-            <li><a href="FAQ-control"><span>为什么控制层类文件要返回true</span><span>这是防止非法访问的方法之一</span></a></li>
-            <li><a href="helpManual-xssFilter"><span>为什么传到视图层的变量会被编码</span><span>这是因为 XSS 安全防范的原因</span></a></li>
-            <li><a href="FAQ-sqlBuilder"><span>为什么框架没有SQL构造器</span><span>因常规方案牺牲了性能又未很好解决问题</span></a></li>
-            <li><a href="helpManual-sso"><span>如何快速开发用户及权限管理功能</span><span>单点登录(SSO)模块因此而存在</span></a></li>
-            <li><a href="FAQ-baseExtends"><span>怎么在系统的基础上扩展底层功能</span><span>三点: 扩展开发, 预先加载, 底层钩子</span></a></li>
-            <li><a href="FAQ-composer"><span>怎么使用 Composer 依赖管理工具</span><span>框架已集成, 默认关闭状态</span></a></li>
-        </ul>
-    </li>
-    <li>
-        <span>组件使用</span>
-        <ul>
-            <li><a href="components-common"><span>常用方法</span><span>一些经常使用的功能</span></a></li>
-            <li><a href="components-hParse"><span>HTML解析</span><span>使php可以用jQuery方式来操作html字符串</span></a></li>
-            <li><a href="components-csv"><span>CSV 操作</span><span>对csv生成及解析的封装</span></a></li>
-            <li><a href="components-kv"><span>Key-Value</span><span>K-V 数据存储</span></a></li>
-            <li><a href="components-mq"><span>消息队列</span><span>消息队列封装</span></a></li>
-            <li><a href="components-timer"><span>计划任务</span><span>定时异步执行函数</span></a></li>
-            <li><a href="components-disk"><span>磁盘封装</span><span>关于磁盘操作的方法</span></a></li>
-            <li><a href="components-net"><span>网络封装</span><span>关于网络通信的方法</span></a></li>
-            <li><a href="components-str"><span>文本封装</span><span>关于字符串的操作方法</span></a></li>
-            <li><a href="components-data"><span>数据封装</span><span>关于数据结构的操作方法</span></a></li>
-        </ul>
-    </li>
-    <li>
-        <span>集成插件</span>
-        <ul>
-            <li><a href="integrated-structure"><span>了解插件</span><span>集成了一些实用的第三方工具</span></a></li>
-            <li><a href="integrated-phpAddin"><span>PHP插件</span><span>PHP调用的第三方工具</span></a></li>
-            <li><a href="integrated-bsui"><span>UI 集成</span><span>兼容 IE6+ 的 bootstrap v3</span></a></li>
-            <li><a href="integrated-echarts"><span>图表插件</span><span>echarts</span></a></li>
-            <li><a href="integrated-wDate"><span>日期插件</span><span>wDate</span></a></li>
-            <li><a href="integrated-zTree"><span>树形插件</span><span>zTree</span></a></li>
-            <li><a href="integrated-oUpload"><span>上传插件</span><span>oUpload</span></a></li>
-            <li><a href="integrated-oFill"><span>数据填充</span><span>oFill</span></a></li>
-            <li><a href="integrated-ofPlayer"><span>播放器</span><span>ofplayer</span></a></li>
-            <li><a href="integrated-oEditor"><span>富文本</span><span>oEdit</span></a></li>
-            <li><a href="integrated-tip"><span>操作提示</span><span>tip</span></a></li>
-            <li><a href="integrated-oDialogDiv"><span>弹出层</span><span>oDialogDiv</span></a></li>
-            <li><a href="integrated-oFileManager"><span>磁盘管理</span><span>oFileManager</span></a></li>
-        </ul>
-    </li>
-    <li>
-        <span>扩展开发</span>
-        <ul>
-            <li><a href="extension-structure"><span>了解扩展</span><span>了解扩展功能,定义及注意事项</span></a></li>
-            <li><a href="extension-deploy"><span>语法规范</span><span>开发扩展的完整流程</span></a></li>
-            <li><a href="extension-function"><span>内置方法</span><span>仅类对象可调的内置方法</span></a></li>
-        </ul>
-    </li>
-    <li>
-        <span>开发手册</span>
-        <ul>
-            <li><a href="helpManual-xssFilter"><span>XSS 防御</span><span>关于 XSS 安全说明</span></a></li>
-            <li><a href="helpManual-sso"><span>单点登录</span><span>集用户和权限管理的用户中心</span></a></li>
-            <li><a href="helpManual-tool"><span>工具封装</span><span>提供测试探针等方法</span></a></li>
-            <li><a href="helpManual-htmlTpl"><span>模板引擎</span><span>以html规范开发的编译引擎</span></a></li>
-            <li><a href="helpManual-error"><span>错误日志</span><span>记录php,js,sql详细的错误信息</span></a></li>
-            <li><a href="helpManual-session"><span>框架会话</span><span>重写系统的session</span></a></li>
-            <li><a href="helpManual-mysqlUpdate"><span>数据库升级</span><span>提供mysql数据和结构的备份恢复</span></a></li>
-            <li><a href="helpManual-controller"><span>控制层核心</span><span>框架核心之一</span></a></li>
-            <li><a href="helpManual-views"><span>视图层核心</span><span>框架核心之一</span></a></li>
-            <li><a href="helpManual-dbLink"><span>数据库连接</span><span>提供数据库访问接口</span></a></li>
-        </ul>
-    </li>
-</ul>
+﻿<div class="title">
+    <h1>序言</h1>
+</div>
+<div class="content">
+    <h2 class="bottomBorder">
+        orange-framework 是什么
+    </h2>
+    <ul class="block">
+        <li>
+            <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/gettingStarted/https:/github.com/tolizhan/oFrame/" target="_blank">
+                <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/preface_download.png" style="margin-bottom: -5px;">
+                orange-framework
+            </a>
+            是模块化易迁移易分布的轻量级php框架, 简称 OF,
+            <a target="_blank" href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/gettingStarted/https:/github.com/tolizhan/oFrame/blob/master/changelog.txt">变更日志</a>
+            <br>
+            <ul class="block">
+                <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/solution.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~7.x</a></li>
+                <li>它基于MVCS, 同时<a href="FAQ-architect">支持多种架构模式</a></li>
+                <li>它拥有简洁的<a href="helpManual-controller#work">开发方式</a>, 巧思的<a href="helpManual-htmlTpl">模板引擎</a></li>
+                <li>它支持原生的<a href="components-timer">并发操作</a>, 分布式<a href="components-mq">消息队列</a></li>
+                <li>它包含完整的<a href="helpManual-error">错误日志</a>, 丰富的<a href="FAQ-baseExtends">开发接口</a></li>
+                <li>它的思想是易部署, 易分布, 易迁移</li>
+            </ul>
+        </li>
+    </ul>
+    <h2 id="structure" class="bottomBorder">
+        目录结构
+    </h2>
+    <ul class="block">
+        <li>
+            <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/preface_structure.png">
+        </li>
+    </ul>
+    <h2 id="note" class="bottomBorder">
+        规范注意
+    </h2>
+    <div class="block">
+        <ol>
+            <li>所有目录都是绝对路径写法,并且仅以&quot;/&quot;做分隔符,根目录为&quot;&quot;,如:/xx/xx/index.php</li>
+            <li>在开发状态下,将config.php中debug改为true</li>
+            <li>命名(包括文件)要使用驼峰(camelCase)写法,只能包含数字和字母,<font color="red">特殊时使用&quot;_&quot;</font></li>
+            <li>按文件路径定义的命名空间和类名调用时会自动加载, &quot;_&quot;做类名分隔符, 如: 类名 demo_test_user 或 \demo\test_user 的路径为 /demo/test/user.php</li>
+            <li>
+                三种统一的数据结构
+                <a href="helpManual-controller#callFunc">框架回调结构</a>
+                <a href="helpManual-error#customError">框架错误结构</a>
+                <a href="helpManual-tool#check">接口响应结构</a>
+            </li>
+        </ol>
+    </div>
+    <h2 class="bottomBorder">
+        全局常量
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement">
+                ROOT_DIR
+            </div>
+            站点的磁盘根目录
+        </li>
+        <li>
+            <div class="arguement">
+                ROOT_URL
+            </div>
+            站点的网络根目录
+        </li>
+        <li>
+            <div class="arguement">
+                OF_DIR
+            </div>
+            框架的磁盘根目录
+        </li>
+        <li>
+            <div class="arguement">
+                OF_URL
+            </div>
+            框架的网络根目录
+        </li>
+        <li>
+            <div class="arguement">
+                OF_DATA
+            </div>
+            框架的可写文件夹
+        </li>
+        <li>
+            <div class="arguement">
+                OF_DEBUG
+            </div>
+            是否处于调试状态, true=开发环境, null=测试环境, false=生产环境
+        </li>
+        <li>
+            <div class="arguement">
+                OF_VERSION
+            </div>
+            框架版本号, 最高一位主版本号 + 若干位发布版本号
+        </li>
+    </ul>
+    <h2 class="bottomBorder">
+        作者与贡献者
+    </h2>
+    <ul class="block">
+        <li>Edgar tolizhan@gmail.com</li>
+    </ul>
+    <h2 class="bottomBorder">
+        许可协议
+    </h2>
+    <div class="block">
+The MIT License (MIT)<br>
+Copyright (c) 2015 - 2020, orange-framework (http://phpof.net/)<br><br>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br><br>
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.<br><br>
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.<br><br>
+
+以下为中文译文：<br>
+MIT 开源许可协议<br><br>
+
+版权所有 (c) 2015 - 2020, orange-framework (http://phpof.net/)<br><br>
+
+特此向任何得到本软件副本或相关文档的人授权：被授权人有权使用、复制、修改、合并、出版、发布、散布、再授权和/或贩售软件及软件的副本，及授予被供应人同等权利，只需服从以下义务：<br><br>
+
+在软件和软件的所有副本中都必须包含以上版权声明和本许可声明。<br><br>
+
+该软件是&quot;按原样&quot;提供的，没有任何形式的明示或暗示，包括但不限于为特定目的和不侵权的适销性和适用性的保证担保。在任何情况下，作者或版权持有人，都无权要求任何索赔，或有关损害赔偿的其他责任。无论在本软件的使用上或其他买卖交易中，是否涉及合同，侵权或其他行为。
+    </div>
+</div>
