@@ -34,15 +34,15 @@
             紧跟html注释标签后的字符串,用来区分脚本注释与普通注释,如:&lt;!--<font color="red">&lt;?</font> 这里写一些php脚本 <font color="red">?&gt;</font>--&gt;
             <pre>
 <font color="red">#模版代码</font>
-&lt;!-- html标签注释 --&gt;
+&lt;!--&nbsp;html标签注释&nbsp;--&gt;
 &lt;!--&lt;?
-echo &#039;执行php代码, 与结束符同行的字符串会被删除&#039;;
+echo&nbsp;&#039;执行php代码,&nbsp;与结束符同行的字符串会被删除&#039;;
 ?&gt;--&gt;abc
 def
 
 <font color="red">#解析效果</font>
-&lt;!-- html标签注释 --&gt;
-执行php代码, 与结束符同行的字符串会被删除
+&lt;!--&nbsp;html标签注释&nbsp;--&gt;
+执行php代码,&nbsp;与结束符同行的字符串会被删除
 def</pre>
         </li>
         <li>
@@ -52,18 +52,18 @@ def</pre>
 <font color="red">#模版代码</font>
 &lt;!--&lt;?
 //定义变量
-$str = &#039;bcd&#039;;
+$str&nbsp;=&nbsp;&#039;bcd&#039;;
 ?&gt;--&gt;
-&lt;input value=&quot;自动补全 echo&quot; _value=&quot;$str&quot;&gt;
-&lt;input value=&quot;复杂的语法方式&quot; _value=&quot;echo $str;&quot;&gt;
-&lt;input value=&quot;引号切换使用技巧&quot; _value=&#039;&quot;a{$str}e&quot;&#039;&gt;
-&lt;input _=&#039;&quot;abcde=\&quot;无属性的将会直至输出: {$str}\&quot;&quot;&#039;&gt;
+&lt;input&nbsp;value=&quot;自动补全&nbsp;echo&quot;&nbsp;_value=&quot;$str&quot;&gt;
+&lt;input&nbsp;value=&quot;复杂的语法方式&quot;&nbsp;_value=&quot;echo&nbsp;$str;&quot;&gt;
+&lt;input&nbsp;value=&quot;引号切换使用技巧&quot;&nbsp;_value=&#039;&quot;a{$str}e&quot;&#039;&gt;
+&lt;input&nbsp;_=&#039;&quot;abcde=\&quot;无属性的将会直至输出:&nbsp;{$str}\&quot;&quot;&#039;&gt;
 
 <font color="red">#解析效果</font>
-&lt;input value=&quot;bcd&quot;&gt;
-&lt;input value=&quot;bcd&quot;&gt;
-&lt;input value=&#039;abcde&#039;&gt;
-&lt;input abcde=&#039;无属性的将会直至输出: bcd&#039;&gt;</pre>
+&lt;input&nbsp;value=&quot;bcd&quot;&gt;
+&lt;input&nbsp;value=&quot;bcd&quot;&gt;
+&lt;input&nbsp;value=&#039;abcde&#039;&gt;
+&lt;input&nbsp;abcde=&#039;无属性的将会直至输出:&nbsp;bcd&#039;&gt;</pre>
         </li>
         <li>
             <div class="arguement bottomBorder">功能前缀<span>_of.htmlTpl.funcPre</span></div>
@@ -72,34 +72,34 @@ $str = &#039;bcd&#039;;
 <font color="red">#模版代码</font>
 &lt;!--&lt;?
 //定义变量
-$str = &#039;bcd&#039;;
+$str&nbsp;=&nbsp;&#039;bcd&#039;;
 ?&gt;--&gt;
 &lt;div&gt;
-    &lt;span abc=&quot;替换标签内容&quot; __html=&quot;$str&quot;&gt;
-        &lt;span&gt;1&lt;/span&gt;
-        &lt;span&gt;2&lt;/span&gt;
-    &lt;/span&gt;
-    &lt;span abc=&quot;无值删除自身及子标签&quot; __del&gt;
-        &lt;span&gt;1&lt;/span&gt;
-        &lt;span&gt;2&lt;/span&gt;
-    &lt;/span&gt;
-    &lt;ul abc=&quot;有值删除属性&quot; def=&quot;多属性用空格&quot; __del=&quot;abc def&quot;&gt;
-        &lt;li&gt;1&lt;/li&gt;
-        &lt;li&gt;2&lt;/li&gt;
-    &lt;/ul&gt;
-    &lt;ul abc=&quot;操作 <font color="red">$__del</font> 真假动态显隐标签&quot; __del=&quot;$__del=&#039;&#039;&quot;&gt;
-        &lt;li&gt;1&lt;/li&gt;
-        &lt;li&gt;2&lt;/li&gt;
-    &lt;/ul&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;abc=&quot;替换标签内容&quot;&nbsp;__html=&quot;$str&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&gt;1&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&gt;2&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;abc=&quot;无值删除自身及子标签&quot;&nbsp;__del&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&gt;1&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&gt;2&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul&nbsp;abc=&quot;有值删除属性&quot;&nbsp;def=&quot;多属性用空格&quot;&nbsp;__del=&quot;abc&nbsp;def&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;1&lt;/li&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;2&lt;/li&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul&nbsp;abc=&quot;操作&nbsp;<font color="red">$__del</font>&nbsp;真假动态显隐标签&quot;&nbsp;__del=&quot;$__del=&#039;&#039;&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;1&lt;/li&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;2&lt;/li&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;
 &lt;/div&gt;
 
 <font color="red">#解析效果</font>
 &lt;div&gt;
-    &lt;span abc=&quot;替换标签内容&quot;&gt;bcd&lt;/span&gt;
-    &lt;ul&gt;
-        &lt;li&gt;1&lt;/li&gt;
-        &lt;li&gt;2&lt;/li&gt;
-    &lt;/ul&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;abc=&quot;替换标签内容&quot;&gt;bcd&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;1&lt;/li&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;2&lt;/li&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;
 &lt;/div&gt;</pre>
         </li>
         <li>
@@ -235,51 +235,51 @@ for($i = 1; $i &lt; 6; ++$i) {
         现在通过这个 htmlLoad 可以解决这个问题 <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/htmlLoad.zip">下载源码</a><br>
         <pre>
 /**
- * 描述 : 使 js 可以实现 include 功能
- *      示例 &lt;script src=&quot;tool.js&quot; include=&quot;head.html&quot;&gt;&lt;/script&gt;
- *      src 定位到该脚本, include 是相对该脚本路径的.html文件
- * 注明 :
- *      建议本脚本仅做UI开发使用
- *      为了方便后端语言整合, 不要使用在js中
- *      <font color="red">chrome 浏览器本地调试时, 需带上 --allow-file-access-from-files 启动参数</font>
- *      <font color="red">firefox 浏览器本地调试时, 访问&quot;about:config&quot; 将 security.fileuri.strict_origin_policy 改为 false</font>
- */
-&lt;!doctype html&gt;
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;使&nbsp;js&nbsp;可以实现&nbsp;include&nbsp;功能
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;示例&nbsp;&lt;script&nbsp;src=&quot;tool.js&quot;&nbsp;include=&quot;head.html&quot;&gt;&lt;/script&gt;
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;src&nbsp;定位到该脚本,&nbsp;include&nbsp;是相对该脚本路径的.html文件
+&nbsp;*&nbsp;注明&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;建议本脚本仅做UI开发使用
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;为了方便后端语言整合,&nbsp;不要使用在js中
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">chrome 浏览器本地调试时, 需带上 --allow-file-access-from-files 启动参数</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">firefox 浏览器本地调试时, 访问&quot;about:config&quot; 将 security.fileuri.strict_origin_policy 改为 false</font>
+&nbsp;*/
+&lt;!doctype&nbsp;html&gt;
 &lt;html&gt;
 &lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;title&gt;js include 演示&lt;/title&gt;
-    &lt;script src=&quot;code/load.js&quot; include=&quot;../head.html&quot;&gt;<font color="red">此处include为相对code的路径</font>&lt;/script&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta&nbsp;charset=&quot;UTF-8&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;js&nbsp;include&nbsp;演示&lt;/title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;script&nbsp;src=&quot;code/load.js&quot;&nbsp;include=&quot;../head.html&quot;&gt;<font color="red">此处include为相对code的路径</font>&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
-    &lt;script&gt;alert(&#039;主体展示&#039;)&lt;/script&gt;
-    主体内容
-    &lt;script&gt;L.open(&#039;tip&#039;)(&#039;<font color="red">静态页面调用框架集成插件演示成功</font>&#039;, false);&lt;/script&gt;
-    &lt;script src=&quot;code/load.js&quot; include=&quot;../foot.html&quot;&gt;&lt;/script&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;script&gt;alert(&#039;主体展示&#039;)&lt;/script&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;主体内容
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;script&gt;L.open(&#039;tip&#039;)(&#039;<font color="red">静态页面调用框架集成插件演示成功</font>&#039;,&nbsp;false);&lt;/script&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;script&nbsp;src=&quot;code/load.js&quot;&nbsp;include=&quot;../foot.html&quot;&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre>
     如果需要静态页面中调用 of 中封装好的js插件时, 只需要在一个共用文件中加如下代码即可
     <pre>
-&lt;script __del&gt;
+&lt;script&nbsp;__del&gt;
 /**
- * 描述 : 本地可调用 of 框架中的js扩展
- * 注明 : <font color="red">需要放在 htmlLoad 的加载文件中, 如上例中的&quot;head.html&quot;中</font>
- */
-+function () {
-    //当前文件, htmlLoad 自动填充不要修改
-    var src = &quot;&quot;;
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;本地可调用&nbsp;of&nbsp;框架中的js扩展
+&nbsp;*&nbsp;注明&nbsp;:&nbsp;<font color="red">需要放在 htmlLoad 的加载文件中, 如上例中的&quot;head.html&quot;中</font>
+&nbsp;*/
++function&nbsp;()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//当前文件,&nbsp;htmlLoad&nbsp;自动填充不要修改
+&nbsp;&nbsp;&nbsp;&nbsp;var&nbsp;src&nbsp;=&nbsp;&quot;&quot;;
 
-    //配置系统根目录
-    window.ROOT_URL = src + &quot;../..&quot;;
-    //配置框架根目录
-    window.OF_URL   = ROOT_URL + &quot;/include/of&quot;;
-    //配置视图根目录
-    window.VIEW_URL = ROOT_URL + &quot;/view&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//配置系统根目录
+&nbsp;&nbsp;&nbsp;&nbsp;window.ROOT_URL&nbsp;=&nbsp;src&nbsp;+&nbsp;&quot;../..&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//配置框架根目录
+&nbsp;&nbsp;&nbsp;&nbsp;window.OF_URL&nbsp;&nbsp;&nbsp;=&nbsp;ROOT_URL&nbsp;+&nbsp;&quot;/include/of&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//配置视图根目录
+&nbsp;&nbsp;&nbsp;&nbsp;window.VIEW_URL&nbsp;=&nbsp;ROOT_URL&nbsp;+&nbsp;&quot;/view&quot;;
 
-    //加载jquery
-    document.write(&#039;&lt;script src&#039; + &#039;=&quot;&#039; + OF_URL + &#039;/att/link/jquery.js&quot;&gt;&lt;/&#039; + &#039;script&gt;&#039;);
-    //加载L.js addin属性以项目为根目录可指定js集成插件位置
-    document.write(&#039;&lt;script src&#039; + &#039;=&quot;&#039; + OF_URL + &#039;/att/link/L.js&quot; addin=&quot;&quot;&gt;&lt;/&#039; + &#039;script&gt;&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;//加载jquery
+&nbsp;&nbsp;&nbsp;&nbsp;document.write(&#039;&lt;script&nbsp;src&#039;&nbsp;+&nbsp;&#039;=&quot;&#039;&nbsp;+&nbsp;OF_URL&nbsp;+&nbsp;&#039;/att/link/jquery.js&quot;&gt;&lt;/&#039;&nbsp;+&nbsp;&#039;script&gt;&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;//加载L.js&nbsp;addin属性以项目为根目录可指定js集成插件位置
+&nbsp;&nbsp;&nbsp;&nbsp;document.write(&#039;&lt;script&nbsp;src&#039;&nbsp;+&nbsp;&#039;=&quot;&#039;&nbsp;+&nbsp;OF_URL&nbsp;+&nbsp;&#039;/att/link/L.js&quot;&nbsp;addin=&quot;&quot;&gt;&lt;/&#039;&nbsp;+&nbsp;&#039;script&gt;&#039;);
 }();
 &lt;/script&gt;</pre>
     </div>

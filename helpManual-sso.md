@@ -15,15 +15,15 @@
             <li>四个功能可以如上图在对应的角色中用json和RegEx来自定义权限范围,其中&quot;name&quot;为分页中的数据键,还包含如下信息</li>
         </ol>
         <pre class="block">
-用户 : 用户ID(id) 帐号(name) 昵称(nike) 标签(lable)
-域名 : 域名ID(id) 帐号(name) 简称(note)
-角色 : 角色ID(id) 键值(name) 名称(lable)
-权限 : 权限ID(id) 键值(name) 名称(lable)
+用户&nbsp;:&nbsp;用户ID(id)&nbsp;帐号(name)&nbsp;昵称(nike)&nbsp;标签(lable)
+域名&nbsp;:&nbsp;域名ID(id)&nbsp;帐号(name)&nbsp;简称(note)
+角色&nbsp;:&nbsp;角色ID(id)&nbsp;键值(name)&nbsp;名称(lable)
+权限&nbsp;:&nbsp;权限ID(id)&nbsp;键值(name)&nbsp;名称(lable)
 
-权限演示 :
+权限演示&nbsp;:
 {
-    &quot;packMod&quot; : {&quot;range&quot;:[{&quot;name&quot;:&quot;/^oa/&quot;, &quot;lable&quot;:&quot;/^oa/&quot;}]},    //只能编辑键值为&quot;oa&quot;开头 <font color="red">并且</font> 名称为&quot;oa&quot;开头 的角色
-    &quot;funcMod&quot; : {&quot;range&quot;:[{&quot;name&quot;:&quot;/^oa/&quot;}, {&quot;name&quot;:&quot;/^oa/&quot;}]}    //只能编辑键值为&quot;oa&quot;开头 <font color="red">或者</font> 名称为&quot;oa&quot;开头 的角色
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;packMod&quot;&nbsp;:&nbsp;{&quot;range&quot;:[{&quot;name&quot;:&quot;/^oa/&quot;,&nbsp;&quot;lable&quot;:&quot;/^oa/&quot;}]},&nbsp;&nbsp;&nbsp;&nbsp;//只能编辑键值为&quot;oa&quot;开头&nbsp;<font color="red">并且</font>&nbsp;名称为&quot;oa&quot;开头&nbsp;的角色
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;funcMod&quot;&nbsp;:&nbsp;{&quot;range&quot;:[{&quot;name&quot;:&quot;/^oa/&quot;},&nbsp;{&quot;name&quot;:&quot;/^oa/&quot;}]}&nbsp;&nbsp;&nbsp;&nbsp;//只能编辑键值为&quot;oa&quot;开头&nbsp;<font color="red">或者</font>&nbsp;名称为&quot;oa&quot;开头&nbsp;的角色
 }
 </pre>
     </div>
@@ -35,12 +35,12 @@
         </ol>
         <pre>
 &lt;?php
-if( $temp = of_base_sso_tool::check(true) ) {
-    echo &#039;登录帐号: &#039;, $temp, &quot;&lt;br&gt;\n&quot;;
-    echo &#039;拥有权限: &#039;, of_base_sso_tool::role(&#039;test&#039;) ? &#039;有权&#039; : &#039;无权&#039;, &quot;&lt;br&gt;\n&quot;;
-    //echo &#039;后台退出: &#039;, of_base_sso_tool::logout();
-} else {                                                                                                            //未登录
-    echo &#039;后台登录: &#039;, of_base_sso_tool::login(array(&#039;user&#039; =&gt; &#039;admin&#039;, &#039;pwd&#039; =&gt; &#039;123456&#039;));                        //登录帐号
+if(&nbsp;$temp&nbsp;=&nbsp;of_base_sso_tool::check(true)&nbsp;)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;登录帐号:&nbsp;&#039;,&nbsp;$temp,&nbsp;&quot;&lt;br&gt;\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;拥有权限:&nbsp;&#039;,&nbsp;of_base_sso_tool::role(&#039;test&#039;)&nbsp;?&nbsp;&#039;有权&#039;&nbsp;:&nbsp;&#039;无权&#039;,&nbsp;&quot;&lt;br&gt;\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//echo&nbsp;&#039;后台退出:&nbsp;&#039;,&nbsp;of_base_sso_tool::logout();
+}&nbsp;else&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//未登录
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;后台登录:&nbsp;&#039;,&nbsp;of_base_sso_tool::login(array(&#039;user&#039;&nbsp;=&gt;&nbsp;&#039;admin&#039;,&nbsp;&#039;pwd&#039;&nbsp;=&gt;&nbsp;&#039;123456&#039;));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//登录帐号
 }
 </pre>
     </div>
@@ -52,12 +52,12 @@ if( $temp = of_base_sso_tool::check(true) ) {
         </ol>
         <pre>
 &lt;?php
-if( $temp = of_base_sso_tool::check(false) ) {
-    echo &#039;登录帐号: &#039;, $temp, &quot;&lt;br&gt;\n&quot;;
-    echo &#039;拥有权限: &#039;, of_base_sso_tool::role(&#039;test&#039;) ? &#039;有权&#039; : &#039;无权&#039;, &quot;&lt;br&gt;\n&quot;;
-    //echo &#039;后台退出: &#039;, of_base_sso_tool::logout();
-} else {                                                                                                            //未登录
-    header(&#039;Location: &#039; . of_base_sso_tool::login());                                                               //跳转登录
+if(&nbsp;$temp&nbsp;=&nbsp;of_base_sso_tool::check(false)&nbsp;)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;登录帐号:&nbsp;&#039;,&nbsp;$temp,&nbsp;&quot;&lt;br&gt;\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;拥有权限:&nbsp;&#039;,&nbsp;of_base_sso_tool::role(&#039;test&#039;)&nbsp;?&nbsp;&#039;有权&#039;&nbsp;:&nbsp;&#039;无权&#039;,&nbsp;&quot;&lt;br&gt;\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//echo&nbsp;&#039;后台退出:&nbsp;&#039;,&nbsp;of_base_sso_tool::logout();
+}&nbsp;else&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//未登录
+&nbsp;&nbsp;&nbsp;&nbsp;header(&#039;Location:&nbsp;&#039;&nbsp;.&nbsp;of_base_sso_tool::login());&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//跳转登录
 }
 </pre>
     </div>
@@ -74,7 +74,7 @@ if( $temp = of_base_sso_tool::check(false) ) {
             验证登录的空间,不同登录空间之间的登录信息互不干扰
         </div>
         <pre>&lt;?php
-of_base_sso_tool::check();      //已登录返回登录帐号 未登录返回false
+of_base_sso_tool::check();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已登录返回登录帐号&nbsp;未登录返回false
 </pre>
     </div>
     <div class="block">
@@ -93,7 +93,7 @@ of_base_sso_tool::check();      //已登录返回登录帐号 未登录返回fal
             验证登录的空间,不同登录空间之间的登录信息互不干扰
         </div>
         <pre>&lt;?php
-of_base_sso_tool::login();      //true=成功,false=失败,数组=出错{&quot;state&quot; : 状态码, &quot;msg&quot; : 错误信息}
+of_base_sso_tool::login();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//true=成功,false=失败,数组=出错{&quot;state&quot;&nbsp;:&nbsp;状态码,&nbsp;&quot;msg&quot;&nbsp;:&nbsp;错误信息}
 </pre>
     </div>
     <div class="block">
@@ -103,7 +103,7 @@ of_base_sso_tool::login();      //true=成功,false=失败,数组=出错{&quot;s
             验证登录的空间,不同登录空间之间的登录信息互不干扰
         </div>
         <pre>&lt;?php
-of_base_sso_tool::logout();      //已登录 true 未登录 false
+of_base_sso_tool::logout();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已登录&nbsp;true&nbsp;未登录&nbsp;false
 </pre>
     </div>
     <div class="block">
@@ -119,42 +119,42 @@ of_base_sso_tool::logout();      //已登录 true 未登录 false
         </div>
         <pre>&lt;?php
 /**
- * null=未登录, 数组=登录结构 {
- *     &quot;user&quot;   : SSO中的用户ID
- *     &quot;name&quot;   : 用户名
- *     &quot;nike&quot;   : 用户昵称
- *     &quot;notes&quot;  : 用户备注
- *     &quot;role&quot;   : 角色权限包, 如果登录了存在 {
- *         &quot;allow&quot; : 允许访问接口,当获取拥有权限时存在 {
- *             &quot;pack&quot; : {
- *                 角色名 : {
- *                     &quot;data&quot; : 角色自带的数据
- *                     &quot;func&quot; : {功能名1:功能名1, 功能名2:功能名2...}
- *                 }
- *             }
- *             &quot;func&quot; : {
- *                 功能名 : {
- *                     &quot;data&quot; : 功能自带的数据
- *                 }
- *             }
- *         },
- *         &quot;deny&quot;  : 拒绝访问接口,当获取没有权限时存在 {
- *             &quot;pack&quot; : {
- *                 角色名 : {
- *                     &quot;data&quot; : 角色自带的数据
- *                     &quot;func&quot; : {功能名1:功能名1, 功能名2:功能名2...}
- *                 }
- *             }
- *             &quot;func&quot; : {
- *                 功能名 : {
- *                     &quot;data&quot; : 功能自带的数据
- *                 }
- *             }
- *         }
- *     }
- * }
- */
-of_base_sso_tool::user();      //已登录 返回详细数据 未登录 null
+&nbsp;*&nbsp;null=未登录,&nbsp;数组=登录结构&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;&nbsp;&nbsp;:&nbsp;SSO中的用户ID
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户名
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户昵称
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;:&nbsp;用户备注
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;role&quot;&nbsp;&nbsp;&nbsp;:&nbsp;角色权限包,&nbsp;如果登录了存在&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;allow&quot;&nbsp;:&nbsp;允许访问接口,当获取拥有权限时存在&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pack&quot;&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;角色名&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;角色自带的数据
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{功能名1:功能名1,&nbsp;功能名2:功能名2...}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;功能名&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;功能自带的数据
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;deny&quot;&nbsp;&nbsp;:&nbsp;拒绝访问接口,当获取没有权限时存在&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pack&quot;&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;角色名&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;角色自带的数据
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{功能名1:功能名1,&nbsp;功能名2:功能名2...}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;功能名&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;功能自带的数据
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;}
+&nbsp;*/
+of_base_sso_tool::user();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已登录&nbsp;返回详细数据&nbsp;未登录&nbsp;null
 </pre>
     </div>
     <div class="block">
@@ -168,7 +168,7 @@ of_base_sso_tool::user();      //已登录 返回详细数据 未登录 null
             验证登录的空间,不同登录空间之间的登录信息互不干扰
         </div>
         <pre>&lt;?php
-of_base_sso_tool::role(&#039;testRole&#039;);      //有权true 无权false
+of_base_sso_tool::role(&#039;testRole&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//有权true&nbsp;无权false
 </pre>
     </div>
     <div class="block">
@@ -183,39 +183,39 @@ of_base_sso_tool::role(&#039;testRole&#039;);      //有权true 无权false
         </div>
         <pre>&lt;?php
 /**
- * 功能参数 : {
- *      &quot;getUser&quot; : 获取用户数据 {
- *          &quot;user&quot; : 要获取的用户
- *      }
- *      &quot;setUser&quot; : 修改用户数据时 {
- *          &quot;user&quot;     : 要修改的用户,可以按照 oAnswer oPwd space 三个任意条件修改数据
- *          &quot;space&quot;    : 按照当前用户修改数据
- *          &quot;oPwd&quot;     : 按照密码修改数据
- *          &quot;oAnswer&quot;  : 按照回答修改数据
- *          &quot;pwd&quot;      : 密码
- *          &quot;nike&quot;     : 昵称
- *          &quot;notes&quot;    : 用户备注
- *          &quot;state&quot;    : 可用状态,0=冻结,1=启用
- *          &quot;question&quot; : 问题
- *          &quot;answer&quot;   : 回答
- *      }
- * }
- * 返回结构 : {
- *      &quot;getUser&quot; : 获取用户数据 {
- *          &quot;state&quot;    : 200
- *          &quot;name&quot;     : 用户名
- *          &quot;nike&quot;     : 昵称
- *          &quot;notes&quot;    : 用户备注
- *          &quot;question&quot; : 问题
- *      }
- *      &quot;setUser&quot; : 修改用户数据时 {
- *          &quot;state&quot; : 200
- *          &quot;msg&quot;   : 操作成功
- *      }
- * }
- */
-print_r(of_base_sso_tool::func(&#039;getUser&#039;,array(     //获取用户找回信息
-    &#039;user&#039; =&gt; &#039;admin&#039;
+&nbsp;*&nbsp;功能参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;getUser&quot;&nbsp;:&nbsp;获取用户数据&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;:&nbsp;要获取的用户
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;setUser&quot;&nbsp;:&nbsp;修改用户数据时&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;要修改的用户,可以按照&nbsp;oAnswer&nbsp;oPwd&nbsp;space&nbsp;三个任意条件修改数据
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;space&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;按照当前用户修改数据
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;oPwd&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;按照密码修改数据
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;oAnswer&quot;&nbsp;&nbsp;:&nbsp;按照回答修改数据
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pwd&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;密码
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;昵称
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;用户备注
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;可用状态,0=冻结,1=启用
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;question&quot;&nbsp;:&nbsp;问题
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;answer&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回答
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;}
+&nbsp;*&nbsp;返回结构&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;getUser&quot;&nbsp;:&nbsp;获取用户数据&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;200
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;用户名
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;昵称
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;用户备注
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;question&quot;&nbsp;:&nbsp;问题
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;setUser&quot;&nbsp;:&nbsp;修改用户数据时&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;:&nbsp;200
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;msg&quot;&nbsp;&nbsp;&nbsp;:&nbsp;操作成功
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;}
+&nbsp;*/
+print_r(of_base_sso_tool::func(&#039;getUser&#039;,array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//获取用户找回信息
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;user&#039;&nbsp;=&gt;&nbsp;&#039;admin&#039;
 )));
 </pre>
     </div>
@@ -242,44 +242,44 @@ print_r(of_base_sso_tool::func(&#039;getUser&#039;,array(     //获取用户找�
             一般为 session_name=session_id 作为 notify 回调时附带的 cookie
         </div>
         <pre class="block">
-返回 : POST 数据
-md5  : 校验摘要(name有效并且check存在时生成: md5(data + check + 域名密码)
-data : 响应 json 数据 {
-    &quot;state&quot;  : 200,
-    &quot;ticket&quot; : 下次使用的票据,
-    &quot;msg&quot;    : 提示信息,
-    &quot;user&quot;   : 用户ID, 如果登录了存在
-    &quot;name&quot;   : 用户名, 如果登录了存在
-    &quot;nike&quot;   : 用户昵称, 如果登录了存在
-    &quot;notes&quot;  : 用户备注, 如果登录了存在
-    &quot;role&quot;   : 角色包, 如果登录了存在 {
-        &quot;deny&quot;   : 拒绝访问接口,当获取没有权限时存在 {
-            &quot;pack&quot; : {
-                &quot;角色名&quot; : {
-                    &quot;data&quot; : 角色自带的数据
-                    &quot;func&quot; : {功能名1：功能名1，功能名2;功能名2...}
-                }
-            }
-            &quot;func&quot; : {
-                &quot;功能名&quot; : {
-                    &quot;data&quot; : 功能自带的数据
-                }
-            }
-        },
-        &quot;allow&quot; : 允许访问接口,当获取拥有权限时存在 {
-            &quot;pack&quot; : {
-                &quot;角色名&quot; : {
-                    &quot;data&quot; : 角色自带的数据
-                    &quot;func&quot; : {功能名1：功能名1，功能名2;功能名2...}
-                }
-            }
-            &quot;func&quot; : {
-                &quot;功能名&quot; : {
-                    &quot;data&quot; : 功能自带的数据
-                }
-            }
-        }
-    }
+返回&nbsp;:&nbsp;POST&nbsp;数据
+md5&nbsp;&nbsp;:&nbsp;校验摘要(name有效并且check存在时生成:&nbsp;md5(data&nbsp;+&nbsp;check&nbsp;+&nbsp;域名密码)
+data&nbsp;:&nbsp;响应&nbsp;json&nbsp;数据&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;&nbsp;:&nbsp;200,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;ticket&quot;&nbsp;:&nbsp;下次使用的票据,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msg&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;提示信息,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户ID,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户名,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户昵称,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;:&nbsp;用户备注,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;role&quot;&nbsp;&nbsp;&nbsp;:&nbsp;角色包,&nbsp;如果登录了存在&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;deny&quot;&nbsp;&nbsp;&nbsp;:&nbsp;拒绝访问接口,当获取没有权限时存在&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pack&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;角色名&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;角色自带的数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{功能名1：功能名1，功能名2;功能名2...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;功能名&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;功能自带的数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;allow&quot;&nbsp;:&nbsp;允许访问接口,当获取拥有权限时存在&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pack&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;角色名&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;角色自带的数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{功能名1：功能名1，功能名2;功能名2...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;功能名&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;功能自带的数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 </pre>
         <h4 class="arguement">单点登录系统网址/?c=of_base_sso_main&amp;a=logout<span>跳转对接: 用户退出</span></h4>
@@ -303,9 +303,9 @@ data : 响应 json 数据 {
         <pre class="block">
 返回js代码
 callback({
-    &quot;state&quot;  : 200, 200为成功
-    &quot;ticket&quot; : 下次使用的票据,
-    &quot;msg&quot;    : 提示信息, state 非 200 时存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;&nbsp;:&nbsp;200,&nbsp;200为成功
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;ticket&quot;&nbsp;:&nbsp;下次使用的票据,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msg&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;提示信息,&nbsp;state&nbsp;非&nbsp;200&nbsp;时存在
 });
 </pre>
         <h4 class="arguement">单点登录系统网址/?c=of_base_sso_api&amp;a=check<span>接口对接: 服务器校验ticket, 并且可以通过其进行登录</span></h4>
@@ -330,42 +330,42 @@ callback({
             校验摘要( md5(join(get参数) + 域名密码 ) )
         </div>
         <pre class="block">
-返回json数据 {
-    &quot;state&quot;  : 200,
-    &quot;ticket&quot; : 下次使用的票据,
-    &quot;msg&quot;    : 提示信息,
-    &quot;user&quot;   : 用户ID, 如果登录了存在
-    &quot;name&quot;   : 用户名, 如果登录了存在
-    &quot;nike&quot;   : 用户昵称, 如果登录了存在
-    &quot;notes&quot;  : 用户备注, 如果登录了存在
-    &quot;role&quot;   : 角色包, 如果登录了存在 {
-        &quot;deny&quot;   : 拒绝访问接口,当获取没有权限时存在 {
-            &quot;pack&quot; : {
-                &quot;角色名&quot; : {
-                    &quot;data&quot; : 角色自带的数据
-                    &quot;func&quot; : {功能名1：功能名1，功能名2;功能名2...}
-                }
-            }
-            &quot;func&quot; : {
-                &quot;功能名&quot; : {
-                    &quot;data&quot; : 功能自带的数据
-                }
-            }
-        },
-        &quot;allow&quot; : 允许访问接口,当获取拥有权限时存在 {
-            &quot;pack&quot; : {
-                &quot;角色名&quot; : {
-                    &quot;data&quot; : 角色自带的数据
-                    &quot;func&quot; : {功能名1：功能名1，功能名2;功能名2...}
-                }
-            }
-            &quot;func&quot; : {
-                &quot;功能名&quot; : {
-                    &quot;data&quot; : 功能自带的数据
-                }
-            }
-        }
-    }
+返回json数据&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;&nbsp;:&nbsp;200,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;ticket&quot;&nbsp;:&nbsp;下次使用的票据,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msg&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;提示信息,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户ID,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户名,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户昵称,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;:&nbsp;用户备注,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;role&quot;&nbsp;&nbsp;&nbsp;:&nbsp;角色包,&nbsp;如果登录了存在&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;deny&quot;&nbsp;&nbsp;&nbsp;:&nbsp;拒绝访问接口,当获取没有权限时存在&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pack&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;角色名&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;角色自带的数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{功能名1：功能名1，功能名2;功能名2...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;功能名&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;功能自带的数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;allow&quot;&nbsp;:&nbsp;允许访问接口,当获取拥有权限时存在&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pack&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;角色名&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;角色自带的数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{功能名1：功能名1，功能名2;功能名2...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;func&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;功能名&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;功能自带的数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 </pre>
         <h4 class="arguement">单点登录系统网址/?c=of_base_sso_api&amp;a=logout<span>接口对接: 用户退出</span></h4>
@@ -378,10 +378,10 @@ callback({
             校验摘要( md5(join(get参数) + 域名密码 ) )
         </div>
         <pre class="block">
-通用的返回结构为 {
-    &quot;state&quot;  : 200, 200为成功
-    &quot;ticket&quot; : 下次使用的票据,
-    &quot;msg&quot;    : 提示信息, state 非 200 时存在
+通用的返回结构为&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;&nbsp;:&nbsp;200,&nbsp;200为成功
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;ticket&quot;&nbsp;:&nbsp;下次使用的票据,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msg&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;提示信息,&nbsp;state&nbsp;非&nbsp;200&nbsp;时存在
 }
 </pre>
         <h4 class="arguement">单点登录系统网址/?c=of_base_sso_api&amp;a=func&amp;type=getUser<span>接口对接: 获取用户找回信息</span></h4>

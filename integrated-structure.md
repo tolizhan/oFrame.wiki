@@ -30,36 +30,36 @@
         <li>修改该配置文件的内容集成新插件, 并且不会因框架升级而被覆盖</li>
         <pre>
 &lt;?php
-switch ($name) {
-    //phpExcel
-    case &#039;excel&#039;:
-        class_exists(&#039;PHPExcel&#039;, false) || require OF_DIR . &#039;/addin/PHPOffice/PHPExcel.php&#039;;
-        break;
-    //phpWord
-    case &#039;word&#039; :
-        class_exists(&#039;PHPWord&#039;, false) || require OF_DIR . &#039;/addin/PHPOffice/PHPWord.php&#039;;
-        break;
-    //phpSoap
-    case &#039;soap&#039; :
-        class_exists(&#039;nusoap_base&#039;, false) || require OF_DIR . &#039;/addin/nusoap/nusoap.php&#039;;
-        break;
-    //phpMailer
-    case &#039;mail&#039; :
-        function_exists(&#039;PHPMailerAutoload&#039;) || require OF_DIR . &#039;/addin/PHPMailer/PHPMailerAutoload.php&#039;;
-        break;
-    //tcPdf
-    case &#039;pdf&#039; :
-        class_exists(&#039;TCPDF&#039;, false) || require OF_DIR . &#039;/addin/tcpdf/tcpdf.php&#039;;
-        break;
-    //phprpc
-    case &#039;phprpc&#039; :
-        class_exists(&#039;PHPRPC_Client&#039;, false) || 
-        class_exists(&#039;PHPRPC_Server&#039;, false) || 
-        class_exists(&#039;PHPRPC_Date&#039;, false) || 
-        of::event(&#039;of::loadClass&#039;, array(
-            &#039;classPre&#039; =&gt; &#039;PHPRPC_&#039;, &#039;mapping&#039; =&gt; substr(OF_DIR, strlen(ROOT_DIR)) . &#039;/addin/phprpc/PHPRPC_&#039;
-        ));
-        break;
+switch&nbsp;($name)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//phpExcel
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;excel&#039;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPExcel&#039;,&nbsp;false)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/PHPOffice/PHPExcel.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
+&nbsp;&nbsp;&nbsp;&nbsp;//phpWord
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;word&#039;&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPWord&#039;,&nbsp;false)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/PHPOffice/PHPWord.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
+&nbsp;&nbsp;&nbsp;&nbsp;//phpSoap
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;soap&#039;&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;nusoap_base&#039;,&nbsp;false)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/nusoap/nusoap.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
+&nbsp;&nbsp;&nbsp;&nbsp;//phpMailer
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;mail&#039;&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function_exists(&#039;PHPMailerAutoload&#039;)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/PHPMailer/PHPMailerAutoload.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
+&nbsp;&nbsp;&nbsp;&nbsp;//tcPdf
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;pdf&#039;&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;TCPDF&#039;,&nbsp;false)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/tcpdf/tcpdf.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
+&nbsp;&nbsp;&nbsp;&nbsp;//phprpc
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;phprpc&#039;&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPRPC_Client&#039;,&nbsp;false)&nbsp;||&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPRPC_Server&#039;,&nbsp;false)&nbsp;||&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPRPC_Date&#039;,&nbsp;false)&nbsp;||&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of::event(&#039;of::loadClass&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;classPre&#039;&nbsp;=&gt;&nbsp;&#039;PHPRPC_&#039;,&nbsp;&#039;mapping&#039;&nbsp;=&gt;&nbsp;substr(OF_DIR,&nbsp;strlen(ROOT_DIR))&nbsp;.&nbsp;&#039;/addin/phprpc/PHPRPC_&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;));
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
 }</pre>
     </ul>
     <h2 class="bottomBorder">
@@ -70,39 +70,39 @@ switch ($name) {
         <li>修改该配置文件的内容集成新插件, 并且不会因框架升级而被覆盖</li>
         <pre>
 /**
- * 描述 : L.open 使用的配置文件
- * 结构 : {
- *      插件键 : {
- *          &quot;list&quot;  : 加载的js列表 {
- *              js或css地址 : false=不调用, 方法=加载后回调函数,
- *              ...
- *          },
- *          &quot;ready&quot; : 方法=加载js列表前调用
- *          &quot;init&quot;  : 方法=加载完成后初始化
- *      }
- *  }
- * 注明 : 
- *      每个方法执行时会得到三个参数(调用参数, 当前配置, 插件名), this=指定的window
- */
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;L.open&nbsp;使用的配置文件
+&nbsp;*&nbsp;结构&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;插件键&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;list&quot;&nbsp;&nbsp;:&nbsp;加载的js列表&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;js或css地址&nbsp;:&nbsp;false=不调用,&nbsp;方法=加载后回调函数,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;ready&quot;&nbsp;:&nbsp;方法=加载js列表前调用
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;init&quot;&nbsp;&nbsp;:&nbsp;方法=加载完成后初始化
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;}
+&nbsp;*&nbsp;注明&nbsp;:&nbsp;
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;每个方法执行时会得到三个参数(调用参数,&nbsp;当前配置,&nbsp;插件名),&nbsp;this=指定的window
+&nbsp;*/
 {
-    &#039;zTree&#039; : {
-        &#039;list&#039;  : {
-            &#039;/zTree/js/jquery.ztree.core.js&#039; : false,
-            &#039;/zTree/style/zTreeStyle.css&#039;    : false
-        },
-        //加载前调用
-        &#039;ready&#039; : function (p, c) {
-            if( p &amp;&amp; p.expand ) {
-                for(var i in p.expand) {
-                    c.list[&#039;/zTree/js/jquery.ztree.&#039; +p.expand[i]+ &#039;.js&#039;] = false;
-                }
-            }
-        },
-        //加载完调用
-        &#039;init&#039;  : function () {
-            return this.$.fn.zTree;
-        }
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;zTree&#039;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;list&#039;&nbsp;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;/zTree/js/jquery.ztree.core.js&#039;&nbsp;:&nbsp;false,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;/zTree/style/zTreeStyle.css&#039;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;false
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加载前调用
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;ready&#039;&nbsp;:&nbsp;function&nbsp;(p,&nbsp;c)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(&nbsp;p&nbsp;&amp;&amp;&nbsp;p.expand&nbsp;)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for(var&nbsp;i&nbsp;in&nbsp;p.expand)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c.list[&#039;/zTree/js/jquery.ztree.&#039;&nbsp;+p.expand[i]+&nbsp;&#039;.js&#039;]&nbsp;=&nbsp;false;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加载完调用
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;init&#039;&nbsp;&nbsp;:&nbsp;function&nbsp;()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;this.$.fn.zTree;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
     </ul>
 </div>

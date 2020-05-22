@@ -103,40 +103,40 @@ iframe:/OF/lizhan/include/oFileManager/index.php?{&#039;get&#039;:{&#039;fileExt
         <pre>
 &lt;scrint&gt;
 L.open(&#039;oDialogDiv&#039;)(
-    &#039;三种回调&#039;,
-    &#039;text:&lt;input style=&quot;width:500px;&quot; /&gt;&#039;,
-    &#039;auto&#039;,
-    &#039;auto&#039;,
-    [
-        2,    //显示两个按
-        {    //显示两个按
-            &#039;mouseDownFun&#039; : mouseDownFun,    //鼠标按下触发事件
-            &#039;mouseClickFun&#039; : mouseClickFun,    //鼠标点击触发事件
-            &#039;layoutFun&#039; : function(callBack, windowObj, callBackObj){    //鼠标点击触发事件
-                alert(&#039;加载完成,接收到的自定义参数为&#039; + callBackObj.customize)
-            }
-        },
-        &#039;这是自定义参数-&gt;可以是方法,是对象,是数组,是字符串&#039;
-    ]
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;三种回调&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;text:&lt;input&nbsp;style=&quot;width:500px;&quot;&nbsp;/&gt;&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;auto&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;auto&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2,&nbsp;&nbsp;&nbsp;&nbsp;//显示两个按
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;//显示两个按
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;mouseDownFun&#039;&nbsp;:&nbsp;mouseDownFun,&nbsp;&nbsp;&nbsp;&nbsp;//鼠标按下触发事件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;mouseClickFun&#039;&nbsp;:&nbsp;mouseClickFun,&nbsp;&nbsp;&nbsp;&nbsp;//鼠标点击触发事件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;layoutFun&#039;&nbsp;:&nbsp;function(callBack,&nbsp;windowObj,&nbsp;callBackObj){&nbsp;&nbsp;&nbsp;&nbsp;//鼠标点击触发事件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(&#039;加载完成,接收到的自定义参数为&#039;&nbsp;+&nbsp;callBackObj.customize)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;这是自定义参数-&gt;可以是方法,是对象,是数组,是字符串&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;]
 )
-function mouseDownFun(callBack,windowObj,callBackObj)
+function&nbsp;mouseDownFun(callBack,windowObj,callBackObj)
 {
-    callBackObj.oDialogDivObj.find(&#039;input&#039;).val(&#039;鼠标按下:&#039;+callBack+
-    &#039;  当鼠标移入这个按钮时:callBackObj.preVisit==&#039;+callBackObj.preVisit+
-    &#039;  否则==null&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;callBackObj.oDialogDivObj.find(&#039;input&#039;).val(&#039;鼠标按下:&#039;+callBack+
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;&nbsp;&nbsp;当鼠标移入这个按钮时:callBackObj.preVisit==&#039;+callBackObj.preVisit+
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;&nbsp;&nbsp;否则==null&#039;);
 }
-function mouseClickFun(callBack,windowObj,callBackObj)
+function&nbsp;mouseClickFun(callBack,windowObj,callBackObj)
 {
-    alert(&#039;你点击了:&#039;+callBack+
-        &#039;\n当前句柄:&#039;+callBackObj.handle+
-        &#039;\n浮动层对象:&#039;+callBackObj.oDialogDivObj+
-        &#039;\n浮动层背景:&#039;+callBackObj.oDialogDivBgObj+
-        &#039;\n浮动层背景:&#039;+callBackObj.customize);
-    alert(&#039;2秒钟自动关闭&#039;);
-    setTimeout(function(){
-        oDialogDiv.dialogClose(callBackObj.handle);
-    },2000);
-    return false;    //点击事件中return false将会终止弹出层自动关闭
+&nbsp;&nbsp;&nbsp;&nbsp;alert(&#039;你点击了:&#039;+callBack+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;\n当前句柄:&#039;+callBackObj.handle+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;\n浮动层对象:&#039;+callBackObj.oDialogDivObj+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;\n浮动层背景:&#039;+callBackObj.oDialogDivBgObj+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;\n浮动层背景:&#039;+callBackObj.customize);
+&nbsp;&nbsp;&nbsp;&nbsp;alert(&#039;2秒钟自动关闭&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;setTimeout(function(){
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oDialogDiv.dialogClose(callBackObj.handle);
+&nbsp;&nbsp;&nbsp;&nbsp;},2000);
+&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;false;&nbsp;&nbsp;&nbsp;&nbsp;//点击事件中return&nbsp;false将会终止弹出层自动关闭
 }
 &lt;/script&gt;
 <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/oDialogDiv_demo3.jpg"><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/oDialogDiv_demo4.jpg" style="vertical-align:top;">
@@ -264,7 +264,7 @@ function mouseClickFun(callBack,windowObj,callBackObj)
     <div class="block">
         演示手动关闭
         <pre>
-handle = L.open(&#039;oDialogDiv&#039;)(&quot;返回一个的handle为句柄&quot;);
-L.open(&#039;oDialogDiv&#039;).dialogClose(handle);    //执行关闭操作</pre>
+handle&nbsp;=&nbsp;L.open(&#039;oDialogDiv&#039;)(&quot;返回一个的handle为句柄&quot;);
+L.open(&#039;oDialogDiv&#039;).dialogClose(handle);&nbsp;&nbsp;&nbsp;&nbsp;//执行关闭操作</pre>
     </div>
 </div>

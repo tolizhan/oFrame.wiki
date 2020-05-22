@@ -15,113 +15,113 @@
             <li>访问 框架路径/?c=of_base_com_mq 进入控制台监控或热重启操作</li>
         </ol>
         <pre class="nocode">
-连接池配置结构(_of.com.mq) : {
-    消息队列池名 : {
-        &quot;adapter&quot; : 适配器,
-        &quot;params&quot;  : 调度参数 {
-        },
-        &quot;bindDb&quot;  : 事务数据库连接池名, 跟其提交或回滚,
-        &quot;queues&quot;  : 生产消息时会同时发给队列, 队列的磁盘配置文件路径
-    }, ...
+连接池配置结构(_of.com.mq)&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;消息队列池名&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;adapter&quot;&nbsp;:&nbsp;适配器,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;&nbsp;:&nbsp;调度参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;bindDb&quot;&nbsp;&nbsp;:&nbsp;事务数据库连接池名,&nbsp;跟其提交或回滚,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;queues&quot;&nbsp;&nbsp;:&nbsp;生产消息时会同时发给队列,&nbsp;队列的磁盘配置文件路径
+&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 }
 
-连接池配置结构(_of.com.mq.连接池.queues) : {
-    队列名 : {
-        &quot;mode&quot; : 队列模式, null=生产及消费,false=仅生产,true=仅消费,
-        &quot;keys&quot; : 消费消息时回调结构 {
-            消息键 : 不存在的键将被抛弃 {
-                &quot;cNum&quot;   : 并发数量, <font color="red">每个分布系统会分别开启设置的并发数</font>,
-                &quot;check&quot;  : 自动重载消息队列触发函数,
-                    true=(默认)校验&quot;消费回调&quot;加载的文件变动,
-                    false=仅校验队列配置文件变动,
-                    字符串=以&quot;@&quot;开头的正则忽略路径(软链接使用真实路径), 如: &quot;@/ctrl/@i&quot;
-                &quot;memory&quot; : 单个并发未释放内存积累过高后自动重置, 单位M, 默认50, 0=不限制
-                &quot;call&quot;   : 回调结构, <font color="red">返回值决定消息的处理方式</font>
-                    返回 true=成功删除消息
-                    返回 false=失败稍后重试
-                    返回 数字=指定秒数后重试
-                    返回 其它=抛出错误稍后重试
-            }, ...
-        }
-    }, ...
-} 或当多个队列池指定到同个文件时, 可按如下方式配置 {
-    <font color="red">队列池</font> : {
-        队列名 : {
-            &quot;mode&quot; : 队列模式, null=生产及消费,false=仅生产,true=仅消费,
-            &quot;keys&quot; : 消费消息时回调结构 {
-                消息键 : 不存在的键将被抛弃 {
-                    &quot;cNum&quot;   : 并发数量,
-                    &quot;check&quot;  : 自动重载消息队列触发函数,
-                        true=(默认)校验&quot;消费回调&quot;加载的文件变动,
-                        false=仅校验队列配置文件变动,
-                        字符串=以&quot;@&quot;开头的正则忽略路径(软链接使用真实路径), 如: &quot;@/ctrl/@i&quot;
-                    &quot;memory&quot; : 单个并发未释放内存积累过高后自动重置, 单位M, 默认50, 0=不限制
-                    &quot;call&quot;   : 回调结构
-                        返回 true=成功删除消息
-                        返回 false=失败稍后重试
-                        返回 数字=指定秒数后重试
-                        返回 其它=抛出错误稍后重试
-                }, ...
-            }
-        }, ...
-    }
+连接池配置结构(_of.com.mq.连接池.queues)&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;队列名&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mode&quot;&nbsp;:&nbsp;队列模式,&nbsp;null=生产及消费,false=仅生产,true=仅消费,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;keys&quot;&nbsp;:&nbsp;消费消息时回调结构&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;消息键&nbsp;:&nbsp;不存在的键将被抛弃&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;&nbsp;&nbsp;:&nbsp;并发数量,&nbsp;<font color="red">每个分布系统会分别开启设置的并发数</font>,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;check&quot;&nbsp;&nbsp;:&nbsp;自动重载消息队列触发函数,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true=(默认)校验&quot;消费回调&quot;加载的文件变动,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false=仅校验队列配置文件变动,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;字符串=以&quot;@&quot;开头的正则忽略路径(软链接使用真实路径),&nbsp;如:&nbsp;&quot;@/ctrl/@i&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;memory&quot;&nbsp;:&nbsp;单个并发未释放内存积累过高后自动重置,&nbsp;单位M,&nbsp;默认50,&nbsp;0=不限制
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回调结构,&nbsp;<font color="red">返回值决定消息的处理方式</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;true=成功删除消息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false=失败稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=指定秒数后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;其它=抛出错误稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+}&nbsp;或当多个队列池指定到同个文件时,&nbsp;可按如下方式配置&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">队列池</font>&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;队列名&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mode&quot;&nbsp;:&nbsp;队列模式,&nbsp;null=生产及消费,false=仅生产,true=仅消费,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;keys&quot;&nbsp;:&nbsp;消费消息时回调结构&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;消息键&nbsp;:&nbsp;不存在的键将被抛弃&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;&nbsp;&nbsp;:&nbsp;并发数量,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;check&quot;&nbsp;&nbsp;:&nbsp;自动重载消息队列触发函数,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true=(默认)校验&quot;消费回调&quot;加载的文件变动,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false=仅校验队列配置文件变动,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;字符串=以&quot;@&quot;开头的正则忽略路径(软链接使用真实路径),&nbsp;如:&nbsp;&quot;@/ctrl/@i&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;memory&quot;&nbsp;:&nbsp;单个并发未释放内存积累过高后自动重置,&nbsp;单位M,&nbsp;默认50,&nbsp;0=不限制
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回调结构
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;true=成功删除消息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false=失败稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=指定秒数后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;其它=抛出错误稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         <ol start="6">
             <li>消费回调统一的回调参数与返回值</li>
         </ol>
         <pre class="nocode">
-回调参数(_of.com.mq.连接池.queues.队列名.keys.消息键.call) : {
-    &quot;pool&quot;  : 指定消息队列池,
-    &quot;queue&quot; : 队列名称,
-    &quot;key&quot;   : 消息键,
-    &quot;data&quot;  :x消息数据, _fire 函数实现
-    &quot;this&quot;  : 当前并发信息 {
-        &quot;cMd5&quot; : 回调唯一值
-        &quot;cCid&quot; : 当前并发值
-    }
-    &quot;msgId&quot; : 消息ID
-    &quot;count&quot; : 调用计数, 首次为 1
+回调参数(_of.com.mq.连接池.queues.队列名.keys.消息键.call)&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;指定消息队列池,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;queue&quot;&nbsp;:&nbsp;队列名称,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;key&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消息键,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:x消息数据,&nbsp;_fire&nbsp;函数实现
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;this&quot;&nbsp;&nbsp;:&nbsp;当前并发信息&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:&nbsp;回调唯一值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:&nbsp;当前并发值
+&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgId&quot;&nbsp;:&nbsp;消息ID
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;:&nbsp;调用计数,&nbsp;首次为&nbsp;1
 }
-返回值(_of.com.mq.连接池.queues.队列名.keys.消息键.call) :
-    返回 true=成功删除消息
-    返回 false=失败稍后重试
-    返回 数字=指定秒数后重试
-    返回 其它=抛出错误稍后重试</pre>
+返回值(_of.com.mq.连接池.queues.队列名.keys.消息键.call)&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;true=成功删除消息
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false=失败稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=指定秒数后重试
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;其它=抛出错误稍后重试</pre>
         <ol start="7">
             <li>mysql 方式的消息队列</li>
         </ol>
         <pre class="nocode">
-mysql 配置结构(_of.com.mq) : {
-    消息队列池名 : {
-        &quot;adapter&quot; : &quot;mysql&quot;,
-        &quot;params&quot;  : 调度参数 {
-            &quot;dbPool&quot; : _of.db 的连接池
-            &quot;vHost&quot;  : 虚拟主机, 不同主机下的同名队列互不冲突, 默认=&quot;&quot;
-        }
-    }, ...
+mysql&nbsp;配置结构(_of.com.mq)&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;消息队列池名&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;adapter&quot;&nbsp;:&nbsp;&quot;mysql&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;&nbsp;:&nbsp;调度参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;dbPool&quot;&nbsp;:&nbsp;_of.db&nbsp;的连接池
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;vHost&quot;&nbsp;&nbsp;:&nbsp;虚拟主机,&nbsp;不同主机下的同名队列互不冲突,&nbsp;默认=&quot;&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 }
 
-CREATE TABLE `_of_com_mq` (
-    `mark` char(35) NOT NULL COMMENT &#039;消息唯一ID(虚拟主机+队列名称+消息类型+消息ID)&#039;,
-    `vHost` char(50) NOT NULL COMMENT &#039;虚拟主机&#039;,
-    `queue` char(50) NOT NULL COMMENT &#039;队列名称&#039;,
-    `type` char(50) NOT NULL COMMENT &#039;消息类型&#039;,
-    `msgId` char(100) NOT NULL COMMENT &#039;消息ID&#039;,
-    `data` mediumtext NOT NULL COMMENT &#039;队列数据&#039;,
-    `syncCount` int(11) NOT NULL COMMENT &#039;已同步次数&#039;,
-    `updateTime` timestamp NOT NULL DEFAULT &#039;2000-01-01 00:00:00&#039; COMMENT &#039;消息最后更新时间&#039;,
-    `createTime` timestamp NOT NULL DEFAULT &#039;2000-01-01 00:00:00&#039; COMMENT &#039;消息首次创建时间&#039;,
-    `syncLevel` int(11) NOT NULL COMMENT &#039;同步等级, 数值越大优先级越低&#039;,
-    `lockTime` timestamp NOT NULL DEFAULT &#039;2000-01-01 00:00:00&#039; COMMENT &#039;锁定时间, 每 syncLevel * 5 分钟重试&#039;,
-    `lockMark` char(32) NOT NULL COMMENT &#039;锁定时生成的唯一ID&#039;,
-    PRIMARY KEY (`type`,`mark`) USING BTREE,
-    KEY `常规排序搜索` (`type`,`lockTime`,`queue`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT=&#039;消息队列表&#039;
-/*!50100 PARTITION BY KEY (`type`) PARTITIONS 251 */;
+CREATE&nbsp;TABLE&nbsp;`_of_com_mq`&nbsp;(
+&nbsp;&nbsp;&nbsp;&nbsp;`mark`&nbsp;char(35)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息唯一ID(虚拟主机+队列名称+消息类型+消息ID)&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`vHost`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;虚拟主机&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`queue`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;队列名称&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`type`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息类型&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`msgId`&nbsp;char(100)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息ID&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`data`&nbsp;mediumtext&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;队列数据&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`syncCount`&nbsp;int(11)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;已同步次数&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`updateTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;消息最后更新时间&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`createTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;消息首次创建时间&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`syncLevel`&nbsp;int(11)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;同步等级,&nbsp;数值越大优先级越低&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`lockTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;锁定时间,&nbsp;每&nbsp;syncLevel&nbsp;*&nbsp;5&nbsp;分钟重试&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`lockMark`&nbsp;char(32)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;锁定时生成的唯一ID&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(`type`,`mark`)&nbsp;USING&nbsp;BTREE,
+&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;`常规排序搜索`&nbsp;(`type`,`lockTime`,`queue`)&nbsp;USING&nbsp;BTREE
+)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8&nbsp;COMMENT=&#039;消息队列表&#039;
+/*!50100&nbsp;PARTITION&nbsp;BY&nbsp;KEY&nbsp;(`type`)&nbsp;PARTITIONS&nbsp;251&nbsp;*/;
 
 <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/mqMysqlUpdate.zip">下载 of &lt; 200228 mysql模式消息队列升级包: </a>两种升级方式选其一
-    1. 停机升级: <font color="red">停止WEB服务 -&gt; 执行升级前SQL -&gt; 执行升级后SQL -&gt; 升级框架 -&gt; 开启WEB服务</font>
-    2. 无缝升级: <font color="red">执行升级前SQL -&gt; 升级框架 -&gt; 重载队列 -&gt; 执行升级后SQL</font>
+&nbsp;&nbsp;&nbsp;&nbsp;1.&nbsp;停机升级:&nbsp;<font color="red">停止WEB服务 -&gt; 执行升级前SQL -&gt; 执行升级后SQL -&gt; 升级框架 -&gt; 开启WEB服务</font>
+&nbsp;&nbsp;&nbsp;&nbsp;2.&nbsp;无缝升级:&nbsp;<font color="red">执行升级前SQL -&gt; 升级框架 -&gt; 重载队列 -&gt; 执行升级后SQL</font>
 </pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -154,87 +154,87 @@ CREATE TABLE `_of_com_mq` (
 生产消息: &quot;&quot;=绑定到内部事务, 字符串=绑定数据池同步事务
         </li>
         <pre>
-#_of.com.mq 配置结构
+#_of.com.mq&nbsp;配置结构
 array(
-    //消息队列池
-    &#039;exchange&#039; =&gt; array(
-        //适配器
-        &#039;adapter&#039; =&gt; &#039;mysql&#039;,
-        //调度参数
-        &#039;params&#039;  =&gt; array(
-            &#039;dbPool&#039; =&gt; &#039;default&#039;
-        ),
-        //绑定事务数据库
-        &#039;bindDb&#039;  =&gt; &#039;default&#039;,
-        //队列列表
-        &#039;queues&#039;  =&gt; <font color="red">&#039;/demo/queue/queue.php&#039;</font>
-    )
+&nbsp;&nbsp;&nbsp;&nbsp;//消息队列池
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;exchange&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//适配器
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;adapter&#039;&nbsp;=&gt;&nbsp;&#039;mysql&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调度参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;dbPool&#039;&nbsp;=&gt;&nbsp;&#039;default&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//绑定事务数据库
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;bindDb&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;default&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//队列列表
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;queues&#039;&nbsp;&nbsp;=&gt;&nbsp;<font color="red">&#039;/demo/queue/queue.php&#039;</font>
+&nbsp;&nbsp;&nbsp;&nbsp;)
 )
 
-#/demo/queue/queue.php 配置结构
-return array(
-    //生产消息时会同时发给个队列
-    &#039;queue1&#039; =&gt; array(
-        //队列模式, null=生产及消费, false=仅生产, true=仅消费
-        &#039;mode&#039; =&gt; null,
-        //消费消息时回调结构
-        &#039;keys&#039; =&gt; array(
-            //不存在的键将被抛弃
-            &#039;key&#039; =&gt; array(
-                &#039;cNum&#039; =&gt; 3,
-                &#039;call&#039; =&gt; &#039;demo_index::mqTest&#039;
-            ),
-            &#039;key1&#039; =&gt; array(
-                &#039;cNum&#039; =&gt; 1,
-                &#039;call&#039; =&gt; &#039;demo_index::mqTest&#039;
-            )
-        )
-    ),
-    &#039;queue2&#039; =&gt; array(
-        //队列模式, null=生产及消费, false=仅生产, true=仅消费
-        &#039;mode&#039; =&gt; null,
-        //消费消息时回调结构
-        &#039;keys&#039; =&gt; array(
-            //不存在的键将被抛弃
-            &#039;key&#039; =&gt; array(
-                &#039;cNum&#039; =&gt; 4,
-                &#039;call&#039; =&gt; &#039;demo_index::mqTest&#039;
-            )
-        )
-    )
+#/demo/queue/queue.php&nbsp;配置结构
+return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;//生产消息时会同时发给个队列
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;queue1&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//队列模式,&nbsp;null=生产及消费,&nbsp;false=仅生产,&nbsp;true=仅消费
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;mode&#039;&nbsp;=&gt;&nbsp;null,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//消费消息时回调结构
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;keys&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//不存在的键将被抛弃
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;key&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;=&gt;&nbsp;3,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;=&gt;&nbsp;&#039;demo_index::mqTest&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;key1&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;=&gt;&nbsp;1,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;=&gt;&nbsp;&#039;demo_index::mqTest&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;queue2&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//队列模式,&nbsp;null=生产及消费,&nbsp;false=仅生产,&nbsp;true=仅消费
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;mode&#039;&nbsp;=&gt;&nbsp;null,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//消费消息时回调结构
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;keys&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//不存在的键将被抛弃
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;key&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;=&gt;&nbsp;4,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;=&gt;&nbsp;&#039;demo_index::mqTest&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;)
 );
 
-#demo_index::mqTest 代码
+#demo_index::mqTest&nbsp;代码
 /**
- * 描述 : 演示消息队列
- */
-public function mqTest($params = null) {
-    //触发消息队列
-    if ($params) {
-        file_put_contents(
-            ROOT_DIR . OF_DATA . &#039;/mqTest.txt&#039;, 
-            time() . print_r($params, true),
-            FILE_APPEND | LOCK_EX
-        );
-        return true;
-    //生产消息队列
-    } else {
-        if (of::config(&#039;_of.com.mq.exchange&#039;)) {
-            echo &#039;异步并发消息回调将在此文件中写入数据: &#039;,
-                ROOT_DIR . OF_DATA . &#039;/mqTest.txt&#039;;
-            L::sql(null);
-            //queue1 与 queue2 将同时收到信息
-            of_base_com_mq::set(array(&#039;key&#039;, &#039;消息ID&#039;), &#039;消息信息(可传数组)&#039;, &#039;exchange&#039;);
-            //因 queue2 没有 key1 键, 所以仅 queue1 会收到信息
-            of_base_com_mq::set(array(&#039;key1&#039;, &#039;消息ID&#039;), &#039;消息信息(可传数组)&#039;, &#039;exchange&#039;);
-            L::sql(true);
-        } else {
-            echo &#039;<font color="red">先取消/demo/config.php下_of.com.mq的注释</font>&#039;;
-        }
-    }
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;演示消息队列
+&nbsp;*/
+public&nbsp;function&nbsp;mqTest($params&nbsp;=&nbsp;null)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//触发消息队列
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;($params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;file_put_contents(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ROOT_DIR&nbsp;.&nbsp;OF_DATA&nbsp;.&nbsp;&#039;/mqTest.txt&#039;,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time()&nbsp;.&nbsp;print_r($params,&nbsp;true),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FILE_APPEND&nbsp;|&nbsp;LOCK_EX
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;true;
+&nbsp;&nbsp;&nbsp;&nbsp;//生产消息队列
+&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(of::config(&#039;_of.com.mq.exchange&#039;))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;异步并发消息回调将在此文件中写入数据:&nbsp;&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ROOT_DIR&nbsp;.&nbsp;OF_DATA&nbsp;.&nbsp;&#039;/mqTest.txt&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L::sql(null);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//queue1&nbsp;与&nbsp;queue2&nbsp;将同时收到信息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of_base_com_mq::set(array(&#039;key&#039;,&nbsp;&#039;消息ID&#039;),&nbsp;&#039;消息信息(可传数组)&#039;,&nbsp;&#039;exchange&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//因&nbsp;queue2&nbsp;没有&nbsp;key1&nbsp;键,&nbsp;所以仅&nbsp;queue1&nbsp;会收到信息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of_base_com_mq::set(array(&#039;key1&#039;,&nbsp;&#039;消息ID&#039;),&nbsp;&#039;消息信息(可传数组)&#039;,&nbsp;&#039;exchange&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L::sql(true);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;<font color="red">先取消/demo/config.php下_of.com.mq的注释</font>&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 
-#web 访问 demo_index::mqTest 将会在 OF_DATA/mqTest.txt 输出
+#web&nbsp;访问&nbsp;demo_index::mqTest&nbsp;将会在&nbsp;OF_DATA/mqTest.txt&nbsp;输出
 <span>1518646689Array
 (
     [pool] =&gt; exchange
@@ -282,8 +282,8 @@ public function mqTest($params = null) {
         <li>
             <div class="arguement bottomBorder">fire<span>array</span></div>
             队列定位 <pre class="block">{
-    &quot;pool&quot; : 消息的队列池
-    &quot;bind&quot; : 绑定的数据库池
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;:&nbsp;消息的队列池
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;bind&quot;&nbsp;:&nbsp;绑定的数据库池
 }</pre>
         </li>
     </ul>
@@ -295,12 +295,12 @@ public function mqTest($params = null) {
         <li>
             <div class="arguement bottomBorder">msgs<span>array</span></div>
             需要设置的消息集合 <pre class="block">[{
-    &quot;keys&quot;  : 消息定位 [消息类型, 消息主键],
-    &quot;data&quot;  : 消息数据, null=删除 keys 指定的信息, 其它=消息数据(包括数组)
-    &quot;pool&quot;  : 指定消息队列池,
-    &quot;bind&quot;  : &quot;&quot;=绑定到手动事务, 字符串=绑定数据池同步事务
-    &quot;queue&quot; : 队列名称
-}, ...]</pre>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;keys&quot;&nbsp;&nbsp;:&nbsp;消息定位&nbsp;[消息类型,&nbsp;消息主键],
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:&nbsp;消息数据,&nbsp;null=删除&nbsp;keys&nbsp;指定的信息,&nbsp;其它=消息数据(包括数组)
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;指定消息队列池,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;bind&quot;&nbsp;&nbsp;:&nbsp;&quot;&quot;=绑定到手动事务,&nbsp;字符串=绑定数据池同步事务
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;queue&quot;&nbsp;:&nbsp;队列名称
+},&nbsp;...]</pre>
         </li>
     </ul>
     <h2 class="bottomBorder arguement">
@@ -315,29 +315,29 @@ public function mqTest($params = null) {
         <li>
             <div class="arguement bottomBorder">data<span>array</span></div>
             需要设置的消息集合, call的回调参数 <pre class="block">{
-    &quot;pool&quot;  : 指定消息队列池,
-    &quot;queue&quot; : 队列名称,
-    &quot;key&quot;   : 消息键,
-    &quot;data&quot;  :x消息数据, _fire 函数实现
-    &quot;this&quot;  : 当前并发信息 {
-        &quot;cMd5&quot; : 回调唯一值
-        &quot;cCid&quot; : 并发ID, 从1-n
-    }
-    &quot;msgId&quot; : 消息ID
-    &quot;count&quot; : 调用计数, 首次为 1
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;指定消息队列池,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;queue&quot;&nbsp;:&nbsp;队列名称,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;key&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消息键,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:x消息数据,&nbsp;_fire&nbsp;函数实现
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;this&quot;&nbsp;&nbsp;:&nbsp;当前并发信息&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:&nbsp;回调唯一值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:&nbsp;并发ID,&nbsp;从1-n
+&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgId&quot;&nbsp;:&nbsp;消息ID
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;:&nbsp;调用计数,&nbsp;首次为&nbsp;1
 }</pre>
         </li>
     </ul>
     <div class="block">
-        <pre class="block">返回结构: [{
-    &quot;result&quot; : 响应结果
-        true=成功, 删除队列
-        false=失败, 稍后重试, 每5次报错一次
-        数字=指定秒数后重试
-        其它=抛出错误, 稍后重试
-    &quot;count&quot;  : 调用计数
-    &quot;params&quot; : 调用参数
-}, ...]</pre>
+        <pre class="block">返回结构:&nbsp;[{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;响应结果
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true=成功,&nbsp;删除队列
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false=失败,&nbsp;稍后重试,&nbsp;每5次报错一次
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;数字=指定秒数后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其它=抛出错误,&nbsp;稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;&nbsp;:&nbsp;调用计数
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&nbsp;调用参数
+},&nbsp;...]</pre>
     </div>
     <h2 class="bottomBorder arguement">
         abstract protected function _begin()

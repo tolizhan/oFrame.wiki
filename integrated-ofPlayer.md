@@ -92,12 +92,12 @@
         创建一个播放器
     </h2>
     <div class="block">
-        <pre>&lt;div id=&quot;ofPlayerDiv&quot; style=&quot;width:300px; height:200px;&quot;&gt;&lt;/div&gt;
+        <pre>&lt;div&nbsp;id=&quot;ofPlayerDiv&quot;&nbsp;style=&quot;width:300px;&nbsp;height:200px;&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-var ofPlayerObj=new ofPlayerClass({
-    url  : &#039;player/ofplayer.swf&#039;,
-    vars : &#039;Ctn=false&amp;SkinURL=skin/defaultSE.zip&amp;JSenable=true&amp;file=http://www.hot.ee/whmusic5/raw.mp3&#039;,
-    obj  : document.getElementById(&#039;ofPlayerDiv&#039;)
+var&nbsp;ofPlayerObj=new&nbsp;ofPlayerClass({
+&nbsp;&nbsp;&nbsp;&nbsp;url&nbsp;&nbsp;:&nbsp;&#039;player/ofplayer.swf&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;vars&nbsp;:&nbsp;&#039;Ctn=false&amp;SkinURL=skin/defaultSE.zip&amp;JSenable=true&amp;file=http://www.hot.ee/whmusic5/raw.mp3&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;obj&nbsp;&nbsp;:&nbsp;document.getElementById(&#039;ofPlayerDiv&#039;)
 });
 &lt;/script&gt;
 <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/ofPlayer_demoCreate.jpg"></pre>
@@ -182,22 +182,22 @@ var ofPlayerObj=new ofPlayerClass({
                 <ul class="box">
                     <li>
                         <div class="arguement bottomBorder">jsOfPlayerFn(a, b, c, d)<span>修改播放器内部元素的大小</span></div>
-                        <pre>(&#039;play&#039;) : 播放
-(&#039;pause&#039;) : 暂停
-(&#039;playpause&#039;) : 播放/暂停
-(&#039;stop&#039;) : 停止
-(&#039;prev&#039;) : 上一曲
-(&#039;next&#039;) : 下一曲
-(&#039;mute&#039;) : 静音
-(&#039;unmute&#039;) : 取消静音
-(&#039;onoffmute&#039;) : 静音(开/关)
-(&#039;random&#039;) : 随机播放
-(&#039;unrandom&#039;) : 顺序播放
-(&#039;onoffrandom&#039;) : 随机&amp;顺序播放(开/关)
-(&#039;reload&#039;,&#039;lists.php&#039;) : 更换播放列表
-(&#039;reload&#039;,&#039;http://www.hot.ee/whmusic5/raw.mp3&#039;) : 播放单首地址
-(&#039;adjust&#039;, &#039;progress&#039;,&#039;prop&#039;,&#039;&#039;) : 禁用进度条
-(&#039;adjust&#039;, &#039;progress&#039;,&#039;prop&#039;,&#039;seek&#039;) : 启用进度条
+                        <pre>(&#039;play&#039;)&nbsp;:&nbsp;播放
+(&#039;pause&#039;)&nbsp;:&nbsp;暂停
+(&#039;playpause&#039;)&nbsp;:&nbsp;播放/暂停
+(&#039;stop&#039;)&nbsp;:&nbsp;停止
+(&#039;prev&#039;)&nbsp;:&nbsp;上一曲
+(&#039;next&#039;)&nbsp;:&nbsp;下一曲
+(&#039;mute&#039;)&nbsp;:&nbsp;静音
+(&#039;unmute&#039;)&nbsp;:&nbsp;取消静音
+(&#039;onoffmute&#039;)&nbsp;:&nbsp;静音(开/关)
+(&#039;random&#039;)&nbsp;:&nbsp;随机播放
+(&#039;unrandom&#039;)&nbsp;:&nbsp;顺序播放
+(&#039;onoffrandom&#039;)&nbsp;:&nbsp;随机&amp;顺序播放(开/关)
+(&#039;reload&#039;,&#039;lists.php&#039;)&nbsp;:&nbsp;更换播放列表
+(&#039;reload&#039;,&#039;http://www.hot.ee/whmusic5/raw.mp3&#039;)&nbsp;:&nbsp;播放单首地址
+(&#039;adjust&#039;,&nbsp;&#039;progress&#039;,&#039;prop&#039;,&#039;&#039;)&nbsp;:&nbsp;禁用进度条
+(&#039;adjust&#039;,&nbsp;&#039;progress&#039;,&#039;prop&#039;,&#039;seek&#039;)&nbsp;:&nbsp;启用进度条
 </pre>
                     </li>
                     <li>
@@ -248,18 +248,18 @@ var ofPlayerObj=new ofPlayerClass({
     </h2>
     <div class="block">
         <pre><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/ofPlayer_demoInterval.jpg" class="right">
-&lt;input id=&quot;timeStr&quot; style=&quot;width:200px;&quot; /&gt;
+&lt;input&nbsp;id=&quot;timeStr&quot;&nbsp;style=&quot;width:200px;&quot;&nbsp;/&gt;
 //基于上个例子,实时读取播放进度
 ofPlayerObj.insterIntervalFn(
-    function(a, index)//index为该方法索引
-    {
-       var fn=this.getIntervalFn(index);    //该监听的索引信息
-       fn.count;                //还剩下的执行次数
-       a;    //一个参数
-       this.$(&#039;timeStr&#039;).value = this.jsOfPlayerFn(&#039;getinfo&#039;,&#039;playback&#039;,&#039;TimeStr&#039;);
-    },
-    &#039;一个参数&#039;,
-    -1    //永久循环
+&nbsp;&nbsp;&nbsp;&nbsp;function(a,&nbsp;index)//index为该方法索引
+&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var&nbsp;fn=this.getIntervalFn(index);&nbsp;&nbsp;&nbsp;&nbsp;//该监听的索引信息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fn.count;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//还剩下的执行次数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a;&nbsp;&nbsp;&nbsp;&nbsp;//一个参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.$(&#039;timeStr&#039;).value&nbsp;=&nbsp;this.jsOfPlayerFn(&#039;getinfo&#039;,&#039;playback&#039;,&#039;TimeStr&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;一个参数&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;-1&nbsp;&nbsp;&nbsp;&nbsp;//永久循环
 )</pre>
     </div>
 </div>

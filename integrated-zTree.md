@@ -14,31 +14,31 @@
     </h2>
     <div class="block">
         <pre><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/zTree.jpg" class="right">&lt;script&gt;
-var setting = {
-    data: {
-        simpleData: {
-            enable: true
-        }
-    }
+var&nbsp;setting&nbsp;=&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;data:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;simpleData:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enable:&nbsp;true
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 };
-var zNodes =[
-    { id:1, pId:0, name:&quot;父节点1 - 展开&quot;, open:true},
-    { id:11, pId:1, name:&quot;父节点11 - 折叠&quot;},
-    { id:111, pId:11, name:&quot;叶子节点111&quot;},
-    { id:112, pId:11, name:&quot;叶子节点112&quot;},
-    { id:113, pId:11, name:&quot;叶子节点113&quot;},
-    { id:114, pId:11, name:&quot;叶子节点114&quot;},
-    { id:12, pId:1, name:&quot;父节点12 - 折叠&quot;},
-    { id:121, pId:12, name:&quot;叶子节点121&quot;},
-    { id:122, pId:12, name:&quot;叶子节点122&quot;},
-    { id:123, pId:12, name:&quot;叶子节点123&quot;},
-    { id:124, pId:12, name:&quot;叶子节点124&quot;},
-    { id:13, pId:1, name:&quot;父节点13 - 没有子节点&quot;, isParent:true},
-    { id:2, pId:0, name:&quot;父节点2 - 折叠&quot;},
-    { id:21, pId:2, name:&quot;父节点21 - 展开&quot;, open:true},
-    { id:3, pId:0, name:&quot;父节点3 - 没有子节点&quot;, isParent:true}
+var&nbsp;zNodes&nbsp;=[
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:1,&nbsp;pId:0,&nbsp;name:&quot;父节点1&nbsp;-&nbsp;展开&quot;,&nbsp;open:true},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:11,&nbsp;pId:1,&nbsp;name:&quot;父节点11&nbsp;-&nbsp;折叠&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:111,&nbsp;pId:11,&nbsp;name:&quot;叶子节点111&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:112,&nbsp;pId:11,&nbsp;name:&quot;叶子节点112&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:113,&nbsp;pId:11,&nbsp;name:&quot;叶子节点113&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:114,&nbsp;pId:11,&nbsp;name:&quot;叶子节点114&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:12,&nbsp;pId:1,&nbsp;name:&quot;父节点12&nbsp;-&nbsp;折叠&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:121,&nbsp;pId:12,&nbsp;name:&quot;叶子节点121&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:122,&nbsp;pId:12,&nbsp;name:&quot;叶子节点122&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:123,&nbsp;pId:12,&nbsp;name:&quot;叶子节点123&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:124,&nbsp;pId:12,&nbsp;name:&quot;叶子节点124&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:13,&nbsp;pId:1,&nbsp;name:&quot;父节点13&nbsp;-&nbsp;没有子节点&quot;,&nbsp;isParent:true},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:2,&nbsp;pId:0,&nbsp;name:&quot;父节点2&nbsp;-&nbsp;折叠&quot;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:21,&nbsp;pId:2,&nbsp;name:&quot;父节点21&nbsp;-&nbsp;展开&quot;,&nbsp;open:true},
+&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;id:3,&nbsp;pId:0,&nbsp;name:&quot;父节点3&nbsp;-&nbsp;没有子节点&quot;,&nbsp;isParent:true}
 ];
-window.L.open(&#039;zTree&#039;).init($(&quot;#treeDemo&quot;), setting, zNodes);
+window.L.open(&#039;zTree&#039;).init($(&quot;#treeDemo&quot;),&nbsp;setting,&nbsp;zNodes);
 &lt;/script&gt;</pre>
     </div>
 </div>

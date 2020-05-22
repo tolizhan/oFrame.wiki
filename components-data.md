@@ -20,11 +20,11 @@
         <pre>
 &lt;?php
 /**
- * 返回编码解码后的数据
- */
-$data = &#039;&lt;script&gt;&#039;
-json_encode($data);                 //&quot;&lt;script&gt;&quot;
-of_base_com_data::json($data);      //&quot;\u003Cscript\u003E&quot;
+&nbsp;*&nbsp;返回编码解码后的数据
+&nbsp;*/
+$data&nbsp;=&nbsp;&#039;&lt;script&gt;&#039;
+json_encode($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;&lt;script&gt;&quot;
+of_base_com_data::json($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;\u003Cscript\u003E&quot;
 </pre>
     </div>
     <h2 id="rule" class="bottomBorder arguement">
@@ -41,89 +41,89 @@ of_base_com_data::json($data);      //&quot;\u003Cscript\u003E&quot;
             校验规则
             <pre class="block">
 {
-    节点键, &quot;.&quot;与&quot;*&quot;为关键词, &quot;`&quot;为转义字符的分割键名 : 参数结构如下, 字符串代表数组的type {
-        &quot;type&quot;    : 值的类型 
-            数组=验证子节点键{
-                子节点键 : 同&quot;值的类型&quot;,
-                ...
-            },
-            &quot;@&quot;开头字符串=正则验证,
-            字符串=内置类型
-                &quot;int&quot;   : 整形, argv参数 {
-                    &quot;idem&quot; : 类型一致, 默认false,
-                    &quot;min&quot;  : 最小值,
-                    &quot;max&quot;  : 最大值,
-                }
-                &quot;float&quot; : 包括整型的浮点型, argv参数 {
-                    &quot;idem&quot; : 类型一致, 默认false,
-                    &quot;min&quot;  : 最小值,
-                    &quot;max&quot;  : 最大值,
-                }
-                &quot;text&quot;  : 包含数字类型文本, argv参数 {
-                    &quot;min&quot; : 最小长度,
-                    &quot;max&quot; : 最大长度
-                }
-                &quot;bool&quot;  : 布尔类型, argv参数 {
-                    &quot;format&quot; : 转换布尔, 
-                        默认=枚举方式[&quot;ok&quot;, &quot;true&quot;, &quot;success&quot;, &quot;on&quot;, &quot;yes&quot;, &quot;done&quot;, 1] 转true, 
-                        false=强制验证布尔类型,
-                        true=弱类型为true的均转true
-                }
-                &quot;date&quot;  : 时间类型, argv参数 {
-                    &quot;format&quot; : 格式化样式, 默认=&quot;Y-m-d H:i:s&quot;, false=不格式,
-                    &quot;min&quot;    : 最小时间,
-                    &quot;max&quot;    : 最大时间,
-                }
-                &quot;mail&quot;   : 验证邮箱, argv无参数
-                &quot;call&quot;   : 回调验证, null=验证成功, 其它=提示错误, argv参数符合回调结构, 接收参数 {
-                    &quot;check&quot; :&amp;引用的验证数据
-                }
-        &quot;default&quot; : 默认值, null=必存在, 其它=默认值
-        &quot;keys&quot;    : 按顺序验证<font color="red">键名</font>中各&quot;*&quot;的类型 [
-            null为不验证, 
-            type字符串验证类型(正则或内置), 
-            {&quot;type&quot; =&gt; 同&quot;值的类型&quot;, &quot;min&quot; =&gt; 数组最小个数, &quot;max&quot; =&gt; 数组最大个数},
-            ...
-        ],
-        &quot;argv&quot;    : 对应&quot;值的类型&quot;提供的参数 {
-            
-        }
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;节点键,&nbsp;&quot;.&quot;与&quot;*&quot;为关键词,&nbsp;&quot;`&quot;为转义字符的分割键名&nbsp;:&nbsp;参数结构如下,&nbsp;字符串代表数组的type&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;值的类型&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;数组=验证子节点键{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;子节点键&nbsp;:&nbsp;同&quot;值的类型&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;@&quot;开头字符串=正则验证,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;字符串=内置类型
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;int&quot;&nbsp;&nbsp;&nbsp;:&nbsp;整形,&nbsp;argv参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;idem&quot;&nbsp;:&nbsp;类型一致,&nbsp;默认false,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;min&quot;&nbsp;&nbsp;:&nbsp;最小值,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;max&quot;&nbsp;&nbsp;:&nbsp;最大值,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;float&quot;&nbsp;:&nbsp;包括整型的浮点型,&nbsp;argv参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;idem&quot;&nbsp;:&nbsp;类型一致,&nbsp;默认false,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;min&quot;&nbsp;&nbsp;:&nbsp;最小值,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;max&quot;&nbsp;&nbsp;:&nbsp;最大值,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;text&quot;&nbsp;&nbsp;:&nbsp;包含数字类型文本,&nbsp;argv参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;min&quot;&nbsp;:&nbsp;最小长度,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;max&quot;&nbsp;:&nbsp;最大长度
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;bool&quot;&nbsp;&nbsp;:&nbsp;布尔类型,&nbsp;argv参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;format&quot;&nbsp;:&nbsp;转换布尔,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;默认=枚举方式[&quot;ok&quot;,&nbsp;&quot;true&quot;,&nbsp;&quot;success&quot;,&nbsp;&quot;on&quot;,&nbsp;&quot;yes&quot;,&nbsp;&quot;done&quot;,&nbsp;1]&nbsp;转true,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false=强制验证布尔类型,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true=弱类型为true的均转true
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;date&quot;&nbsp;&nbsp;:&nbsp;时间类型,&nbsp;argv参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;format&quot;&nbsp;:&nbsp;格式化样式,&nbsp;默认=&quot;Y-m-d&nbsp;H:i:s&quot;,&nbsp;false=不格式,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;min&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;最小时间,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;max&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;最大时间,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mail&quot;&nbsp;&nbsp;&nbsp;:&nbsp;验证邮箱,&nbsp;argv无参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回调验证,&nbsp;null=验证成功,&nbsp;其它=提示错误,&nbsp;argv参数符合回调结构,&nbsp;接收参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;check&quot;&nbsp;:&amp;引用的验证数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;default&quot;&nbsp;:&nbsp;默认值,&nbsp;null=必存在,&nbsp;其它=默认值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;keys&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;按顺序验证<font color="red">键名</font>中各&quot;*&quot;的类型&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;null为不验证,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type字符串验证类型(正则或内置),&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;type&quot;&nbsp;=&gt;&nbsp;同&quot;值的类型&quot;,&nbsp;&quot;min&quot;&nbsp;=&gt;&nbsp;数组最小个数,&nbsp;&quot;max&quot;&nbsp;=&gt;&nbsp;数组最大个数},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;argv&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;对应&quot;值的类型&quot;提供的参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </li>
     </ul>
     <div class="block">
         <pre>
 &lt;?php
-$data = array(
-    &#039;user&#039;    =&gt; &#039;userName&#039;,
-    &#039;captcha&#039; =&gt; &#039;asdf&#039;,
-    &#039;data&#039;    =&gt; array(
-        &#039;mail&#039; =&gt; &#039;demo@test.com&#039;,
-        &#039;age&#039;  =&gt; &#039;12&#039;
-    )
+$data&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;user&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;userName&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;captcha&#039;&nbsp;=&gt;&nbsp;&#039;asdf&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;data&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;mail&#039;&nbsp;=&gt;&nbsp;&#039;demo@test.com&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;age&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;12&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;)
 );
-$error = of_base_com_data::rule($data, array(
-    //文本类型切必须存在
-    &#039;user&#039;      =&gt; &#039;text&#039;,
-    //文本类型自动填充
-    &#039;nike&#039;      =&gt; array(&#039;type&#039; =&gt; &#039;text&#039;, &#039;default&#039; =&gt; &#039;昵称&#039;),
-    //文本类型限制长度
-    &#039;captcha&#039;   =&gt; array(&#039;type&#039; =&gt; &#039;text&#039;, &#039;argv&#039; =&gt; array(&#039;min&#039; =&gt; 3, &#039;max&#039; =&gt; 3)),
-    //验证子类型
-    &#039;data.mail&#039; =&gt; &#039;mail&#039;,
-    //分组验证子类型
-    &#039;data&#039;      =&gt; array(
-        &#039;type&#039; =&gt; array(
-            //强制验证数据类型
-            &#039;age&#039; =&gt; array(&#039;type&#039; =&gt; &#039;int&#039;, &#039;argv&#039; =&gt; array(&#039;idem&#039; =&gt; true)),
-            //填充默认数据
-            &#039;sex&#039; =&gt; array(&#039;type&#039; =&gt; &#039;text&#039;, &#039;default&#039; =&gt; &#039;男&#039;),
-        )
-    ),
+$error&nbsp;=&nbsp;of_base_com_data::rule($data,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;//文本类型切必须存在
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;user&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;text&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;//文本类型自动填充
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;nike&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(&#039;type&#039;&nbsp;=&gt;&nbsp;&#039;text&#039;,&nbsp;&#039;default&#039;&nbsp;=&gt;&nbsp;&#039;昵称&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;//文本类型限制长度
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;captcha&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(&#039;type&#039;&nbsp;=&gt;&nbsp;&#039;text&#039;,&nbsp;&#039;argv&#039;&nbsp;=&gt;&nbsp;array(&#039;min&#039;&nbsp;=&gt;&nbsp;3,&nbsp;&#039;max&#039;&nbsp;=&gt;&nbsp;3)),
+&nbsp;&nbsp;&nbsp;&nbsp;//验证子类型
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;data.mail&#039;&nbsp;=&gt;&nbsp;&#039;mail&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;//分组验证子类型
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;data&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;type&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//强制验证数据类型
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;age&#039;&nbsp;=&gt;&nbsp;array(&#039;type&#039;&nbsp;=&gt;&nbsp;&#039;int&#039;,&nbsp;&#039;argv&#039;&nbsp;=&gt;&nbsp;array(&#039;idem&#039;&nbsp;=&gt;&nbsp;true)),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//填充默认数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;sex&#039;&nbsp;=&gt;&nbsp;array(&#039;type&#039;&nbsp;=&gt;&nbsp;&#039;text&#039;,&nbsp;&#039;default&#039;&nbsp;=&gt;&nbsp;&#039;男&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;),
 ));
 
-echo &#039;错误: &#039;; print_r($error);
+echo&nbsp;&#039;错误:&nbsp;&#039;;&nbsp;print_r($error);
 <font color="red">/*
 错误: Array
 (
@@ -132,7 +132,7 @@ echo &#039;错误: &#039;; print_r($error);
 )
 */
 </font>
-echo &#039;结果: &#039;; print_r($data);
+echo&nbsp;&#039;结果:&nbsp;&#039;;&nbsp;print_r($data);
 <font color="red">/*
 结果: Array
 (

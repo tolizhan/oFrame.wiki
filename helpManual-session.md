@@ -24,14 +24,14 @@
     <div class="block">
         <pre>
 /**
- * 描述 : mysql方式存储session 时,要创建如下表结构 
- * 注明 : CREATE TABLE `_of_base_session` (
- *           `hash` char(50) NOT NULL DEFAULT &#039;&#039; COMMENT &#039;SESSIONID&#039;,
- *           `data` mediumtext NOT NULL COMMENT &#039;存储数据&#039;,
- *           `time` timestamp NOT NULL DEFAULT &#039;1971-01-01 00:00:00&#039; COMMENT &#039;时间戳&#039;,
- *           PRIMARY KEY (`hash`),
- *           KEY `根据时间查询过期会话` (`time`) USING BTREE
- *       ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT=&#039;框架SESSION存储列表&#039;;
- */</pre>
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;mysql方式存储session&nbsp;时,要创建如下表结构&nbsp;
+&nbsp;*&nbsp;注明&nbsp;:&nbsp;CREATE&nbsp;TABLE&nbsp;`_of_base_session`&nbsp;(
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`hash`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;&#039;&nbsp;COMMENT&nbsp;&#039;SESSIONID&#039;,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`data`&nbsp;mediumtext&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;存储数据&#039;,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`time`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;1971-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;时间戳&#039;,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(`hash`),
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;`根据时间查询过期会话`&nbsp;(`time`)&nbsp;USING&nbsp;BTREE
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8&nbsp;COMMENT=&#039;框架SESSION存储列表&#039;;
+&nbsp;*/</pre>
     </div>
 </div>

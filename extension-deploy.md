@@ -6,37 +6,37 @@
     <div class="block"> 放在扩展根目录的 config.php 文件
         <pre>
 &lt;?php
-return array(
-    &#039;properties&#039; =&gt; array(                                  //扩展相关属性
-        &#039;name&#039;        =&gt; &#039;扩展名称&#039;,                         //显示给用户的扩展名
-        &#039;version&#039;     =&gt; &#039;1.0&#039;,                             //当前版本号
-        &#039;description&#039; =&gt; &#039;描述&#039;,                            //简单说明扩展的功能
-        &#039;changeLog&#039;   =&gt; array(                             //按时间升序说明每版本的更新内容
-            &#039;1.0&#039;     =&gt; &#039;更新说明&#039;
-        )
-    ),
-    &#039;database&#039; =&gt; array(                                    //指定备份数据库
-        &#039;default&#039; =&gt; array()                                //配置文件连接池 =&gt; 未来扩展参数
-    ),
-    &#039;options&#039; =&gt; &#039;main_demo::test&#039;,                         //选项界面,当点击扩展管理界面中的选项按钮时会调用main_demo对象的test方法
-    &#039;update&#039; =&gt; array(                                      /*接受一个数组参数 { <font color="red">可参看 of_base_extension_manager::setupExtension</font>
-                                                                &#039;callMsgFun&#039; : 输出消息(call_user_func支持的格式)
-                                                                &#039;nowVersion&#039; : 升级时为旧版本号,新安装为null,
-                                                                &#039;newVersion&#039; : 更新后版本,卸载为null,
-                                                                &#039;position&#039;   : 触发位置(before或after),
-                                                                &#039;state&#039;      : 安装状态,可修改false或字符串打印信息 以停止安装(before)或改变结果(after)
-                                                            }*/
-        &#039;before&#039; =&gt; &#039;main_demo::updateBeforeOrAfter&#039;,       //更新前调用
-        &#039;after&#039;  =&gt; &#039;main_demo::updateBeforeOrAfter&#039;        //更新后调用
-    ),
-    &#039;matches&#039; =&gt; array(
-        &#039;main_demo::test&#039; =&gt; array(                         //当访问以下路径时会调用main_demo对象的test方法
-            &#039;demo_ofControllers::viewTest&#039;,                 //<font color="red">匹配路径参考为调度的&quot;类名::方法&quot;</font>
-            &#039;of_ex::func&#039;,                                  //<font color="red">of_ex在_of.extension.exclusive可配置, func为可变参数, 访问地址要附加参数&amp;e=扩展键</font>
-                                                            //访问方式 &quot;框架路径/index.php?c=of_ex&amp;a=func&amp;e=extKey&quot;
-            &#039;@demo_ofControllers.*@i&#039;                       //<font color="red">以@开始的字符串,按正则处理</font>
-        )
-    )
+return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;properties&#039;&nbsp;=&gt;&nbsp;array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//扩展相关属性
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;name&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;扩展名称&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//显示给用户的扩展名
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;version&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;1.0&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//当前版本号
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;description&#039;&nbsp;=&gt;&nbsp;&#039;描述&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//简单说明扩展的功能
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;changeLog&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//按时间升序说明每版本的更新内容
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;1.0&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;更新说明&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;database&#039;&nbsp;=&gt;&nbsp;array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//指定备份数据库
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;default&#039;&nbsp;=&gt;&nbsp;array()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//配置文件连接池&nbsp;=&gt;&nbsp;未来扩展参数
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;options&#039;&nbsp;=&gt;&nbsp;&#039;main_demo::test&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//选项界面,当点击扩展管理界面中的选项按钮时会调用main_demo对象的test方法
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;update&#039;&nbsp;=&gt;&nbsp;array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*接受一个数组参数&nbsp;{&nbsp;<font color="red">可参看 of_base_extension_manager::setupExtension</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;callMsgFun&#039;&nbsp;:&nbsp;输出消息(call_user_func支持的格式)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;nowVersion&#039;&nbsp;:&nbsp;升级时为旧版本号,新安装为null,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;newVersion&#039;&nbsp;:&nbsp;更新后版本,卸载为null,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;position&#039;&nbsp;&nbsp;&nbsp;:&nbsp;触发位置(before或after),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;state&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;安装状态,可修改false或字符串打印信息&nbsp;以停止安装(before)或改变结果(after)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}*/
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;before&#039;&nbsp;=&gt;&nbsp;&#039;main_demo::updateBeforeOrAfter&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//更新前调用
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;after&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;main_demo::updateBeforeOrAfter&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//更新后调用
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;matches&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;main_demo::test&#039;&nbsp;=&gt;&nbsp;array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//当访问以下路径时会调用main_demo对象的test方法
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;demo_ofControllers::viewTest&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">匹配路径参考为调度的&quot;类名::方法&quot;</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;of_ex::func&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">of_ex在_of.extension.exclusive可配置, func为可变参数, 访问地址要附加参数&amp;e=扩展键</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//访问方式&nbsp;&quot;框架路径/index.php?c=of_ex&amp;a=func&amp;e=extKey&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;@demo_ofControllers.*@i&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">以@开始的字符串,按正则处理</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;)
 );</pre>
     </div>
     <h2 class="bottomBorder"> 类文件 </h2>
@@ -44,26 +44,26 @@ return array(
         <pre>
 &lt;?php
 /**
- * 描述 : 如果存在main方法,将在类文件对象初始化时调用
- */
-function main(&amp;$params) {
-    //这是一个对象,所以要用$this调用方法
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;如果存在main方法,将在类文件对象初始化时调用
+&nbsp;*/
+function&nbsp;main(&amp;$params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//这是一个对象,所以要用$this调用方法
 }
 
 /**
- * 描述 : 配置文件中 &#039;main_demo::test&#039; 的入口文件
- * 参数 : 
- *     &amp;params : 可修改调度信息 {
- *          &quot;class&quot;  : &amp;调度类名, 
- *          &quot;action&quot; : &amp;调度方法, 
- *          &quot;check&quot;  : &amp;校验参数
- *      }
- */
-function test(&amp;$params) {
-    //打印绑定参数
-    print_r($params);
-    //打印常量演示 <a href="extension-function">更多方法</a>
-    print_r($this-&gt;_getConst());
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;配置文件中&nbsp;&#039;main_demo::test&#039;&nbsp;的入口文件
+&nbsp;*&nbsp;参数&nbsp;:&nbsp;
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;params&nbsp;:&nbsp;可修改调度信息&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;class&quot;&nbsp;&nbsp;:&nbsp;&amp;调度类名,&nbsp;
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;action&quot;&nbsp;:&nbsp;&amp;调度方法,&nbsp;
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;check&quot;&nbsp;&nbsp;:&nbsp;&amp;校验参数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*/
+function&nbsp;test(&amp;$params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//打印绑定参数
+&nbsp;&nbsp;&nbsp;&nbsp;print_r($params);
+&nbsp;&nbsp;&nbsp;&nbsp;//打印常量演示&nbsp;<a href="extension-function">更多方法</a>
+&nbsp;&nbsp;&nbsp;&nbsp;print_r($this-&gt;_getConst());
 }</pre>
     </div>
     <h2 class="bottomBorder">

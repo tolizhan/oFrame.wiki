@@ -17,31 +17,31 @@
             匹配数据
             <div class="arguement bottomBorder">argv<span>element, array</span></div>
             配置参数 <pre class="block">{
-    &quot;bind&quot; : 指定依照的属性值, 数组, 默认=[&quot;-data&quot;, &quot;name&quot;]
-    &quot;mark&quot; : 锚点注释, 字符串, 默认=&quot;-data&quot;, 如: &lt;!---data=bind--&gt;
-    &quot;call&quot; : 绑定回调, 默认无 {
-        &quot;fill&quot; : 填充数据时回调 {
-            绑定值 : 回调函数, 返回false停止默认匹配, this=结构 {
-                &quot;type&quot;  : 触发类型
-                &quot;bind&quot;  : 当前匹配键
-                &quot;data&quot;  : 传入的匹配数据
-                &quot;argv&quot;  : 匹配参数
-                &quot;value&quot; : 当前匹配值(回调中可修改)
-                &quot;node&quot;  : 匹配的节点
-            }
-        },
-        &quot;each&quot; : 遍历数据时回调 {
-            绑定值 : 回调函数, 返回false停止默认匹配, this=结构 {
-                &quot;type&quot;  : 触发类型
-                &quot;bind&quot;  : 当前匹配键
-                &quot;data&quot;  : 传入的匹配数据
-                &quot;argv&quot;  : 匹配参数
-                &quot;value&quot; : 当前匹配值(回调中可修改)
-                &quot;node&quot;  : 匹配的节点, 可修改(单标签或注释时将依次将模版加入上方)
-                &quot;tmpl&quot;  : 遍历模版, 可修改(模版包在一个标签中)
-            }
-        }
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;bind&quot;&nbsp;:&nbsp;指定依照的属性值,&nbsp;数组,&nbsp;默认=[&quot;-data&quot;,&nbsp;&quot;name&quot;]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:&nbsp;锚点注释,&nbsp;字符串,&nbsp;默认=&quot;-data&quot;,&nbsp;如:&nbsp;&lt;!---data=bind--&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;绑定回调,&nbsp;默认无&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;fill&quot;&nbsp;:&nbsp;填充数据时回调&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;绑定值&nbsp;:&nbsp;回调函数,&nbsp;返回false停止默认匹配,&nbsp;this=结构&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;&nbsp;:&nbsp;触发类型
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;bind&quot;&nbsp;&nbsp;:&nbsp;当前匹配键
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:&nbsp;传入的匹配数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;argv&quot;&nbsp;&nbsp;:&nbsp;匹配参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;value&quot;&nbsp;:&nbsp;当前匹配值(回调中可修改)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;node&quot;&nbsp;&nbsp;:&nbsp;匹配的节点
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;each&quot;&nbsp;:&nbsp;遍历数据时回调&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;绑定值&nbsp;:&nbsp;回调函数,&nbsp;返回false停止默认匹配,&nbsp;this=结构&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;&nbsp;:&nbsp;触发类型
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;bind&quot;&nbsp;&nbsp;:&nbsp;当前匹配键
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:&nbsp;传入的匹配数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;argv&quot;&nbsp;&nbsp;:&nbsp;匹配参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;value&quot;&nbsp;:&nbsp;当前匹配值(回调中可修改)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;node&quot;&nbsp;&nbsp;:&nbsp;匹配的节点,&nbsp;可修改(单标签或注释时将依次将模版加入上方)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tmpl&quot;&nbsp;&nbsp;:&nbsp;遍历模版,&nbsp;可修改(模版包在一个标签中)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
     </div>
     <h2 class="bottomBorder">
@@ -62,91 +62,91 @@
  -     ]
  - }
 --&gt;</font>
-&lt;div id=&quot;li&quot;&gt;
-    &lt;span -data=&quot;aa&quot;&gt;&lt;/span&gt;
-    &lt;div name=&quot;bb&quot;&gt;&lt;/div&gt;
-    &lt;div name=&quot;cc&quot;&gt;
-        &lt;span name=&quot;dd&quot;&gt;&lt;/span&gt;
-    &lt;/div&gt;
-    &lt;input type=&quot;radio&quot; name=&quot;ee&quot; value=&quot;1&quot;&gt;
-    &lt;input type=&quot;radio&quot; name=&quot;ee&quot; value=&quot;2&quot;&gt;
-    &lt;select multiple=&quot;multiple&quot; name=&quot;ff&quot;&gt;
-        &lt;option&gt;Multiple&lt;/option&gt;
-        &lt;option value=&quot;aa&quot;&gt;Multiple2&lt;/option&gt;
-        &lt;option selected=&quot;selected&quot;&gt;Multiple3&lt;/option&gt;
-    &lt;/select&gt;
-    &lt;ul name=&quot;ul&quot;&gt;
-        &lt;li name=&quot;li&quot;&gt;
-            &lt;ul -data=&quot;each&quot;&gt;
-                &lt;li name=&quot;item&quot;&gt;
-                    &lt;img name=&quot;img&quot; width=&quot;50px&quot;&gt;
-                &lt;/li&gt;
-            &lt;/ul&gt;
-        &lt;/li&gt;
-    &lt;/ul&gt;
-    &lt;select name=&quot;zz&quot;&gt;
-        &lt;option&gt;默认&lt;/option&gt;
-        &lt;option name=&quot;aazz&quot;&gt;aa&lt;/option&gt;
-    &lt;/select&gt;
-    &lt;textarea name=&quot;gg&quot; id=&quot;&quot; cols=&quot;30&quot; rows=&quot;2&quot;&gt;&lt;/textarea&gt;
-    &lt;br&gt;
-    &lt;!---data=hh --&gt;
+&lt;div&nbsp;id=&quot;li&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;-data=&quot;aa&quot;&gt;&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;name=&quot;bb&quot;&gt;&lt;/div&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;name=&quot;cc&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;name=&quot;dd&quot;&gt;&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;type=&quot;radio&quot;&nbsp;name=&quot;ee&quot;&nbsp;value=&quot;1&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;type=&quot;radio&quot;&nbsp;name=&quot;ee&quot;&nbsp;value=&quot;2&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;select&nbsp;multiple=&quot;multiple&quot;&nbsp;name=&quot;ff&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;Multiple&lt;/option&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;value=&quot;aa&quot;&gt;Multiple2&lt;/option&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;selected=&quot;selected&quot;&gt;Multiple3&lt;/option&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/select&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul&nbsp;name=&quot;ul&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&nbsp;name=&quot;li&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul&nbsp;-data=&quot;each&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&nbsp;name=&quot;item&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;img&nbsp;name=&quot;img&quot;&nbsp;width=&quot;50px&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/li&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/li&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;select&nbsp;name=&quot;zz&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;默认&lt;/option&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;option&nbsp;name=&quot;aazz&quot;&gt;aa&lt;/option&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/select&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;textarea&nbsp;name=&quot;gg&quot;&nbsp;id=&quot;&quot;&nbsp;cols=&quot;30&quot;&nbsp;rows=&quot;2&quot;&gt;&lt;/textarea&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;!---data=hh&nbsp;--&gt;
 &lt;/div&gt;
 &lt;script&gt;
-var activities = {
-    &quot;aa&quot; : &quot;-data填充aa&quot;,                   //&quot;-data&quot; 绑定 &quot;aa&quot;
-    &quot;bb&quot; : &quot;name填充bb&quot;,                    //&quot;name&quot; 绑定 &quot;bb&quot;
-    &quot;cc&quot; : {                                //&lt;font color=&quot;red&quot;&gt;&quot;cc&quot; 中的 &quot;bb&quot; 也会被父同名 填充, 但优先级低&lt;/font&gt;
-        &quot;dd&quot; : &quot;深度填充dd&quot;                 //深度绑定 dd
-    },
-    &quot;ee&quot; : 2,                               //选择单选框或复选框, 不判断类型
-    &quot;ff&quot; : [&quot;Multiple&quot;, &quot;aa&quot;],              //选择多选列表
-    &quot;gg&quot; : &quot;文本域填充&quot;,                    //文本域填充
-    &quot;hh&quot; : &quot;锚点注释填充&quot;,
-    &quot;ul&quot; : [                                //遍历绑定, 会触发 each 事件
-        {
-            &quot;li&quot;  : &quot;覆盖填充&quot;              //克隆ul子节点, 向[name=li]的text赋值
-        },
-        {
-            &quot;img&quot; : &quot;a.jpg&quot;                 //克隆ul子节点, 向[name=img]的src赋值
-        },
-        {
-            &quot;each&quot; : [                      //克隆ul子节点后, 继续克隆[-data=&quot;each&quot;]的子节点
-                {&quot;item&quot; : 1},               //克隆 each 子节点, 向[name=&quot;item&quot;]的text赋值
-                {&quot;item&quot; : 2},               //克隆 each 子节点, 向[name=&quot;item&quot;]的text赋值
-            ]
-        }
-    ],
-    &#039;yy&#039; : [                                //不存在数据处理
-        {&quot;aazz&quot; : &#039;创建div1&#039;},
-        {&quot;aazz&quot; : &#039;创建div2&#039;}
-    ],
-    &#039;zz&#039; : [                                //保留默认值回调
-        {&quot;aazz&quot; : 1},
-        {&quot;aazz&quot; : 2}
-    ]
+var&nbsp;activities&nbsp;=&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;aa&quot;&nbsp;:&nbsp;&quot;-data填充aa&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;-data&quot;&nbsp;绑定&nbsp;&quot;aa&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;bb&quot;&nbsp;:&nbsp;&quot;name填充bb&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;name&quot;&nbsp;绑定&nbsp;&quot;bb&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;cc&quot;&nbsp;:&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&lt;font&nbsp;color=&quot;red&quot;&gt;&quot;cc&quot;&nbsp;中的&nbsp;&quot;bb&quot;&nbsp;也会被父同名&nbsp;填充,&nbsp;但优先级低&lt;/font&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;dd&quot;&nbsp;:&nbsp;&quot;深度填充dd&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//深度绑定&nbsp;dd
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;ee&quot;&nbsp;:&nbsp;2,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//选择单选框或复选框,&nbsp;不判断类型
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;ff&quot;&nbsp;:&nbsp;[&quot;Multiple&quot;,&nbsp;&quot;aa&quot;],&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//选择多选列表
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;gg&quot;&nbsp;:&nbsp;&quot;文本域填充&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文本域填充
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;hh&quot;&nbsp;:&nbsp;&quot;锚点注释填充&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;ul&quot;&nbsp;:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//遍历绑定,&nbsp;会触发&nbsp;each&nbsp;事件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;li&quot;&nbsp;&nbsp;:&nbsp;&quot;覆盖填充&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//克隆ul子节点,&nbsp;向[name=li]的text赋值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;img&quot;&nbsp;:&nbsp;&quot;a.jpg&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//克隆ul子节点,&nbsp;向[name=img]的src赋值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;each&quot;&nbsp;:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//克隆ul子节点后,&nbsp;继续克隆[-data=&quot;each&quot;]的子节点
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;item&quot;&nbsp;:&nbsp;1},&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//克隆&nbsp;each&nbsp;子节点,&nbsp;向[name=&quot;item&quot;]的text赋值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;item&quot;&nbsp;:&nbsp;2},&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//克隆&nbsp;each&nbsp;子节点,&nbsp;向[name=&quot;item&quot;]的text赋值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;],
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;yy&#039;&nbsp;:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//不存在数据处理
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;aazz&quot;&nbsp;:&nbsp;&#039;创建div1&#039;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;aazz&quot;&nbsp;:&nbsp;&#039;创建div2&#039;}
+&nbsp;&nbsp;&nbsp;&nbsp;],
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;zz&#039;&nbsp;:&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//保留默认值回调
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;aazz&quot;&nbsp;:&nbsp;1},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;aazz&quot;&nbsp;:&nbsp;2}
+&nbsp;&nbsp;&nbsp;&nbsp;]
 };
 
-L.open(&#039;oFill&#039;)(document.getElementById(&quot;li&quot;), activities, {
-    &quot;call&quot; : {
-        &quot;fill&quot; : {
-            &quot;item&quot; : function () {          //[name=&quot;item&quot;]填充时触发回调
-                this.value += 1;            //修改填充值
-            }
-        },
-        &quot;each&quot; : {
-            &quot;ul&quot; : function () {            //[name=ul]遍历开始时触发, 添加&quot;默认&quot;标签
-                $(this.node).append(&#039;&lt;li&gt;添加默认值&lt;/li&gt;&#039;);
-            },
-            &quot;yy&quot; : function () {            //创建模板
-                this.node = $(&#039;&lt;!-- test --&gt;&#039;).appendTo(document.body).get(0);
-                this.tmpl = $(&#039;&lt;div&gt;&lt;div name=&quot;aazz&quot;&gt;&lt;/div&gt;&lt;/div&gt;&#039;).get(0);
-            },
-            &quot;zz&quot; : function () {            //修改模板
-                $(&#039;:eq(0)&#039;, this.tmpl).appendTo(this.node);
-            }
-        }
-    }
+L.open(&#039;oFill&#039;)(document.getElementById(&quot;li&quot;),&nbsp;activities,&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;fill&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;item&quot;&nbsp;:&nbsp;function&nbsp;()&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//[name=&quot;item&quot;]填充时触发回调
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.value&nbsp;+=&nbsp;1;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//修改填充值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;each&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;ul&quot;&nbsp;:&nbsp;function&nbsp;()&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//[name=ul]遍历开始时触发,&nbsp;添加&quot;默认&quot;标签
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$(this.node).append(&#039;&lt;li&gt;添加默认值&lt;/li&gt;&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;yy&quot;&nbsp;:&nbsp;function&nbsp;()&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//创建模板
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.node&nbsp;=&nbsp;$(&#039;&lt;!--&nbsp;test&nbsp;--&gt;&#039;).appendTo(document.body).get(0);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.tmpl&nbsp;=&nbsp;$(&#039;&lt;div&gt;&lt;div&nbsp;name=&quot;aazz&quot;&gt;&lt;/div&gt;&lt;/div&gt;&#039;).get(0);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;zz&quot;&nbsp;:&nbsp;function&nbsp;()&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//修改模板
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$(&#039;:eq(0)&#039;,&nbsp;this.tmpl).appendTo(this.node);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 });
 &lt;/script&gt;</pre>
     </div>

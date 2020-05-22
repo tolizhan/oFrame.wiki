@@ -19,21 +19,21 @@
     </h2>
     <div class="block">
         <pre>
-<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/wDate.jpg" class="right">&lt;input id=&quot;wDateInput&quot; type=&quot;text&quot; /&gt;
-&lt;div id=&#039;wDateDiv&#039;&gt;&lt;/div&gt;
+<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/wDate.jpg" class="right">&lt;input&nbsp;id=&quot;wDateInput&quot;&nbsp;type=&quot;text&quot;&nbsp;/&gt;
+&lt;div&nbsp;id=&#039;wDateDiv&#039;&gt;&lt;/div&gt;
 &lt;script&gt;
 //第一种控件操作方式
-window.L.open(&#039;wDate&#039;, {
-    &#039;obj&#039; : document.getElementById(&#039;wDateInput&#039;),    //需绑定的对象
-    &#039;eventType&#039; : &#039;focus&#039;,    //绑定的触发事件,默认click
-    &#039;params&#039; : {&#039;readOnly&#039; : true}    //传递WdatePicker的参数
+window.L.open(&#039;wDate&#039;,&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;obj&#039;&nbsp;:&nbsp;document.getElementById(&#039;wDateInput&#039;),&nbsp;&nbsp;&nbsp;&nbsp;//需绑定的对象
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;eventType&#039;&nbsp;:&nbsp;&#039;focus&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//绑定的触发事件,默认click
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;:&nbsp;{&#039;readOnly&#039;&nbsp;:&nbsp;true}&nbsp;&nbsp;&nbsp;&nbsp;//传递WdatePicker的参数
 });
 //第二种控件操作方式
 window.L.open(&#039;wDate&#039;)({
-    &#039;eCont&#039;    : &#039;wDateDiv&#039;, 
-    &#039;onpicked&#039; : function(dp){
-        alert(&#039;你选择的日期是:&#039;+dp.cal.getDateStr())
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;eCont&#039;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;wDateDiv&#039;,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;onpicked&#039;&nbsp;:&nbsp;function(dp){
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(&#039;你选择的日期是:&#039;+dp.cal.getDateStr())
+&nbsp;&nbsp;&nbsp;&nbsp;}
 });
 &lt;/script&gt;
 &lt;/script&gt;</pre>

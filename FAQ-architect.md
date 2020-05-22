@@ -33,30 +33,30 @@
         <pre>
 &lt;?php
 //加载核心
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
-//调度代码, <font color="red">这里的&quot;c&quot;参数假设是 &quot;demo_test&quot;, &quot;a&quot;参数为 &quot;index&quot;</font>
-if (isset($_GET[&#039;c&#039;])) {
-    //类名, 动作, 安全校验 <font color="red">只要加载类返回 true 就可以通过网络访问</font>
-    $result = of::dispatch($_GET[&#039;c&#039;], isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;, true);
-    //返回数组转成json
-    if (is_array($result)) echo of_base_com_data::json($result);
+//调度代码,&nbsp;<font color="red">这里的&quot;c&quot;参数假设是 &quot;demo_test&quot;, &quot;a&quot;参数为 &quot;index&quot;</font>
+if&nbsp;(isset($_GET[&#039;c&#039;]))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//类名,&nbsp;动作,&nbsp;安全校验&nbsp;<font color="red">只要加载类返回 true 就可以通过网络访问</font>
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;of::dispatch($_GET[&#039;c&#039;],&nbsp;isset($_GET[&#039;a&#039;])&nbsp;?&nbsp;$_GET[&#039;a&#039;]&nbsp;:&nbsp;&#039;index&#039;,&nbsp;true);
+&nbsp;&nbsp;&nbsp;&nbsp;//返回数组转成json
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(is_array($result))&nbsp;echo&nbsp;of_base_com_data::json($result);
 }
 </pre>
         <h4 class="arguement">创建调用文件 /demo/test.php</h4>
         <pre>
 &lt;?php
-//控制层类名以 ctrl_ 开头
-class demo_test extends L {
-    /**
-     * 描述 : 通过<font color="red">index.php?c=demo_test</font>访问
-     */
-    function index() {
-        调用成功
-    }
+//控制层类名以&nbsp;ctrl_&nbsp;开头
+class&nbsp;demo_test&nbsp;extends&nbsp;L&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;通过<font color="red">index.php?c=demo_test</font>访问
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;index()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;调用成功
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 //<font color="red">返回与安全校验相同值时才能调用</font>
-return true;</pre>
+return&nbsp;true;</pre>
     </div>
     <h2 class="bottomBorder">
         设计一个MVC模式
@@ -66,28 +66,28 @@ return true;</pre>
         <pre>
 &lt;?php
 //<font color="red">建立 M层: model, V层: view, C层: ctrl 对应文件夹</font>
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
-//调度代码, <font color="red">这里的&quot;c&quot;参数假设是 &quot;demo_test&quot;, &quot;a&quot;参数为 &quot;index&quot;</font>
-if (isset($_GET[&#039;c&#039;])) {
-    //直接调用 ctrl_demo_test 实例中的 index 方法, <font color="red">直接访问 ctrl_ 层, 所以不需要安全校验 null</font>
-    $result = <a href="helpManual-controller">of::dispatch</a>(<font color="red">&#039;ctrl_&#039;</font> . $_GET[&#039;c&#039;], isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;,  null);
-    //返回数组转成json
-    if (is_array($result)) echo json_encode($result);
+//调度代码,&nbsp;<font color="red">这里的&quot;c&quot;参数假设是 &quot;demo_test&quot;, &quot;a&quot;参数为 &quot;index&quot;</font>
+if&nbsp;(isset($_GET[&#039;c&#039;]))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//直接调用&nbsp;ctrl_demo_test&nbsp;实例中的&nbsp;index&nbsp;方法,&nbsp;<font color="red">直接访问 ctrl_ 层, 所以不需要安全校验 null</font>
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;<a href="helpManual-controller">of::dispatch</a>(<font color="red">&#039;ctrl_&#039;</font>&nbsp;.&nbsp;$_GET[&#039;c&#039;],&nbsp;isset($_GET[&#039;a&#039;])&nbsp;?&nbsp;$_GET[&#039;a&#039;]&nbsp;:&nbsp;&#039;index&#039;,&nbsp;&nbsp;null);
+&nbsp;&nbsp;&nbsp;&nbsp;//返回数组转成json
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(is_array($result))&nbsp;echo&nbsp;json_encode($result);
 }
 </pre>
         <h4 class="arguement">创建控制层 /ctrl/demo/test.php</h4>
         <pre>
 &lt;?php
-//控制层类名以 ctrl_ 开头
-class ctrl_demo_test extends L {
-    /**
-     * 描述 : 通过<font color="red">index.php?c=demo_test</font>访问
-     */
-    function index() {
-        //调用model方法
-        model_demo_test::index();
-    }
+//控制层类名以&nbsp;ctrl_&nbsp;开头
+class&nbsp;ctrl_demo_test&nbsp;extends&nbsp;L&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;通过<font color="red">index.php?c=demo_test</font>访问
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;index()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调用model方法
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;model_demo_test::index();
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
     </div>
     <h2 class="bottomBorder">
@@ -98,37 +98,37 @@ class ctrl_demo_test extends L {
         <pre>
 &lt;?php
 //<font color="red">建立一个 group 文件后在其内建立 M层: model, V层: view, C层: ctrl 对应文件夹</font>
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
-//调度代码, 这里的&quot;c&quot;参数假设是 &quot;group_demo_test&quot;, &quot;a&quot;参数为 &quot;index&quot;, <font color="red">group 假定分组</font>
-if (isset($_GET[&#039;c&#039;])) {
-    //提取组信息
-    $temp = explode(&#039;_&#039;, $_GET[&#039;c&#039;], 2);
-    //直接调用 group_ctrl_demo_test 实例中的 index 方法, 直接访问 ctrl 层, 所以不需要安全校验 null
-    $result = of::dispatch(
-        $temp[0] . &#039;\\ctrl\\&#039; . strtr($temp[1], &#039;_&#039;, &#039;\\&#039;),
-        isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;,
-        null
-    );
-    //返回数组转成json
-    if (is_array($result)) echo json_encode($result);
+//调度代码,&nbsp;这里的&quot;c&quot;参数假设是&nbsp;&quot;group_demo_test&quot;,&nbsp;&quot;a&quot;参数为&nbsp;&quot;index&quot;,&nbsp;<font color="red">group 假定分组</font>
+if&nbsp;(isset($_GET[&#039;c&#039;]))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//提取组信息
+&nbsp;&nbsp;&nbsp;&nbsp;$temp&nbsp;=&nbsp;explode(&#039;_&#039;,&nbsp;$_GET[&#039;c&#039;],&nbsp;2);
+&nbsp;&nbsp;&nbsp;&nbsp;//直接调用&nbsp;group_ctrl_demo_test&nbsp;实例中的&nbsp;index&nbsp;方法,&nbsp;直接访问&nbsp;ctrl&nbsp;层,&nbsp;所以不需要安全校验&nbsp;null
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;of::dispatch(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$temp[0]&nbsp;.&nbsp;&#039;\\ctrl\\&#039;&nbsp;.&nbsp;strtr($temp[1],&nbsp;&#039;_&#039;,&nbsp;&#039;\\&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isset($_GET[&#039;a&#039;])&nbsp;?&nbsp;$_GET[&#039;a&#039;]&nbsp;:&nbsp;&#039;index&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;null
+&nbsp;&nbsp;&nbsp;&nbsp;);
+&nbsp;&nbsp;&nbsp;&nbsp;//返回数组转成json
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(is_array($result))&nbsp;echo&nbsp;json_encode($result);
 }
 </pre>
         <h4 class="arguement">创建控制层 /group/ctrl/demo/test.php</h4>
         <pre>
 &lt;?php
-namespace group\ctrl\demo;
-use group\model;
+namespace&nbsp;group\ctrl\demo;
+use&nbsp;group\model;
 
 //<font color="red">注意在命名空间下使用框架要加&quot;\&quot;</font>
-class test extends \L {
-    /**
-     * 描述 : 通过index.php?c=group_demo_test访问
-     */
-    function index() {
-        //调用model方法
-        model\demo\test::index();
-    }
+class&nbsp;test&nbsp;extends&nbsp;\L&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;通过index.php?c=group_demo_test访问
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;index()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调用model方法
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;model\demo\test::index();
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
     </div>
     <h2 class="bottomBorder">
@@ -139,62 +139,62 @@ class test extends \L {
         <pre>
 &lt;?php
 //<font color="red">路由核心, 这里做一个深入演示, 有很多方法解决类似问题</font>
-class core_route {
-    //当前路由
-    private static $route = &#039;&#039;;
+class&nbsp;core_route&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//当前路由
+&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;static&nbsp;$route&nbsp;=&nbsp;&#039;&#039;;
 
-    /**
-     * 描述 : 初始化
-     */
-    public static function init() {
-        //注入快捷方法到L类, 用来切换路由
-        of::link(&#039;route&#039;, &#039;$route = null&#039;, &#039;core_route::route($route);&#039;);
-        //重写寻类规则
-        of::event(&#039;of::loadClass&#039;, array(
-            &#039;classPre&#039; =&gt; &#039;&#039;,
-            &#039;asCall&#039;   =&gt; &#039;core_route::loadClass&#039;
-        ));
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;初始化
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;static&nbsp;function&nbsp;init()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//注入快捷方法到L类,&nbsp;用来切换路由
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of::link(&#039;route&#039;,&nbsp;&#039;$route&nbsp;=&nbsp;null&#039;,&nbsp;&#039;core_route::route($route);&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//重写寻类规则
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of::event(&#039;of::loadClass&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;classPre&#039;&nbsp;=&gt;&nbsp;&#039;&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;core_route::loadClass&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;));
+&nbsp;&nbsp;&nbsp;&nbsp;}
 
-    /**
-     * 描述 : 切换或读取路由
-     * 参数 :
-     *     &amp;route : 指定路由键
-     * 返回 :
-     *      返回当前路由键
-     */
-    public static function route(&amp;$route) {
-        $temp = self::$route;
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;切换或读取路由
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;参数&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;route&nbsp;:&nbsp;指定路由键
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;返回&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回当前路由键
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;static&nbsp;function&nbsp;route(&amp;$route)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$temp&nbsp;=&nbsp;self::$route;
 
-        if ($route !== null) {
-            //保存路由键
-            self::$route = $route;
-            //<font color="red">设置视图层</font>
-            $_COOKIE[&#039;of_view&#039;][&#039;viewPath&#039;] = &#039;/&#039; . $route . &#039;/view&#039;;
-        }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;($route&nbsp;!==&nbsp;null)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//保存路由键
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self::$route&nbsp;=&nbsp;$route;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">设置视图层</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$_COOKIE[&#039;of_view&#039;][&#039;viewPath&#039;]&nbsp;=&nbsp;&#039;/&#039;&nbsp;.&nbsp;$route&nbsp;.&nbsp;&#039;/view&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-        return $temp;
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;$temp;
+&nbsp;&nbsp;&nbsp;&nbsp;}
 
-    /**
-     * 描述 : 路由寻类
-     * 参数 :
-     *      params : 系统参数 {
-     *          &#039;className&#039; : 待加载类名
-     *      }
-     */
-    public static function loadClass($params) {
-        //路由以开启
-        if (self::$route) {
-            $temp = self::$route . &#039;_&#039; . $params[&#039;className&#039;];
-            $temp = str_replace(array(&#039;_&#039;, &#039;\\&#039;), &#039;/&#039;, $temp);
-            $temp = ROOT_DIR . &#039;/&#039; . $temp . &#039;.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;路由寻类
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;参数&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;params&nbsp;:&nbsp;系统参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;className&#039;&nbsp;:&nbsp;待加载类名
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;static&nbsp;function&nbsp;loadClass($params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//路由以开启
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(self::$route)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$temp&nbsp;=&nbsp;self::$route&nbsp;.&nbsp;&#039;_&#039;&nbsp;.&nbsp;$params[&#039;className&#039;];
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$temp&nbsp;=&nbsp;str_replace(array(&#039;_&#039;,&nbsp;&#039;\\&#039;),&nbsp;&#039;/&#039;,&nbsp;$temp);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$temp&nbsp;=&nbsp;ROOT_DIR&nbsp;.&nbsp;&#039;/&#039;&nbsp;.&nbsp;$temp&nbsp;.&nbsp;&#039;.php&#039;;
 
-            if (is_file($temp)) return include $temp;
-        }
-        //路由无效
-        return false;
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(is_file($temp))&nbsp;return&nbsp;include&nbsp;$temp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//路由无效
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;false;
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 
 core_route::init();
@@ -202,45 +202,45 @@ core_route::init();
         <h4 class="arguement">框架配置文件设置预加载类</h4>
         <pre>
 &lt;?php
-//修改框架配置文件中的 preloaded 项
-return array(
-    //预先装载类
-    &#039;preloaded&#039;   =&gt; array(
-        //加载路由
-        &#039;core_route&#039;
-    )
+//修改框架配置文件中的&nbsp;preloaded&nbsp;项
+return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;//预先装载类
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;preloaded&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加载路由
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;core_route&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;)
 );
 </pre>
         <h4 class="arguement">创建入口 /index.php</h4>
         <pre>
 &lt;?php
 //<font color="red">建立一个 route 文件后在其内建立 M层: model, V层: view, C层: ctrl 对应文件夹</font>
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
-//调度代码, 这里的&quot;c&quot;参数假设是 &quot;route_demo_test&quot;, &quot;a&quot;参数为 &quot;index&quot;, <font color="red">route 假定路由文件夹</font>
-if (isset($_GET[&#039;c&#039;])) {
-    //提取组信息
-    $temp = explode(&#039;_&#039;, $_GET[&#039;c&#039;], 2);
-    //设置路由
-    L::route($temp[0]);
-    //直接调用 route_ctrl_demo_test 实例中的 index 方法, 直接访问 ctrl_ 层, 所以不需要安全校验 null
-    $result = of::dispatch(&#039;ctrl_&#039; . $temp[1], isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;, null);
-    //返回数组转成json
-    if (is_array($result)) echo json_encode($result);
+//调度代码,&nbsp;这里的&quot;c&quot;参数假设是&nbsp;&quot;route_demo_test&quot;,&nbsp;&quot;a&quot;参数为&nbsp;&quot;index&quot;,&nbsp;<font color="red">route 假定路由文件夹</font>
+if&nbsp;(isset($_GET[&#039;c&#039;]))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//提取组信息
+&nbsp;&nbsp;&nbsp;&nbsp;$temp&nbsp;=&nbsp;explode(&#039;_&#039;,&nbsp;$_GET[&#039;c&#039;],&nbsp;2);
+&nbsp;&nbsp;&nbsp;&nbsp;//设置路由
+&nbsp;&nbsp;&nbsp;&nbsp;L::route($temp[0]);
+&nbsp;&nbsp;&nbsp;&nbsp;//直接调用&nbsp;route_ctrl_demo_test&nbsp;实例中的&nbsp;index&nbsp;方法,&nbsp;直接访问&nbsp;ctrl_&nbsp;层,&nbsp;所以不需要安全校验&nbsp;null
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;of::dispatch(&#039;ctrl_&#039;&nbsp;.&nbsp;$temp[1],&nbsp;isset($_GET[&#039;a&#039;])&nbsp;?&nbsp;$_GET[&#039;a&#039;]&nbsp;:&nbsp;&#039;index&#039;,&nbsp;null);
+&nbsp;&nbsp;&nbsp;&nbsp;//返回数组转成json
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(is_array($result))&nbsp;echo&nbsp;json_encode($result);
 }
 </pre>
         <h4 class="arguement">创建控制层 /route/ctrl/demo/test.php</h4>
         <pre>
 &lt;?php
-//控制层类名以 ctrl_ 开头
-class ctrl_demo_test extends L {
-    /**
-     * 描述 : 通过index.php?c=group_demo_test访问
-     */
-    function index() {
-        //调用视图层
-        $this-&gt;display();
-    }
+//控制层类名以&nbsp;ctrl_&nbsp;开头
+class&nbsp;ctrl_demo_test&nbsp;extends&nbsp;L&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;通过index.php?c=group_demo_test访问
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;index()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调用视图层
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;display();
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 </pre>
     </div>

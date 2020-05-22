@@ -52,27 +52,27 @@
         <pre>
 &lt;?php
 /**
- * 加载并初始化框架 <font color="red">of.php是该框架唯一入口</font>
- * 系统可以设置多个入口文件, 每个文件仅加载 ROOT_DIR/of.php 便好
- * 加载成功后可直接调用封装方法, 如: of_base_com_str::uniqid()
- */
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+&nbsp;*&nbsp;加载并初始化框架&nbsp;<font color="red">of.php是该框架唯一入口</font>
+&nbsp;*&nbsp;系统可以设置多个入口文件,&nbsp;每个文件仅加载&nbsp;ROOT_DIR/of.php&nbsp;便好
+&nbsp;*&nbsp;加载成功后可直接调用封装方法,&nbsp;如:&nbsp;of_base_com_str::uniqid()
+&nbsp;*/
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 </pre>
         <h4 class="arguement">调度入口 of::dispatch</h4>
         <pre>
 &lt;?php
 /**
- * 项目的请求方式可以多种多样,甚至是面向过程方式开发,这个文件的功能是将请求信息转化为标准方式,并做一些如用户验证等附加动作
- * 下面定义请求方式为$_GET[&#039;c&#039;]是请求类,$_GET[&#039;a&#039;]是请求的方法
- */
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+&nbsp;*&nbsp;项目的请求方式可以多种多样,甚至是面向过程方式开发,这个文件的功能是将请求信息转化为标准方式,并做一些如用户验证等附加动作
+&nbsp;*&nbsp;下面定义请求方式为$_GET[&#039;c&#039;]是请求类,$_GET[&#039;a&#039;]是请求的方法
+&nbsp;*/
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
 //调度代码
-if (isset($_GET[&#039;c&#039;])) {
-    //类名, 动作, 安全校验<font color="red">(调用的类文件返回值必须与此值相同才可通过, null=不验证, false=不通过)</font>
-    $result = <a href="helpManual-controller">of::dispatch</a>($_GET[&#039;c&#039;], isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;,  true);
-    //返回数组转成json
-    if (is_array($result)) echo json_encode($result);
+if&nbsp;(isset($_GET[&#039;c&#039;]))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//类名,&nbsp;动作,&nbsp;安全校验<font color="red">(调用的类文件返回值必须与此值相同才可通过, null=不验证, false=不通过)</font>
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;<a href="helpManual-controller">of::dispatch</a>($_GET[&#039;c&#039;],&nbsp;isset($_GET[&#039;a&#039;])&nbsp;?&nbsp;$_GET[&#039;a&#039;]&nbsp;:&nbsp;&#039;index&#039;,&nbsp;&nbsp;true);
+&nbsp;&nbsp;&nbsp;&nbsp;//返回数组转成json
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(is_array($result))&nbsp;echo&nbsp;json_encode($result);
 }</pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -84,94 +84,94 @@ if (isset($_GET[&#039;c&#039;])) {
         <ol class="pad">
             <pre class="block">
 &lt;?php
-return array(
-    ...
-    //数据库连接池
-    &#039;db&#039; =&gt; array(
-        //数据库连接方式(mysqlPdo, mysqli, mysql)
-        &#039;adapter&#039;        =&gt; &#039;mysqli&#039;,
-        //数据库连接参数
-        &#039;params&#039;         =&gt; array(
-            //数据库地址
-            &#039;host&#039;       =&gt; &#039;127.0.0.1&#039;,
-            //数据库端口
-            &#039;port&#039;       =&gt; 3306,
-            //数据库帐号
-            &#039;user&#039;       =&gt; &#039;root&#039;,
-            //数据库密码
-            &#039;password&#039;   =&gt; &#039;admin&#039;,
-            //默认数据库
-            &#039;database&#039;   =&gt; &#039;test&#039;,
-            //默认字符集
-            &#039;charset&#039;    =&gt; &#039;utf8&#039;,
-            //数据库时区, 默认true=框架时区, false=数据库时区, &quot;&plusmn;00:00&quot;=指定时区
-            &#039;timezone&#039;   =&gt; true,
-            //设置隔离级别, &quot;&quot;=跟随系统, &quot;READ UNCOMMITTED&quot;, &quot;READ COMMITTED&quot;, &quot;READ COMMITTED&quot;, &quot;SERIALIZABLE&quot;
-            &#039;isolation&#039;  =&gt; &#039;READ COMMITTED&#039;,
-            //是否长连接, true=长连接, false=短连接
-            &#039;persistent&#039; =&gt; false
-        )
-    ),
-    ...
+return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;//数据库连接池
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;db&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库连接方式(mysqlPdo,&nbsp;mysqli,&nbsp;mysql)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;adapter&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;mysqli&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库连接参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库地址
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;host&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;127.0.0.1&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库端口
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;port&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;3306,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库帐号
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;user&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;root&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库密码
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;password&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;admin&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//默认数据库
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;database&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;test&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//默认字符集
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;charset&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;utf8&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库时区,&nbsp;默认true=框架时区,&nbsp;false=数据库时区,&nbsp;&quot;&plusmn;00:00&quot;=指定时区
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;timezone&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;true,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置隔离级别,&nbsp;&quot;&quot;=跟随系统,&nbsp;&quot;READ&nbsp;UNCOMMITTED&quot;,&nbsp;&quot;READ&nbsp;COMMITTED&quot;,&nbsp;&quot;READ&nbsp;COMMITTED&quot;,&nbsp;&quot;SERIALIZABLE&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;isolation&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;READ&nbsp;COMMITTED&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//是否长连接,&nbsp;true=长连接,&nbsp;false=短连接
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;persistent&#039;&nbsp;=&gt;&nbsp;false
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;...
 )</pre></ol>
         <h4 class="arguement">读写混合配置</h4>
         <ol class="pad">
             <pre class="block">
 &lt;?php
-return array(
-    ...
-    //数据库连接池
-    &#039;db&#039; =&gt; array(
-        //在可用的连接中随机读取一个作为连接
-        array(单库配置的结构),
-        array(单库配置的结构),
-        ...
-    ),
-    ...
+return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;//数据库连接池
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;db&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//在可用的连接中随机读取一个作为连接
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array(单库配置的结构),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array(单库配置的结构),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;...
 )</pre>
         </ol>
         <h4 class="arguement">读写分离配置</h4>
         <ol class="pad">
             <pre class="block">
 &lt;?php
-return array(
-    ...
-    //数据库连接池
-    &#039;db&#039; =&gt; array(
-        //自动分析读写规则
-        &#039;write&#039; =&gt; array(单配或混合配置结构),
-        &#039;read&#039;  =&gt; array(单配或混合配置结构),
-    ),
-    ...
+return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;//数据库连接池
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;db&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自动分析读写规则
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;write&#039;&nbsp;=&gt;&nbsp;array(单配或混合配置结构),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;read&#039;&nbsp;&nbsp;=&gt;&nbsp;array(单配或混合配置结构),
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;...
 )</pre>
         </ol>
         <h4 class="arguement">多库连接配置</h4>
         <ol class="pad">
             <pre class="block">
 &lt;?php
-return array(
-    ...
-    //数据库连接池
-    &#039;db&#039; =&gt; array(
-        //&#039;default&#039;为默认连接源
-        连接池 =&gt; 以上所有写法结构
-        ...
-    ),
-    ...
+return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;//数据库连接池
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;db&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&#039;default&#039;为默认连接源
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;连接池&nbsp;=&gt;&nbsp;以上所有写法结构
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;...
 )</pre>
         </ol>
         <pre>
 &lt;?php
 /**
- * 在系统根目录创建 /test.php 文件
- */
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+&nbsp;*&nbsp;在系统根目录创建&nbsp;/test.php&nbsp;文件
+&nbsp;*/
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
-//使用default连接池 打印结果集 array(array(&#039;a&#039; =&gt; &#039;1&#039;));
-print_r(<a href="gettingStarted-Lphp#sql">L::sql</a>(&#039;SELECT 1 a&#039;));
+//使用default连接池&nbsp;打印结果集&nbsp;array(array(&#039;a&#039;&nbsp;=&gt;&nbsp;&#039;1&#039;));
+print_r(<a href="gettingStarted-Lphp#sql">L::sql</a>(&#039;SELECT&nbsp;1&nbsp;a&#039;));
 
-//使用test连接池 打印结果集 array(array(&#039;b&#039; =&gt; &#039;2&#039;));
-print_r(<a href="gettingStarted-Lphp#sql">L::sql</a>(&#039;SELECT 2 b&#039;, &#039;test&#039;));
+//使用test连接池&nbsp;打印结果集&nbsp;array(array(&#039;b&#039;&nbsp;=&gt;&nbsp;&#039;2&#039;));
+print_r(<a href="gettingStarted-Lphp#sql">L::sql</a>(&#039;SELECT&nbsp;2&nbsp;b&#039;,&nbsp;&#039;test&#039;));
 </pre>
     </div>
 </div>

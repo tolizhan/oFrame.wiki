@@ -29,30 +29,30 @@
         <pre>
 &lt;?php
 //<font color="red">建立 M层: model, V层: view, C层: ctrl 对应文件夹</font>
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
-//调度代码, <font color="red">这里的&quot;c&quot;参数假设是 &quot;ctrl_test&quot;, &quot;a&quot;参数为 &quot;index&quot;</font>
-if (isset($_GET[&#039;c&#039;])) {
-    //初始化 action 参数
-    empty($_GET[&#039;a&#039;]) &amp;&amp; $_GET[&#039;a&#039;] = &#039;index&#039;;
-    //直接调用 ctrl_test 实例中的 index 方法, <font color="red">只允许访问 ctrl_ 层, 所以不需要安全校验 null</font>
-    $result = <a href="helpManual-controller">of::dispatch</a>($_GET[&#039;c&#039;], $_GET[&#039;a&#039;], <font color="red">strncmp(&#039;ctrl_&#039;, $_GET[&#039;c&#039;], 5) ? false : null</font>);
-    //返回数组转成json
-    if (is_array($result)) echo json_encode($result);
+//调度代码,&nbsp;<font color="red">这里的&quot;c&quot;参数假设是 &quot;ctrl_test&quot;, &quot;a&quot;参数为 &quot;index&quot;</font>
+if&nbsp;(isset($_GET[&#039;c&#039;]))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//初始化&nbsp;action&nbsp;参数
+&nbsp;&nbsp;&nbsp;&nbsp;empty($_GET[&#039;a&#039;])&nbsp;&amp;&amp;&nbsp;$_GET[&#039;a&#039;]&nbsp;=&nbsp;&#039;index&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;//直接调用&nbsp;ctrl_test&nbsp;实例中的&nbsp;index&nbsp;方法,&nbsp;<font color="red">只允许访问 ctrl_ 层, 所以不需要安全校验 null</font>
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;<a href="helpManual-controller">of::dispatch</a>($_GET[&#039;c&#039;],&nbsp;$_GET[&#039;a&#039;],&nbsp;<font color="red">strncmp(&#039;ctrl_&#039;, $_GET[&#039;c&#039;], 5) ? false : null</font>);
+&nbsp;&nbsp;&nbsp;&nbsp;//返回数组转成json
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(is_array($result))&nbsp;echo&nbsp;json_encode($result);
 }
 </pre>
         <h4 class="arguement">创建控制层 /ctrl/test.php</h4>
         <pre>
 &lt;?php
-//控制层类名以 ctrl_ 开头
-class ctrl_test extends L {
-    /**
-     * 描述 : 通过<font color="red">index.php?c=ctrl_test</font>访问
-     */
-    function index() {
-        //调用model方法
-        model_demo_test::index();
-    }
+//控制层类名以&nbsp;ctrl_&nbsp;开头
+class&nbsp;ctrl_test&nbsp;extends&nbsp;L&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;通过<font color="red">index.php?c=ctrl_test</font>访问
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;index()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调用model方法
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;model_demo_test::index();
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
     </div>
 </div>

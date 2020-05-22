@@ -37,37 +37,37 @@
         <pre>
 &lt;?php
 //加载框架唯一入口
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
-//调度代码, <font color="red">这里的&quot;c&quot;参数假设是 &quot;demo_test&quot;, &quot;a&quot;参数为 &quot;index&quot;</font>
-if (isset($_GET[&#039;c&#039;])) {
-    //将 demo_test 转化成 demo\test 方式
-    $_GET[&#039;c&#039;] = strtr($_GET[&#039;c&#039;], &#039;_&#039;, &#039;\\&#039;);
-    //直接调用 demo\test 实例中的 index 方法
-    $result = <a href="helpManual-controller">of::dispatch</a>($_GET[&#039;c&#039;], isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;,  true);
-    //返回数组转成json
-    if (is_array($result)) echo json_encode($result);
+//调度代码,&nbsp;<font color="red">这里的&quot;c&quot;参数假设是 &quot;demo_test&quot;, &quot;a&quot;参数为 &quot;index&quot;</font>
+if&nbsp;(isset($_GET[&#039;c&#039;]))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//将&nbsp;demo_test&nbsp;转化成&nbsp;demo\test&nbsp;方式
+&nbsp;&nbsp;&nbsp;&nbsp;$_GET[&#039;c&#039;]&nbsp;=&nbsp;strtr($_GET[&#039;c&#039;],&nbsp;&#039;_&#039;,&nbsp;&#039;\\&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;//直接调用&nbsp;demo\test&nbsp;实例中的&nbsp;index&nbsp;方法
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;<a href="helpManual-controller">of::dispatch</a>($_GET[&#039;c&#039;],&nbsp;isset($_GET[&#039;a&#039;])&nbsp;?&nbsp;$_GET[&#039;a&#039;]&nbsp;:&nbsp;&#039;index&#039;,&nbsp;&nbsp;true);
+&nbsp;&nbsp;&nbsp;&nbsp;//返回数组转成json
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(is_array($result))&nbsp;echo&nbsp;json_encode($result);
 }
 </pre>
         <h4 class="arguement">创建控制层 /demo/test.php</h4>
         <pre>
 &lt;?php
-namespace demo;
-use of\base\com;
+namespace&nbsp;demo;
+use&nbsp;of\base\com;
 
 //<font color="red">注意在命名空间下使用框架要加&quot;\&quot;</font>
-class test extends <font color="red">\L</font> {
-    /**
-     * 描述 : 通过<font color="red">index.php?c=demo_test</font>访问
-     */
-    function index() {
-        //调用 \of\base\com\str::rc4(1, 2) 加密方法
-        var_dump(com\str::rc4(1, 2));
-        //调用 (new \of\base\com\str)-&gt;rc4(1, 2) 加密方法
-        var_dump($this-&gt;_str-&gt;rc4(1, 2));
-    }
+class&nbsp;test&nbsp;extends&nbsp;<font color="red">\L</font>&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;通过<font color="red">index.php?c=demo_test</font>访问
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;index()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调用&nbsp;\of\base\com\str::rc4(1,&nbsp;2)&nbsp;加密方法
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var_dump(com\str::rc4(1,&nbsp;2));
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调用&nbsp;(new&nbsp;\of\base\com\str)-&gt;rc4(1,&nbsp;2)&nbsp;加密方法
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var_dump($this-&gt;_str-&gt;rc4(1,&nbsp;2));
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 //安全校验
-return true;</pre>
+return&nbsp;true;</pre>
     </div>
 </div>

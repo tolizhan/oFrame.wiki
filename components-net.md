@@ -16,26 +16,26 @@
             提交数据,含有如下结构的数组,其数据可以是字符串或数组
             <pre class="block">
 {
-    &quot;type&quot;    : 交互类型,(&#039;GET&#039;)可以是 OPTIONS,GET,HEAD,POST,PUT,DELETE,TRACE
-    &quot;data&quot;    : 报文主体数据(&#039;&#039;)
-    &quot;header&quot;  : 自定义头信息(&#039;&#039;), 可数组[不换行头, ...]
-    &quot;cookie&quot;  : cookie数据(&#039;&#039;),
-    &quot;get&quot;     : get数据(&#039;&#039;), 
-    &quot;post&quot;    : <font color="red">post数据,相当于type=POST, data=当期值(&#039;&#039;)</font>,
-    &quot;file&quot;    : 上传文件,默认设置type=POST, 结构为 [{
-        &quot;name&quot; : 附件字段名
-        &quot;path&quot; : 文件磁盘路径, 设置 data 不用设置此值
-        &quot;data&quot; : 文件二进制数据, 设置 path 时不用设置此值
-        &quot;mime&quot; : 附件类型(&#039;application/octet-stream&#039;)
-        &quot;head&quot; : 自定义头信息(&#039;&#039;), 可数组[不换行头, ...]
-        &quot;file&quot; : 附件文件名, 默认使用 path 文件名或生成&#039;xx.bin&#039;
-    }, ...]
-    &quot;timeout&quot; : 超时时间(10s), 数字=连接超时, 数组=[连接超时(10), 响应超时(default_socket_timeout)],
-    &quot;context&quot; : 配置上下文, 默认={
-        &quot;ssl&quot; : 关闭 ssl 证书验证 {
-            &quot;verify_peer_name&quot; : false
-        }
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;交互类型,(&#039;GET&#039;)可以是&nbsp;OPTIONS,GET,HEAD,POST,PUT,DELETE,TRACE
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;报文主体数据(&#039;&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;header&quot;&nbsp;&nbsp;:&nbsp;自定义头信息(&#039;&#039;),&nbsp;可数组[不换行头,&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;cookie&quot;&nbsp;&nbsp;:&nbsp;cookie数据(&#039;&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;get&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;get数据(&#039;&#039;),&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;post&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;<font color="red">post数据,相当于type=POST, data=当期值(&#039;&#039;)</font>,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;上传文件,默认设置type=POST,&nbsp;结构为&nbsp;[{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;:&nbsp;附件字段名
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;path&quot;&nbsp;:&nbsp;文件磁盘路径,&nbsp;设置&nbsp;data&nbsp;不用设置此值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;文件二进制数据,&nbsp;设置&nbsp;path&nbsp;时不用设置此值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mime&quot;&nbsp;:&nbsp;附件类型(&#039;application/octet-stream&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;head&quot;&nbsp;:&nbsp;自定义头信息(&#039;&#039;),&nbsp;可数组[不换行头,&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;附件文件名,&nbsp;默认使用&nbsp;path&nbsp;文件名或生成&#039;xx.bin&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;timeout&quot;&nbsp;:&nbsp;超时时间(10s),&nbsp;数字=连接超时,&nbsp;数组=[连接超时(10),&nbsp;响应超时(default_socket_timeout)],
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;context&quot;&nbsp;:&nbsp;配置上下文,&nbsp;默认={
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;ssl&quot;&nbsp;:&nbsp;关闭&nbsp;ssl&nbsp;证书验证&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;verify_peer_name&quot;&nbsp;:&nbsp;false
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </li>
         <li>
@@ -49,18 +49,18 @@
         <pre>
 &lt;?php
 /**
- * 回调或返回的结果结构
- * 失败时 : {state:false, errno:失败码, errstr:错误描述}
- * 成功时 : {state:true, header:响应头, response:响应数据}
- */
+&nbsp;*&nbsp;回调或返回的结果结构
+&nbsp;*&nbsp;失败时&nbsp;:&nbsp;{state:false,&nbsp;errno:失败码,&nbsp;errstr:错误描述}
+&nbsp;*&nbsp;成功时&nbsp;:&nbsp;{state:true,&nbsp;header:响应头,&nbsp;response:响应数据}
+&nbsp;*/
 
 of_base_com_net::request(
-    &#039;http://www.163.com/&#039;,                      //请求地址
-    array(&#039;get&#039; =&gt; array(&#039;m&#039; =&gt; &#039;1&#039;)),          //get参数, 可以是数组也可以是字符串
-    array(                                      //异步执行完将数据写入到磁盘上
-        &#039;asCall&#039; =&gt; &#039;of_base_com_disk::file&#039;,
-        &#039;params&#039; =&gt; array(ROOT_DIR . &#039;/demo.txt&#039;)
-    )
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;http://www.163.com/&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//请求地址
+&nbsp;&nbsp;&nbsp;&nbsp;array(&#039;get&#039;&nbsp;=&gt;&nbsp;array(&#039;m&#039;&nbsp;=&gt;&nbsp;&#039;1&#039;)),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//get参数,&nbsp;可以是数组也可以是字符串
+&nbsp;&nbsp;&nbsp;&nbsp;array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//异步执行完将数据写入到磁盘上
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;of_base_com_disk::file&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(ROOT_DIR&nbsp;.&nbsp;&#039;/demo.txt&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;)
 );</pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -76,8 +76,8 @@ of_base_com_net::request(
     <div class="block">
         <pre>
 &lt;?php
-$str = &quot;5\r\nabcde\r\n1\r\nf0&quot;;
-echo of_base_com_net::dechunk($str);    //结果 abcdef, 失败返回 false</pre>
+$str&nbsp;=&nbsp;&quot;5\r\nabcde\r\n1\r\nf0&quot;;
+echo&nbsp;of_base_com_net::dechunk($str);&nbsp;&nbsp;&nbsp;&nbsp;//结果&nbsp;abcdef,&nbsp;失败返回&nbsp;false</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of_base_com_net::cookie($isArr = true)
@@ -87,29 +87,29 @@ echo of_base_com_net::dechunk($str);    //结果 abcdef, 失败返回 false</pre
         <li>
             <div class="arguement bottomBorder">config<span>array *为必填项</span></div>
             <pre class="block">{
-    &quot;domain&quot; :*指定权限域名
-    &quot;path&quot;   :*指定有效路径
-    &quot;name&quot;   : empty=读取有效cookie, 字符串=设置cookie
-    &quot;value&quot;  : null=删除name, 字符串=设置name
-    &quot;expire&quot; : empty(默认)=不过期, value的过期时间格式
-    &quot;encode&quot; : 是否对value进行 RFC 1738 编码,默认=true
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;domain&quot;&nbsp;:*指定权限域名
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;path&quot;&nbsp;&nbsp;&nbsp;:*指定有效路径
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;:&nbsp;empty=读取有效cookie,&nbsp;字符串=设置cookie
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;value&quot;&nbsp;&nbsp;:&nbsp;null=删除name,&nbsp;字符串=设置name
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;expire&quot;&nbsp;:&nbsp;empty(默认)=不过期,&nbsp;value的过期时间格式
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;encode&quot;&nbsp;:&nbsp;是否对value进行&nbsp;RFC&nbsp;1738&nbsp;编码,默认=true
 }</pre>
         </li>
     </ul>
     <div class="block">
         <pre>
 /**
- * <font color="red">默认 of_base_com_net::request 会操作此方法, 无需手动操作</font>
- */
-of_base_com_net::cookie(array(       //设置 cookie
-    &#039;domain&#039;  =&gt; &#039;www.baidu.com&#039;,
-    &#039;path&#039;    =&gt; &#039;/&#039;,
-    &#039;name&#039;    =&gt; &#039;name&#039;,
-    &#039;value&#039;   =&gt; &#039;value&#039;
+&nbsp;*&nbsp;<font color="red">默认 of_base_com_net::request 会操作此方法, 无需手动操作</font>
+&nbsp;*/
+of_base_com_net::cookie(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置&nbsp;cookie
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;domain&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;www.baidu.com&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;path&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;name&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;name&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;value&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;value&#039;
 ));
-of_base_com_net::cookie(array(       //读取 cookie &quot;name=value&quot;
-    &#039;domain&#039;  =&gt; &#039;www.baidu.com&#039;,
-    &#039;path&#039;    =&gt; &#039;/&#039;
+of_base_com_net::cookie(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取&nbsp;cookie&nbsp;&quot;name=value&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;domain&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;www.baidu.com&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;path&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/&#039;
 ));</pre>
     </div>
 </div>

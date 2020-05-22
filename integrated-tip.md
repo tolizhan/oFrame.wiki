@@ -30,16 +30,16 @@
     <div class="block">
         <pre><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/tip_demo.jpg" class="right">
 &lt;script&gt;
-window.L.open(&#039;tip&#039;)(&#039;请等待...&#039;);    //显示&#039;请等待...&#039;
-window.L.open(&#039;tip&#039;)(true);    //显示上次显示的
-window.L.open(&#039;tip&#039;)();    //关闭显示
-window.L.open(&#039;tip&#039;)(&#039;锁定显示&#039;);    //显示&#039;锁定显示&#039;
-window.L.open(&#039;tip&#039;).lock=true;    //锁定,这时其他处理均无效
-window.L.open(&#039;tip&#039;).lock=false;    //解锁
-window.L.open(&#039;tip&#039;)();            //关闭显示
-window.L.open(&#039;tip&#039;)(&#039;定时显示&#039;,3000);    //三秒后自动关闭
-window.L.open(&#039;tip&#039;)(&#039;定时显示&#039;,false);    //永久显示直到手动关闭
-window.L.open(&#039;tip&#039;).lock=true;    //锁定,三秒钟内禁止修改,但可以使用tip()来解锁
+window.L.open(&#039;tip&#039;)(&#039;请等待...&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//显示&#039;请等待...&#039;
+window.L.open(&#039;tip&#039;)(true);&nbsp;&nbsp;&nbsp;&nbsp;//显示上次显示的
+window.L.open(&#039;tip&#039;)();&nbsp;&nbsp;&nbsp;&nbsp;//关闭显示
+window.L.open(&#039;tip&#039;)(&#039;锁定显示&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//显示&#039;锁定显示&#039;
+window.L.open(&#039;tip&#039;).lock=true;&nbsp;&nbsp;&nbsp;&nbsp;//锁定,这时其他处理均无效
+window.L.open(&#039;tip&#039;).lock=false;&nbsp;&nbsp;&nbsp;&nbsp;//解锁
+window.L.open(&#039;tip&#039;)();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//关闭显示
+window.L.open(&#039;tip&#039;)(&#039;定时显示&#039;,3000);&nbsp;&nbsp;&nbsp;&nbsp;//三秒后自动关闭
+window.L.open(&#039;tip&#039;)(&#039;定时显示&#039;,false);&nbsp;&nbsp;&nbsp;&nbsp;//永久显示直到手动关闭
+window.L.open(&#039;tip&#039;).lock=true;&nbsp;&nbsp;&nbsp;&nbsp;//锁定,三秒钟内禁止修改,但可以使用tip()来解锁
 &lt;/script&gt;</pre>
     </div>
 </div>

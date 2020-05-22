@@ -27,27 +27,27 @@
         <pre>
 &lt;?php
 /**
- * <font color="red">设置框架配置 _of.debug = false 时, 访问 /test.php?__OF_DEBUG__ 可切换 开发模式</font>
- * <font color="red">设置框架配置 _of.debug = &#039;bcd&#039; 时, 访问 /test.php?__OF_DEBUG__=bcd 可切换 开发模式</font>
- * <font color="red">通过设置 _GET, _POST, _COOKIE 的 __OF_DEBUG__ 值同样有效</font>
- */
+&nbsp;*&nbsp;<font color="red">设置框架配置 _of.debug = false 时, 访问 /test.php?__OF_DEBUG__ 可切换 开发模式</font>
+&nbsp;*&nbsp;<font color="red">设置框架配置 _of.debug = &#039;bcd&#039; 时, 访问 /test.php?__OF_DEBUG__=bcd 可切换 开发模式</font>
+&nbsp;*&nbsp;<font color="red">通过设置 _GET, _POST, _COOKIE 的 __OF_DEBUG__ 值同样有效</font>
+&nbsp;*/
 //加载框架唯一入口
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
-echo OF_DEBUG === true ? &#039;开发模式&#039; : &#039;生产模式&#039;;
+echo&nbsp;OF_DEBUG&nbsp;===&nbsp;true&nbsp;?&nbsp;&#039;开发模式&#039;&nbsp;:&nbsp;&#039;生产模式&#039;;
 ?&gt;
-&lt;script src=&quot;script.php&quot;&gt;&lt;/script&gt;
+&lt;script&nbsp;src=&quot;script.php&quot;&gt;&lt;/script&gt;
 </pre>
         <h4 class="arguement">创建入口 /test.php</h4>
         <pre>
 &lt;?php
 /**
- * <font color="red">当访问 /test.php?__OF_DEBUG__ 时, 该文件通过 $_SERVER[&#039;HTTP_REFERER&#039;] 值同样可以切换到开发模式</font>
- */
+&nbsp;*&nbsp;<font color="red">当访问 /test.php?__OF_DEBUG__ 时, 该文件通过 $_SERVER[&#039;HTTP_REFERER&#039;] 值同样可以切换到开发模式</font>
+&nbsp;*/
 //加载框架唯一入口
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
-echo &#039;alert(&quot;&#039;, OF_DEBUG === true ? &#039;开发模式&#039; : &#039;生产模式&#039;, &#039;&quot;);&#039;;
+echo&nbsp;&#039;alert(&quot;&#039;,&nbsp;OF_DEBUG&nbsp;===&nbsp;true&nbsp;?&nbsp;&#039;开发模式&#039;&nbsp;:&nbsp;&#039;生产模式&#039;,&nbsp;&#039;&quot;);&#039;;
 </pre>
     </div>
 </div>

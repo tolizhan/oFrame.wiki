@@ -24,21 +24,21 @@
         <pre>
 &lt;?php
 /**
- * 如果加载&#039;/demo/ofControllers.php&#039;的返回值通过check, 便new对象后调用index方法
- * <font color="red">返回 index 方法的返回值</font>
- */
-$result = of::dispatch(&#039;demo_ofControllers&#039;, &#039;index&#039;, &#039;allow&#039;);
-if( is_array($result) ) {
-    echo json_encode($result);                                         //ajax + hmtl 方式开发很有用
+&nbsp;*&nbsp;如果加载&#039;/demo/ofControllers.php&#039;的返回值通过check,&nbsp;便new对象后调用index方法
+&nbsp;*&nbsp;<font color="red">返回 index 方法的返回值</font>
+&nbsp;*/
+$result&nbsp;=&nbsp;of::dispatch(&#039;demo_ofControllers&#039;,&nbsp;&#039;index&#039;,&nbsp;&#039;allow&#039;);
+if(&nbsp;is_array($result)&nbsp;)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;json_encode($result);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//ajax&nbsp;+&nbsp;hmtl&nbsp;方式开发很有用
 }
 /**
- * 返回值为{&#039;class&#039;: &#039;demo_ofControllers&#039;, &#039;action&#039; =&gt; &#039;index&#039;}
- */
+&nbsp;*&nbsp;返回值为{&#039;class&#039;:&nbsp;&#039;demo_ofControllers&#039;,&nbsp;&#039;action&#039;&nbsp;=&gt;&nbsp;&#039;index&#039;}
+&nbsp;*/
 of::dispatch();
 /**
- * 修改调度信息
- */
-of::dispatch(&#039;demo_test&#039;, &#039;demo&#039;, false);</pre>
+&nbsp;*&nbsp;修改调度信息
+&nbsp;*/
+of::dispatch(&#039;demo_test&#039;,&nbsp;&#039;demo&#039;,&nbsp;false);</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of::config($name = null, $default = null, $format = &#039;off&#039;)
@@ -57,16 +57,16 @@ of::dispatch(&#039;demo_test&#039;, &#039;demo&#039;, false);</pre>
             <li>
                 <div class="arguement bottomBorder">action<span>string</span></div>
                 附属动作
-                <pre class="block"> 
-    0=无任何操作
-    1=读取到的数据格式化成磁盘路径
-    2=读取到的数据格式化成网络路径
-    4=本次使用实时配置读取数据</pre>
+                <pre class="block">&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;0=无任何操作
+&nbsp;&nbsp;&nbsp;&nbsp;1=读取到的数据格式化成磁盘路径
+&nbsp;&nbsp;&nbsp;&nbsp;2=读取到的数据格式化成网络路径
+&nbsp;&nbsp;&nbsp;&nbsp;4=本次使用实时配置读取数据</pre>
             </li>
         </ul>
         <pre>
 &lt;?php
-of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);    //读取<font color="red">框架变量</font>[&#039;xx&#039;][&#039;cc&#039;]的值</pre>
+of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//读取<font color="red">框架变量</font>[&#039;xx&#039;][&#039;cc&#039;]的值</pre>
     </div>
     <h2 id="event" class="bottomBorder arguement">
         &amp;of::event($key, $event, $params = null)
@@ -90,84 +90,84 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);    //读取<font col
         <pre>
 &lt;?php
 /**
- * 框架内部事件说明如下 :
- * of::halt             代码执行结束后回调
- * of::error            自定义异常或错误
- *     触发参数 : 对象=异常对象, 数组=指定错误 {
- *          &quot;code&quot; : 错误代码, 默认 E_USER_NOTICE
- *          &quot;info&quot; : 错误描述, 默认 &quot;Unknown error&quot;
- *          &quot;file&quot; : 文件路径, 默认 代码触发文件
- *          &quot;line&quot; : 错误行数, 默认 代码触发行数
- *     }
- * of::dispatch         调度信息变化时调用
- *     系统参数 : {
- *          &quot;class&quot;  : &amp;调度类名
- *          &quot;action&quot; : &amp;调度方法
- *          &quot;check&quot;  : &amp;校验参数
- *     }
- * of::loadClass        加载新类前调用
- *     自定参数 : {
- *          &quot;classPre&quot; : 类前缀
- *          &quot;mapping&quot;  : 映射前缀,字符串=指定的前缀替换该字符串
- *          &quot;asCall&quot;   : 函数回调,不能与mapping共存
- *          &quot;params&quot;   : 回调参数,用[_]键指定系统参数位置
- *     }
- *     系统参数 : {
- *          &quot;className&quot; : 待加载的类名
- *     }
- * of_view::display     加载视图模板前触发
- *     系统参数 : {
- *          &quot;tplDir&quot;  : &amp;加载的模板路径
- *          &quot;viewObj&quot; : of_view对象
- *     }
- * of_db::rename        重命名指定连接池
- *     系统参数 : {
- *          &quot;oName&quot; : 旧名称
- *          &quot;nName&quot; : 新名称
- *     }
- * of_db::before        sql语句执行前触发
- *     系统参数 : {
- *          &quot;sql&quot;  : &amp;sql语句
- *          &quot;pool&quot; : 连接池键
- *     }
- * of_db::after         sql语句执行后触发
- *     系统参数 : {
- *          &quot;sql&quot;    : &amp;sql语句
- *          &quot;pool&quot;   : 连接池键
- *          &quot;result&quot; : &amp;执行的结果集
- *     }
- * of_db::error         sql出现错误时回调
- *     系统参数 : {
- *          &quot;code&quot; : 错误编码
- *          &quot;info&quot; : 错误信息
- *          &quot;note&quot; : 详细日志
- *          &quot;sql&quot;  : &amp;sql语句
- *          &quot;pool&quot; : 连接池键
- *     }
- * of_base_htmlTpl_engine::compile     <a href="helpManual-htmlTpl">编译模版引擎前触发</a>
- *     系统参数 : {
- *          &quot;tplObj&quot; : &amp;模板的hParse对象
- *          &quot;tplDir&quot; : 模版的磁盘路径
- *     }
- * of_base_error_writeLog::error     <a href="helpManual-error">发生错误时触发</a>
- *     系统参数 : {
- *          &quot;type&quot; : 错误来源, 其中一个(js, php, mysql)
- *          &quot;data&quot; : 错误信息
- *     }
- */
+&nbsp;*&nbsp;框架内部事件说明如下&nbsp;:
+&nbsp;*&nbsp;of::halt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;代码执行结束后回调
+&nbsp;*&nbsp;of::error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义异常或错误
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;对象=异常对象,&nbsp;数组=指定错误&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;错误代码,&nbsp;默认&nbsp;E_USER_NOTICE
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误描述,&nbsp;默认&nbsp;&quot;Unknown&nbsp;error&quot;
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;文件路径,&nbsp;默认&nbsp;代码触发文件
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;line&quot;&nbsp;:&nbsp;错误行数,&nbsp;默认&nbsp;代码触发行数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of::dispatch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;调度信息变化时调用
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;class&quot;&nbsp;&nbsp;:&nbsp;&amp;调度类名
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;action&quot;&nbsp;:&nbsp;&amp;调度方法
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;check&quot;&nbsp;&nbsp;:&nbsp;&amp;校验参数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of::loadClass&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载新类前调用
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;classPre&quot;&nbsp;:&nbsp;类前缀
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mapping&quot;&nbsp;&nbsp;:&nbsp;映射前缀,字符串=指定的前缀替换该字符串
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;asCall&quot;&nbsp;&nbsp;&nbsp;:&nbsp;函数回调,不能与mapping共存
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回调参数,用[_]键指定系统参数位置
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;className&quot;&nbsp;:&nbsp;待加载的类名
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of_view::display&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载视图模板前触发
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tplDir&quot;&nbsp;&nbsp;:&nbsp;&amp;加载的模板路径
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;viewObj&quot;&nbsp;:&nbsp;of_view对象
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of_db::rename&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;重命名指定连接池
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;oName&quot;&nbsp;:&nbsp;旧名称
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nName&quot;&nbsp;:&nbsp;新名称
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of_db::before&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql语句执行前触发
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sql&quot;&nbsp;&nbsp;:&nbsp;&amp;sql语句
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;:&nbsp;连接池键
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of_db::after&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql语句执行后触发
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sql&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&amp;sql语句
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;&nbsp;:&nbsp;连接池键
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;&amp;执行的结果集
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of_db::error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql出现错误时回调
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;错误编码
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误信息
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;note&quot;&nbsp;:&nbsp;详细日志
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sql&quot;&nbsp;&nbsp;:&nbsp;&amp;sql语句
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;:&nbsp;连接池键
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of_base_htmlTpl_engine::compile&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="helpManual-htmlTpl">编译模版引擎前触发</a>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tplObj&quot;&nbsp;:&nbsp;&amp;模板的hParse对象
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tplDir&quot;&nbsp;:&nbsp;模版的磁盘路径
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of_base_error_writeLog::error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="helpManual-error">发生错误时触发</a>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;错误来源,&nbsp;其中一个(js,&nbsp;php,&nbsp;mysql)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;错误信息
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*/
 
 /**
- * 事件列表结构如下(<font color="red">$event为null时会返回对应事件类型的引用</font>) : {
- *     事件类型 : {
- *         &quot;change&quot; : 添加删除时会变true
- *         &quot;list&quot;   : [{
- *             &quot;isCall&quot; : true=是回调类型,false=特殊结构
- *             &quot;event&quot;  : 回调事件
- *             &quot;change&quot; : 新加时会为true
- *         }]
- *     }
- * }
- */</pre>
+&nbsp;*&nbsp;事件列表结构如下(<font color="red">$event为null时会返回对应事件类型的引用</font>)&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;事件类型&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;change&quot;&nbsp;:&nbsp;添加删除时会变true
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;list&quot;&nbsp;&nbsp;&nbsp;:&nbsp;[{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;isCall&quot;&nbsp;:&nbsp;true=是回调类型,false=特殊结构
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;event&quot;&nbsp;&nbsp;:&nbsp;回调事件
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;change&quot;&nbsp;:&nbsp;新加时会为true
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}]
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;}
+&nbsp;*/</pre>
     </div>
     <h2 id="link" class="bottomBorder arguement">
         of::link($name, $args, $code, $static = true)
@@ -201,126 +201,126 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);    //读取<font col
         <div class="box">
             <div class="arguement bottomBorder">参数使用说明</div>
             <pre class="block">
-描述 : 管理工作流程, 独立的 时间 队列 错误及事务, 让代码更简洁
-     工作可以嵌套, 产生任何错误, 事务都会回滚
-     可以使用 try catch 或 回调方式 开始一个工作
-     可以获取 当前工作开始时间 与 产生的错误
-     可以抛出 工作异常 并通过捕获简化代码逻辑
-参数 :
-    #开启工作(数组, null)
-     code : 监听数据库连接, 产生问题会自动回滚, 数组=[连接池, ...], null=[&quot;default&quot;]
-     info : 功能参数
-         int=增加数据监控, 0为当前工作, 1=父层工作..., 指定工作不存在便使用当前工作
-         框架回调结构=回调模式创建工作, 不需要 try catch
-             回调返回 false 时, 则回滚工作, 接收参数 {
-                 &quot;result&quot; : &amp;标准结果集
-                 &quot;data&quot;   : &amp;标准结果集中的data数据
-             }
+描述&nbsp;:&nbsp;管理工作流程,&nbsp;独立的&nbsp;时间&nbsp;队列&nbsp;错误及事务,&nbsp;让代码更简洁
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;工作可以嵌套,&nbsp;产生任何错误,&nbsp;事务都会回滚
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以使用&nbsp;try&nbsp;catch&nbsp;或&nbsp;回调方式&nbsp;开始一个工作
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以获取&nbsp;当前工作开始时间&nbsp;与&nbsp;产生的错误
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以抛出&nbsp;工作异常&nbsp;并通过捕获简化代码逻辑
+参数&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;#开启工作(数组,&nbsp;null)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;监听数据库连接,&nbsp;产生问题会自动回滚,&nbsp;数组=[连接池,&nbsp;...],&nbsp;null=[&quot;default&quot;]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;功能参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int=增加数据监控,&nbsp;0为当前工作,&nbsp;1=父层工作...,&nbsp;指定工作不存在便使用当前工作
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;框架回调结构=回调模式创建工作,&nbsp;不需要&nbsp;try&nbsp;catch
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;回调返回&nbsp;false&nbsp;时,&nbsp;则回滚工作,&nbsp;接收参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;&amp;标准结果集
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;:&nbsp;&amp;标准结果集中的data数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-    #结束工作(布尔)
-     code : 完结事务, true=提交, false=回滚
+&nbsp;&nbsp;&nbsp;&nbsp;#结束工作(布尔)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;完结事务,&nbsp;true=提交,&nbsp;false=回滚
 
-    #抛出异常(数字)
-     code : 问题编码, [400, 600)之间的数字
-     info : 提示信息
-     data : 扩展参数, 一个数组
+&nbsp;&nbsp;&nbsp;&nbsp;#抛出异常(数字)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;问题编码,&nbsp;[400,&nbsp;600)之间的数字
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;提示信息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;扩展参数,&nbsp;一个数组
 
-    #捕捉异常(对象)
-     code : 异常对象, 通过 try catch 捕获的异常
+&nbsp;&nbsp;&nbsp;&nbsp;#捕捉异常(对象)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;异常对象,&nbsp;通过&nbsp;try&nbsp;catch&nbsp;捕获的异常
 
-    #获取时间(文本)
-     code : 固定&quot;time&quot;
-     info : 返回时间格式, 默认2=格式化时间, 1=时间戳, 3=[时间戳, 格式化]
+&nbsp;&nbsp;&nbsp;&nbsp;#获取时间(文本)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;time&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;返回时间格式,&nbsp;默认2=格式化时间,&nbsp;1=时间戳,&nbsp;3=[时间戳,&nbsp;格式化]
 
-    #操作错误(文本)
-     code : 固定&quot;error&quot;
-     info : 默认true=获取错误, false=清除错误
+&nbsp;&nbsp;&nbsp;&nbsp;#操作错误(文本)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;error&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;默认true=获取错误,&nbsp;false=清除错误
 
-    #工作信息(文本)
-     code : 固定&quot;info&quot;
-返回 :
-    #开启工作(数组)
-     失败抛出异常, 成功 {&quot;code&quot; : 200, &quot;info&quot; : &quot;Successful&quot;, &quot;data&quot; : []}
+&nbsp;&nbsp;&nbsp;&nbsp;#工作信息(文本)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;info&quot;
+返回&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;#开启工作(数组)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;失败抛出异常,&nbsp;成功&nbsp;{&quot;code&quot;&nbsp;:&nbsp;200,&nbsp;&quot;info&quot;&nbsp;:&nbsp;&quot;Successful&quot;,&nbsp;&quot;data&quot;&nbsp;:&nbsp;[]}
 
-    #结束工作(布尔)
-     失败抛出异常
+&nbsp;&nbsp;&nbsp;&nbsp;#结束工作(布尔)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;失败抛出异常
 
-    #抛出异常(数字)
-     抛出工作异常
+&nbsp;&nbsp;&nbsp;&nbsp;#抛出异常(数字)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;抛出工作异常
 
-    #捕捉异常(对象)
-     其它异常继续抛出, 为工作异常返回 {
-         &quot;code&quot; : 异常状态码
-         &quot;info&quot; : 提示信息
-         &quot;data&quot; : 问题数据
-     }
+&nbsp;&nbsp;&nbsp;&nbsp;#捕捉异常(对象)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其它异常继续抛出,&nbsp;为工作异常返回&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;异常状态码
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;提示信息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;问题数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-    #获取时间(&quot;time&quot;)
-     返回当前工作的开始时间, 未在工作中抛出异常
+&nbsp;&nbsp;&nbsp;&nbsp;#获取时间(&quot;time&quot;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回当前工作的开始时间,&nbsp;未在工作中抛出异常
 
-    #操作错误(&quot;error&quot;)
-     未在工作中依然生效, 没错误返回null, 有错误返回 {
-         &quot;code&quot; : 编码,
-         &quot;info&quot; : 错误,
-         &quot;file&quot; : 路径,
-         &quot;line&quot; : 行数,
-         ...
-     }
+&nbsp;&nbsp;&nbsp;&nbsp;#操作错误(&quot;error&quot;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;未在工作中依然生效,&nbsp;没错误返回null,&nbsp;有错误返回&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;编码,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;路径,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;line&quot;&nbsp;:&nbsp;行数,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-    #工作信息(&quot;info&quot;)
-     不在工作中返回 null, 反之返回 {&quot;list&quot; : [监听连接池, ...]}
-注明 :
-     返回的状态码一览表
-         500 : 发生内部错误(代码报错)</pre>
+&nbsp;&nbsp;&nbsp;&nbsp;#工作信息(&quot;info&quot;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;不在工作中返回&nbsp;null,&nbsp;反之返回&nbsp;{&quot;list&quot;&nbsp;:&nbsp;[监听连接池,&nbsp;...]}
+注明&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回的状态码一览表
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;500&nbsp;:&nbsp;发生内部错误(代码报错)</pre>
             <div class="arguement bottomBorder">常规用法演示</div>
             <pre>
-try {
-    //开始工作, 会启动&quot;default&quot;事务, 返回 {&quot;code&quot; : 200, &quot;info&quot; : &quot;Successful&quot;, &quot;data&quot; : []}
-    $result = of::work(array(&#039;default&#039;));
+try&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//开始工作,&nbsp;会启动&quot;default&quot;事务,&nbsp;返回&nbsp;{&quot;code&quot;&nbsp;:&nbsp;200,&nbsp;&quot;info&quot;&nbsp;:&nbsp;&quot;Successful&quot;,&nbsp;&quot;data&quot;&nbsp;:&nbsp;[]}
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;of::work(array(&#039;default&#039;));
 
-    //生成一个演示错误
-    trigger_error(&#039;产生一个错误&#039;);
-    //无错误返回 null, 否则返回 {&quot;code&quot; : 编码, &quot;info&quot; : 错误, &quot;file&quot; : 路径, &quot;line&quot; : 行数, ...}
-    echo &#039;是否产生错误: &#039;, of::work(&#039;error&#039;) ? &#039;是&#039; : &#039;否&#039;, &quot;&amp;ltbr&amp;gt\n&quot;;
-    //清除当前工作错误
-    of::work(&#039;error&#039;, false);
+&nbsp;&nbsp;&nbsp;&nbsp;//生成一个演示错误
+&nbsp;&nbsp;&nbsp;&nbsp;trigger_error(&#039;产生一个错误&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;//无错误返回&nbsp;null,&nbsp;否则返回&nbsp;{&quot;code&quot;&nbsp;:&nbsp;编码,&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误,&nbsp;&quot;file&quot;&nbsp;:&nbsp;路径,&nbsp;&quot;line&quot;&nbsp;:&nbsp;行数,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;是否产生错误:&nbsp;&#039;,&nbsp;of::work(&#039;error&#039;)&nbsp;?&nbsp;&#039;是&#039;&nbsp;:&nbsp;&#039;否&#039;,&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//清除当前工作错误
+&nbsp;&nbsp;&nbsp;&nbsp;of::work(&#039;error&#039;,&nbsp;false);
 
-    //不在工作中返回 null, 反之返回 {&quot;list&quot; : [监听连接池, ...]}
-    echo &#039;是否在工作中: &#039;, of::work(&#039;info&#039;) ? &#039;是&#039; : &#039;否&#039;, &quot;&amp;ltbr&amp;gt\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//不在工作中返回&nbsp;null,&nbsp;反之返回&nbsp;{&quot;list&quot;&nbsp;:&nbsp;[监听连接池,&nbsp;...]}
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;是否在工作中:&nbsp;&#039;,&nbsp;of::work(&#039;info&#039;)&nbsp;?&nbsp;&#039;是&#039;&nbsp;:&nbsp;&#039;否&#039;,&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
 
-    //查询工作时间
-    echo &#039;工作开始时间: &#039;, of::work(&#039;time&#039;), &quot;&amp;ltbr&amp;gt\n&quot;;
-    echo &#039;工作开始时间戳: &#039;, of::work(&#039;time&#039;, 1), &quot;&amp;ltbr&amp;gt\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//查询工作时间
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;工作开始时间:&nbsp;&#039;,&nbsp;of::work(&#039;time&#039;),&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;工作开始时间戳:&nbsp;&#039;,&nbsp;of::work(&#039;time&#039;,&nbsp;1),&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
 
-    //演示两种不同异常
-    of::work(401, &#039;工作异常不会抛错&#039;, array(1, 2, 3));
-    throw new Exception(&#039;常规异常会被记录&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;//演示两种不同异常
+&nbsp;&nbsp;&nbsp;&nbsp;of::work(401,&nbsp;&#039;工作异常不会抛错&#039;,&nbsp;array(1,&nbsp;2,&nbsp;3));
+&nbsp;&nbsp;&nbsp;&nbsp;throw&nbsp;new&nbsp;Exception(&#039;常规异常会被记录&#039;);
 
-    //完结工作, true=提交事务, false=回滚事务, 失败会抛出常规异常
-    of::work(true);
-} catch (Exception $e) {
-    //捕获异常, 常规异常记录日志, 返回&quot;接口响应结构&quot;
-    $result = of::work($e);
+&nbsp;&nbsp;&nbsp;&nbsp;//完结工作,&nbsp;true=提交事务,&nbsp;false=回滚事务,&nbsp;失败会抛出常规异常
+&nbsp;&nbsp;&nbsp;&nbsp;of::work(true);
+}&nbsp;catch&nbsp;(Exception&nbsp;$e)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//捕获异常,&nbsp;常规异常记录日志,&nbsp;返回&quot;接口响应结构&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;of::work($e);
 }
 
 //打印结果级
 print_r($result);</pre>
             <div class="arguement bottomBorder">回调用法演示</div>
             <pre>
-//开始工作, 会启动&quot;default&quot;事务, $params 结构 {&quot;result&quot; : &amp;接口响应结构, &quot;data&quot; : &amp;标准结果集中的data数据}
-$result = of::work(array(&#039;default&#039;), function ($params) {
-    //$params[&#039;result&#039;] 数据 {&quot;code&quot;:200,&quot;info&quot;:&quot;Successful&quot;,&quot;data&quot;:[]}
-    echo &#039;实参数据: &#039;, json_encode($params[&#039;result&#039;]), &quot;&amp;ltbr&amp;gt\n&quot;;
-    //修改结果集数据
-    $params[&#039;data&#039;] = array(1, 2, 3);
-    //抛出可捕捉异常
-    of::work(401, &#039;工作异常不会抛错&#039;, array(4, 5, 6));
-    //返回 false 回滚工作
-    return false;
+//开始工作,&nbsp;会启动&quot;default&quot;事务,&nbsp;$params&nbsp;结构&nbsp;{&quot;result&quot;&nbsp;:&nbsp;&amp;接口响应结构,&nbsp;&quot;data&quot;&nbsp;:&nbsp;&amp;标准结果集中的data数据}
+$result&nbsp;=&nbsp;of::work(array(&#039;default&#039;),&nbsp;function&nbsp;($params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//$params[&#039;result&#039;]&nbsp;数据&nbsp;{&quot;code&quot;:200,&quot;info&quot;:&quot;Successful&quot;,&quot;data&quot;:[]}
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;实参数据:&nbsp;&#039;,&nbsp;json_encode($params[&#039;result&#039;]),&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//修改结果集数据
+&nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;data&#039;]&nbsp;=&nbsp;array(1,&nbsp;2,&nbsp;3);
+&nbsp;&nbsp;&nbsp;&nbsp;//抛出可捕捉异常
+&nbsp;&nbsp;&nbsp;&nbsp;of::work(401,&nbsp;&#039;工作异常不会抛错&#039;,&nbsp;array(4,&nbsp;5,&nbsp;6));
+&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;false&nbsp;回滚工作
+&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;false;
 });
 
-//打印结果集 {&quot;code&quot;401,&quot;info&quot;:&quot;工作异常不会抛错&quot;,&quot;data&quot;:[4,5,6]}
-echo json_encode($result);</pre>
+//打印结果集&nbsp;{&quot;code&quot;401,&quot;info&quot;:&quot;工作异常不会抛错&quot;,&quot;data&quot;:[4,5,6]}
+echo&nbsp;json_encode($result);</pre>
         </div>
     </div>
     <h2 class="bottomBorder arguement">
@@ -364,45 +364,45 @@ echo json_encode($result);</pre>
             <li>
                 <div class="arguement bottomBorder">call<span>array, 一般来自监听事件</span></div>
                 <pre class="block">
-调用函数的信息有四种写法 :
-1. 符合 is_callable 格式的, 如 &quot;class::action&quot; 或 [object, action]
-2. 每次调用创建对象的格式, 如 [class, action], 会将会创建class的对象
-3. 自定义调用的信息 {
-    &quot;asCall&quot; : 符合上面两种规范
-    &quot;params&quot; : call_user_func_array 格式的参数,用[_]键指定类名位置,默认最后一位 array(
-        自定义参数一,
-        自定义参数二,
-        &#039;_&#039; =&gt; null,    //params的参数会传到此处
-        自定义参数三,
+调用函数的信息有四种写法&nbsp;:
+1.&nbsp;符合&nbsp;is_callable&nbsp;格式的,&nbsp;如&nbsp;&quot;class::action&quot;&nbsp;或&nbsp;[object,&nbsp;action]
+2.&nbsp;每次调用创建对象的格式,&nbsp;如&nbsp;[class,&nbsp;action],&nbsp;会将会创建class的对象
+3.&nbsp;自定义调用的信息&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;符合上面两种规范
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&nbsp;call_user_func_array&nbsp;格式的参数,用[_]键指定类名位置,默认最后一位&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义参数一,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义参数二,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_&#039;&nbsp;=&gt;&nbsp;null,&nbsp;&nbsp;&nbsp;&nbsp;//params的参数会传到此处
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义参数三,
 }
-4. 含&quot;.&quot;的字符串, 会从of::config中读取对应配置后按上述格式解析</pre>
-<pre>
+4.&nbsp;含&quot;.&quot;的字符串,&nbsp;会从of::config中读取对应配置后按上述格式解析</pre>
+                <pre>
 //调用静态方法
-$call = &#039;action&#039;;
+$call&nbsp;=&nbsp;&#039;action&#039;;
 //调用静态方法
-$call = &#039;className::action&#039;;
+$call&nbsp;=&nbsp;&#039;className::action&#039;;
 //调用动态方法
-$call = array(new className, &#039;action&#039;);
+$call&nbsp;=&nbsp;array(new&nbsp;className,&nbsp;&#039;action&#039;);
 //实例化类后调用动态方法
-$call = array(&#039;className&#039;, &#039;action&#039;);
+$call&nbsp;=&nbsp;array(&#039;className&#039;,&nbsp;&#039;action&#039;);
 //自定义参数写法
-$call = array(
-    &#039;asCall&#039; =&gt; 上述四种写法
-    &#039;params&#039; =&gt; array(
-        自定义参数一,
-        &#039;_&#039; =&gt; null,
-        自定义参数三
-    )
+$call&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;上述四种写法
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义参数一,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_&#039;&nbsp;=&gt;&nbsp;null,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义参数三
+&nbsp;&nbsp;&nbsp;&nbsp;)
 );
 //实例演示
-function action($a = &#039;a&#039;, $b = &#039;b&#039;, $c = &#039;c&#039;) {
-    echo $a, $b, $c;
+function&nbsp;action($a&nbsp;=&nbsp;&#039;a&#039;,&nbsp;$b&nbsp;=&nbsp;&#039;b&#039;,&nbsp;$c&nbsp;=&nbsp;&#039;c&#039;)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;$a,&nbsp;$b,&nbsp;$c;
 }
-of::callFunc(&#039;action&#039;, &#039;-&#039;);                        //-bc
-of::callFunc(array(                                 //m-n
-    &#039;asCall&#039; =&gt; &#039;action&#039;,
-    &#039;params&#039; =&gt; array(&#039;m&#039;, &#039;_&#039; =&gt; 0, &#039;n&#039;)           //&quot;_&quot;键为&quot;-&quot;参数的位置
-), &#039;-&#039;);
+of::callFunc(&#039;action&#039;,&nbsp;&#039;-&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//-bc
+of::callFunc(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//m-n
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;action&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(&#039;m&#039;,&nbsp;&#039;_&#039;&nbsp;=&gt;&nbsp;0,&nbsp;&#039;n&#039;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;_&quot;键为&quot;-&quot;参数的位置
+),&nbsp;&#039;-&#039;);
 </pre>
             </li>
             <li>
@@ -477,15 +477,15 @@ of::callFunc(array(                                 //m-n
         <pre>
 &lt;?php
 /**
- * 语法通过返回 null
- * 语法失败返回 {
- *     &quot;info&quot; : 错误信息
- *     &quot;line&quot; : 错误行数
- *     &quot;tips&quot; : 按 tips 参数显示的代码
- * }
- */
-$code = &#039;if&#039;;
-of::syntax($code);     // {&quot;info&quot;:&quot;syntax error, unexpected $end, expecting &#039;(&#039;&quot;,&quot;line&quot;:1}
+&nbsp;*&nbsp;语法通过返回&nbsp;null
+&nbsp;*&nbsp;语法失败返回&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误信息
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;line&quot;&nbsp;:&nbsp;错误行数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tips&quot;&nbsp;:&nbsp;按&nbsp;tips&nbsp;参数显示的代码
+&nbsp;*&nbsp;}
+&nbsp;*/
+$code&nbsp;=&nbsp;&#039;if&#039;;
+of::syntax($code);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;{&quot;info&quot;:&quot;syntax&nbsp;error,&nbsp;unexpected&nbsp;$end,&nbsp;expecting&nbsp;&#039;(&#039;&quot;,&quot;line&quot;:1}
 </pre>
     </div>
 </div>

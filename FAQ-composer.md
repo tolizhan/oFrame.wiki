@@ -41,42 +41,42 @@
         <h4 class="arguement">编辑composer配置 /composer.json</h4>
         <pre>
 {
-    &quot;autoload&quot;: {
-        &quot;files&quot;: []
-    },
-    &quot;require&quot;: {
-        &quot;monolog/monolog&quot;: &quot;1.0.*&quot;
-    },
-    &quot;repositories&quot;: {
-        &quot;packagist&quot;: {
-            &quot;type&quot;: &quot;composer&quot;,
-            &quot;url&quot;: &quot;https://packagist.phpcomposer.com&quot;
-        }
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;autoload&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;files&quot;:&nbsp;[]
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;require&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;monolog/monolog&quot;:&nbsp;&quot;1.0.*&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;repositories&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;packagist&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;composer&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;url&quot;:&nbsp;&quot;https://packagist.phpcomposer.com&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         <h4 class="arguement">初始化 composer</h4>
-        <pre>命令行执行: composer update</pre>
+        <pre>命令行执行:&nbsp;composer&nbsp;update</pre>
         <h4 class="arguement">修改框架配置 config.php</h4>
         <pre>
 &lt;?php
-//仅在 preloaded 项中添加 include_composer_vendor_autoload 便可
-return array(
-    ...,
-    &#039;preloaded&#039; =&gt; array(
-        ...,
-        //加载 composer
-        &#039;include_composer_vendor_autoload&#039;
-    ),
-    ...
+//仅在&nbsp;preloaded&nbsp;项中添加&nbsp;include_composer_vendor_autoload&nbsp;便可
+return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;...,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;preloaded&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加载&nbsp;composer
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;include_composer_vendor_autoload&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;...
 )</pre>
         <h4 class="arguement">项目根目录创建 test.php</h4>
         <pre>
 &lt;?php
 //加载核心
-require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
+require&nbsp;dirname(__FILE__)&nbsp;.&nbsp;&#039;/include/of/of.php&#039;;
 
 //输出类名
-echo get_class(new Monolog\Logger(&#039;name&#039;));    //Monolog\Logger</pre>
+echo&nbsp;get_class(new&nbsp;Monolog\Logger(&#039;name&#039;));&nbsp;&nbsp;&nbsp;&nbsp;//Monolog\Logger</pre>
     </div>
     <h2 class="bottomBorder arguement">
         Composer的介绍

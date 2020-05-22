@@ -23,33 +23,33 @@
             <li>
                 <div class="arguement bottomBorder">$mode<span>array</span></div>
                 <pre class="block">
-加密模式(http://php.net/manual/zh/mcrypt.ciphers.php) {
-    &quot;type&quot; : 算法(algorithm),
-           MCRYPT_RIJNDAEL_128 :  (默认)AES
-           MCRYPT_3DES         :  DES
-           ...
-    &quot;mode&quot; : 模式, 默认 MCRYPT_MODE_ECB, 还可大写(MCRYPT_MODE_modename : &quot;ecb&quot;，&quot;cbc&quot;，&quot;cfb&quot;，&quot;ofb&quot;，&quot;nofb&quot; 和 &quot;stream&quot;)
-    &quot;rand&quot; :&amp;随机数, 默认 mcrypt_create_iv(算法位, MCRYPT_RAND)
+加密模式(http://php.net/manual/zh/mcrypt.ciphers.php)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;算法(algorithm),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MCRYPT_RIJNDAEL_128&nbsp;:&nbsp;&nbsp;(默认)AES
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MCRYPT_3DES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;DES
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;mode&quot;&nbsp;:&nbsp;模式,&nbsp;默认&nbsp;MCRYPT_MODE_ECB,&nbsp;还可大写(MCRYPT_MODE_modename&nbsp;:&nbsp;&quot;ecb&quot;，&quot;cbc&quot;，&quot;cfb&quot;，&quot;ofb&quot;，&quot;nofb&quot;&nbsp;和&nbsp;&quot;stream&quot;)
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;rand&quot;&nbsp;:&amp;随机数,&nbsp;默认&nbsp;mcrypt_create_iv(算法位,&nbsp;MCRYPT_RAND)
 }</pre>
             </li>
         </ul>
         <pre>
 &lt;?php
 //<font color="red">AES_ECB 算法</font>
-mcrypt(&#039;密码&#039;, &#039;测试&#039;, true);
+mcrypt(&#039;密码&#039;,&nbsp;&#039;测试&#039;,&nbsp;true);
 随机加密字符,如:cqwPeOAp0LtFEE9kH205IGAbOraQiaEXfvJZNnzcQyI=
-rc4(&#039;密码&#039;, mcrypt(&#039;密码&#039;, &#039;测试&#039;, true), false);
+rc4(&#039;密码&#039;,&nbsp;mcrypt(&#039;密码&#039;,&nbsp;&#039;测试&#039;,&nbsp;true),&nbsp;false);
 测试
 
 //<font color="red">AES_CBC 算法</font>
-$temp = of_base_com_str::mcrypt(&#039;密码&#039;, &#039;测试&#039;, true, array(
-    &#039;mode&#039; =&gt; MCRYPT_MODE_CBC,
-    &#039;rand&#039; =&gt; &amp;$vector                                          //会生成CBC的项量
+$temp&nbsp;=&nbsp;of_base_com_str::mcrypt(&#039;密码&#039;,&nbsp;&#039;测试&#039;,&nbsp;true,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;mode&#039;&nbsp;=&gt;&nbsp;MCRYPT_MODE_CBC,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;rand&#039;&nbsp;=&gt;&nbsp;&amp;$vector&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//会生成CBC的项量
 ));
 
-$temp = of_base_com_str::mcrypt(&#039;密码&#039;, $temp, false, array(
-    &#039;mode&#039; =&gt; MCRYPT_MODE_CBC,
-    &#039;rand&#039; =&gt; $vector                                           //将CBC项量赋值解密
+$temp&nbsp;=&nbsp;of_base_com_str::mcrypt(&#039;密码&#039;,&nbsp;$temp,&nbsp;false,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;mode&#039;&nbsp;=&gt;&nbsp;MCRYPT_MODE_CBC,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;rand&#039;&nbsp;=&gt;&nbsp;$vector&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//将CBC项量赋值解密
 ));
 </pre>
     </div>
@@ -78,9 +78,9 @@ $temp = of_base_com_str::mcrypt(&#039;密码&#039;, $temp, false, array(
         </ul>
         <pre>
 &lt;?php
-rc4(&#039;密码&#039;, &#039;测试&#039;, true);
+rc4(&#039;密码&#039;,&nbsp;&#039;测试&#039;,&nbsp;true);
 随机加密字符,如:Yegw4WXcMOth/DvC
-rc4(&#039;密码&#039;, rc4(&#039;密码&#039;, &#039;测试&#039;, true), false);
+rc4(&#039;密码&#039;,&nbsp;rc4(&#039;密码&#039;,&nbsp;&#039;测试&#039;,&nbsp;true),&nbsp;false);
 测试
 </pre>
     </div>
@@ -97,7 +97,7 @@ rc4(&#039;密码&#039;, rc4(&#039;密码&#039;, &#039;测试&#039;, true), false
         </ul>
         <pre>
 &lt;?php
-of_base_com_str::realpath(&#039;/xx/.././cs.php&#039;) === &#039;/xx/cs.php&#039;;    //返回规范化的绝对路径名</pre>
+of_base_com_str::realpath(&#039;/xx/.././cs.php&#039;)&nbsp;===&nbsp;&#039;/xx/cs.php&#039;;&nbsp;&nbsp;&nbsp;&nbsp;//返回规范化的绝对路径名</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of_base_com_str::strArrPos(&amp;$str, $matches, $offset = 0)
@@ -123,14 +123,14 @@ of_base_com_str::realpath(&#039;/xx/.././cs.php&#039;) === &#039;/xx/cs.php&#039
         <pre>
 &lt;?php
 /**
- * 没找到返回false,否则{&#039;match&#039; : 最先出现的字符串, &#039;position&#039; : 出现的位置}
- * $data 的结果为 {&#039;match&#039; =&gt; &#039;c&#039;, &#039;position&#039; =&gt; 4}
- */
-$str = &#039;a\s\cms&#039;;
-$data = of_base_com_str::strArrPos($str, array(
-    &#039;c&#039;  =&gt; false,                                       //c的优先级比cm高
-    &#039;cm&#039; =&gt; false,                                       //与c的查询位置相同
-    &#039;s&#039;  =&gt; true                                         //最后一个s是有效的
+&nbsp;*&nbsp;没找到返回false,否则{&#039;match&#039;&nbsp;:&nbsp;最先出现的字符串,&nbsp;&#039;position&#039;&nbsp;:&nbsp;出现的位置}
+&nbsp;*&nbsp;$data&nbsp;的结果为&nbsp;{&#039;match&#039;&nbsp;=&gt;&nbsp;&#039;c&#039;,&nbsp;&#039;position&#039;&nbsp;=&gt;&nbsp;4}
+&nbsp;*/
+$str&nbsp;=&nbsp;&#039;a\s\cms&#039;;
+$data&nbsp;=&nbsp;of_base_com_str::strArrPos($str,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;c&#039;&nbsp;&nbsp;=&gt;&nbsp;false,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//c的优先级比cm高
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;cm&#039;&nbsp;=&gt;&nbsp;false,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//与c的查询位置相同
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;s&#039;&nbsp;&nbsp;=&gt;&nbsp;true&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最后一个s是有效的
 ));</pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -154,11 +154,11 @@ $data = of_base_com_str::strArrPos($str, array(
         </ul>
         <pre>
 &lt;?php
-class demo_ofControllers extends L
+class&nbsp;demo_ofControllers&nbsp;extends&nbsp;L
 {
-    public function getEscape() {
-        echo $this-&gt;_str-&gt;strsub(&#039;我a是m&#039;, 2) === &#039;是m&#039;;
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;getEscape()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;$this-&gt;_str-&gt;strsub(&#039;我a是m&#039;,&nbsp;2)&nbsp;===&nbsp;&#039;是m&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -175,9 +175,9 @@ class demo_ofControllers extends L
                 <div class="arguement bottomBorder">isShow <span>int, bool, string</span></div>
                 <pre class="block">
 功能操作
-数字   = 代替minLen参数,
-布尔   = 显示前缀, true=显示, false=隐藏
-字符串 = 时间结构, 用&quot;\&quot;转义, 默认&quot;ymdHis&quot;, 如: &quot;\y\m\dymd-&quot;</pre>
+数字&nbsp;&nbsp;&nbsp;=&nbsp;代替minLen参数,
+布尔&nbsp;&nbsp;&nbsp;=&nbsp;显示前缀,&nbsp;true=显示,&nbsp;false=隐藏
+字符串&nbsp;=&nbsp;时间结构,&nbsp;用&quot;\&quot;转义,&nbsp;默认&quot;ymdHis&quot;,&nbsp;如:&nbsp;&quot;\y\m\dymd-&quot;</pre>
             </li>
             <li>
                 <div class="arguement bottomBorder">minLen<span>int</span></div>
@@ -186,11 +186,11 @@ class demo_ofControllers extends L
         </ul>
         <pre>
 &lt;?php
-echo of_base_com_str::uniqid();                     //32位小写编码: 14e83f89ea6a4ac6de78576cc79c1734
-echo of_base_com_str::uniqid(&#039;abc&#039;);                //18位大写编码: 大写prefix + 两位年月日时分秒12位 + 3位计数: ABC180130232907001
-echo of_base_com_str::uniqid(&#039;abc&#039;, 5);             //20位大写编码: 大写prefix + 两位年月日时分秒12位 + 5位计数: ABC18013023174600002
-echo of_base_com_str::uniqid(&#039;abc&#039;, true, 3);       //15位大写编码: 大写prefix + 两位年月日时分秒12位 + 3位计数: ABC180130231746002
-echo of_base_com_str::uniqid(&#039;abc&#039;, false, 5);      //17位大写编码: 两位年月日时分秒12位 + 5位计数: 18013023174600004
-echo of_base_com_str::uniqid(&#039;abc&#039;, &#039;\y\m\dymd&#039;)    //12位格式编码: ymd开头 + 两位年月日 + 3位计数: ymd190618001</pre>
+echo&nbsp;of_base_com_str::uniqid();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//32位小写编码:&nbsp;14e83f89ea6a4ac6de78576cc79c1734
+echo&nbsp;of_base_com_str::uniqid(&#039;abc&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//18位大写编码:&nbsp;大写prefix&nbsp;+&nbsp;两位年月日时分秒12位&nbsp;+&nbsp;3位计数:&nbsp;ABC180130232907001
+echo&nbsp;of_base_com_str::uniqid(&#039;abc&#039;,&nbsp;5);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//20位大写编码:&nbsp;大写prefix&nbsp;+&nbsp;两位年月日时分秒12位&nbsp;+&nbsp;5位计数:&nbsp;ABC18013023174600002
+echo&nbsp;of_base_com_str::uniqid(&#039;abc&#039;,&nbsp;true,&nbsp;3);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//15位大写编码:&nbsp;大写prefix&nbsp;+&nbsp;两位年月日时分秒12位&nbsp;+&nbsp;3位计数:&nbsp;ABC180130231746002
+echo&nbsp;of_base_com_str::uniqid(&#039;abc&#039;,&nbsp;false,&nbsp;5);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//17位大写编码:&nbsp;两位年月日时分秒12位&nbsp;+&nbsp;5位计数:&nbsp;18013023174600004
+echo&nbsp;of_base_com_str::uniqid(&#039;abc&#039;,&nbsp;&#039;\y\m\dymd&#039;)&nbsp;&nbsp;&nbsp;&nbsp;//12位格式编码:&nbsp;ymd开头&nbsp;+&nbsp;两位年月日&nbsp;+&nbsp;3位计数:&nbsp;ymd190618001</pre>
     </div>
 </div>

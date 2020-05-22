@@ -111,133 +111,133 @@
                 (null)方法=单个上传成功后回调,对象=对应的事件回调,this=创建的返回对象
                 <pre class="block">
 <font color="red">/*其中&quot;0&quot;,&quot;1&quot;,&quot;2&quot;,&quot;3&quot;代表回调函数接收对应参数的位置*/</font>
-&quot;init&quot;        : 初始化完成后 {
-    &quot;0&quot; : &quot;init&quot;
+&quot;init&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;初始化完成后&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;&nbsp;:&nbsp;&quot;init&quot;
 },
-&quot;select&quot;      : 当选择一个文件后 {
-    &quot;0&quot; : &quot;select&quot;,
-    &quot;1&quot; : &quot;RVVHLB&quot;,                         //文件的ID
-    &quot;2&quot; : {
-        &quot;size&quot;: 986,                        //文件字节
-        &quot;type&quot;: &quot;.txT&quot;,                     //文件扩展
-        &quot;name&quot;: &quot;新建文本文档.txt&quot;,         //文件名称
-        &quot;modificationDate&quot;: {               //最后修改时间
-            &quot;time&quot;: 1428613192753
-        }
-    }
+&quot;select&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当选择一个文件后&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;&nbsp;:&nbsp;&quot;select&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;&nbsp;:&nbsp;&quot;RVVHLB&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件的ID
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;2&quot;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;size&quot;:&nbsp;986,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;.txT&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件扩展
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;:&nbsp;&quot;新建文本文档.txt&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件名称
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;modificationDate&quot;:&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最后修改时间
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;:&nbsp;1428613192753
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 },
-&quot;selectOnce&quot;  : 当一次选择结束后 {
-    &quot;0&quot;: &quot;selectOnce&quot;,
-    &quot;1&quot;: {
-        &quot;allBytesTotal&quot;: 1446,              //目前已选择文件总字节
-        &quot;fileCount&quot;: 3,                     //目前已选择文件个数
-        &quot;filesSelected&quot;: 3                  //本次选择有效文件个数
-        &quot;filesReplaced&quot;: 0,                 //本次重复选择的文件
-    }
+&quot;selectOnce&quot;&nbsp;&nbsp;:&nbsp;当一次选择结束后&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;:&nbsp;&quot;selectOnce&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;allBytesTotal&quot;:&nbsp;1446,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//目前已选择文件总字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;fileCount&quot;:&nbsp;3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//目前已选择文件个数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;filesSelected&quot;:&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//本次选择有效文件个数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;filesReplaced&quot;:&nbsp;0,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//本次重复选择的文件
+&nbsp;&nbsp;&nbsp;&nbsp;}
 },
-&quot;queueFull&quot;   : 选择上传数超过最大限制 {
-    &quot;0&quot;: &quot;queueFull&quot;,
-    &quot;1&quot;: &quot;1&quot;                                //最大允许上传个数 param.queueSizeLimit
+&quot;queueFull&quot;&nbsp;&nbsp;&nbsp;:&nbsp;选择上传数超过最大限制&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;:&nbsp;&quot;queueFull&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;:&nbsp;&quot;1&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最大允许上传个数&nbsp;param.queueSizeLimit
 },
-&quot;checkExist&quot;  : 校验文本是否存在 {
-    &quot;0&quot;: &quot;checkExist&quot;,
-    &quot;1&quot;: &quot;check.php&quot;,                       //校验地址 param.checkScript
-    &quot;2&quot;: {                                  //校验文件名
-        &quot;RWXXTI&quot;: &quot;新建文本文档.txt&quot;        //文件ID : 文件名
-    },
-    &quot;3&quot;: &#039;/test&#039;,                           //上传的文件夹
-    &quot;4&quot;: false                              //调用是单独上传还是全部上传(单独上传?) ? true : false
+&quot;checkExist&quot;&nbsp;&nbsp;:&nbsp;校验文本是否存在&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;:&nbsp;&quot;checkExist&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;:&nbsp;&quot;check.php&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//校验地址&nbsp;param.checkScript
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;2&quot;:&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//校验文件名
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;RWXXTI&quot;:&nbsp;&quot;新建文本文档.txt&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件ID&nbsp;:&nbsp;文件名
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;3&quot;:&nbsp;&#039;/test&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//上传的文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;4&quot;:&nbsp;false&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调用是单独上传还是全部上传(单独上传?)&nbsp;?&nbsp;true&nbsp;:&nbsp;false
 },
-&quot;open&quot;        : 单文件开始上传时 {
-    &quot;0&quot;: &quot;open&quot;,
-    &quot;1&quot;: &quot;DDQYCG&quot;,
-    &quot;2&quot;: {
-        &quot;size&quot;: 986,                        //文件字节
-        &quot;type&quot;: &quot;.txT&quot;,                     //文件扩展
-        &quot;name&quot;: &quot;新建文本文档.txt&quot;,         //文件名称
-        &quot;modificationDate&quot;: {               //最后修改时间
-            &quot;time&quot;: 1428613192753
-        }
-    }
+&quot;open&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;单文件开始上传时&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;:&nbsp;&quot;open&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;:&nbsp;&quot;DDQYCG&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;2&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;size&quot;:&nbsp;986,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;.txT&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件扩展
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;:&nbsp;&quot;新建文本文档.txt&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件名称
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;modificationDate&quot;:&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最后修改时间
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;:&nbsp;1428613192753
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 },
-&quot;progress&quot;    : 单文件上传进度 {
-    &quot;0&quot;: &quot;progress&quot;,
-    &quot;1&quot;: &quot;DDQYCG&quot;,
-    &quot;2&quot;: {
-        &quot;size&quot;: 986,                        //文件字节
-        &quot;type&quot;: &quot;.txT&quot;,                     //文件扩展
-        &quot;name&quot;: &quot;新建文本文档.txt&quot;,         //文件名称
-        &quot;modificationDate&quot;: {               //最后修改时间
-            &quot;time&quot;: 1428613192753
-        }
-    },
-    &quot;3&quot;: {
-        &quot;allBytesLoaded&quot;: 389,              //全部文本字节
-        &quot;bytesLoaded&quot;: 389,                 //已上传字节
-        &quot;percentage&quot;: 100,                  //当前百分比
-        &quot;speed&quot;: 2.772867244525547          //平均速度 kb/s
-    }
+&quot;progress&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;单文件上传进度&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;:&nbsp;&quot;progress&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;:&nbsp;&quot;DDQYCG&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;2&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;size&quot;:&nbsp;986,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;.txT&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件扩展
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;:&nbsp;&quot;新建文本文档.txt&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件名称
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;modificationDate&quot;:&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最后修改时间
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;:&nbsp;1428613192753
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;3&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;allBytesLoaded&quot;:&nbsp;389,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//全部文本字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;bytesLoaded&quot;:&nbsp;389,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已上传字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;percentage&quot;:&nbsp;100,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//当前百分比
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;speed&quot;:&nbsp;2.772867244525547&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//平均速度&nbsp;kb/s
+&nbsp;&nbsp;&nbsp;&nbsp;}
 },
-&quot;complete&quot;    : 单文件上传完成 {
-    &quot;0&quot;: &quot;complete&quot;,
-    &quot;1&quot;: &quot;DDQYCG&quot;,
-    &quot;2&quot;: {
-        &quot;size&quot;: 986,                        //文件字节
-        &quot;type&quot;: &quot;.txT&quot;,                     //文件扩展
-        &quot;name&quot;: &quot;新建文本文档.txt&quot;,         //文件名称
-        &quot;modificationDate&quot;: {               //最后修改时间
-            &quot;time&quot;: 1428613192753
-        }
-    },
-    &quot;3&quot;: &quot;/27/144219143014573902.txt&quot;,      //服务器响应数据,pagepath前缀
-    &quot;4&quot;: {
-        &quot;fileCount&quot;: 0,                     //剩余未上传个数
-        &quot;speed&quot;: 2.772867244525547          //平均速度 kb/s
-    }
+&quot;complete&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;单文件上传完成&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;:&nbsp;&quot;complete&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;:&nbsp;&quot;DDQYCG&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;2&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;size&quot;:&nbsp;986,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;.txT&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件扩展
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;:&nbsp;&quot;新建文本文档.txt&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件名称
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;modificationDate&quot;:&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最后修改时间
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;:&nbsp;1428613192753
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;3&quot;:&nbsp;&quot;/27/144219143014573902.txt&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//服务器响应数据,pagepath前缀
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;4&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;fileCount&quot;:&nbsp;0,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//剩余未上传个数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;speed&quot;:&nbsp;2.772867244525547&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//平均速度&nbsp;kb/s
+&nbsp;&nbsp;&nbsp;&nbsp;}
 },
-&quot;allComplete&quot; : 全部上传完成 {
-    &quot;0&quot;: &quot;allComplete&quot;,
-    &quot;1&quot;: {
-        &quot;allBytesLoaded&quot;: 389,              //成功上传字节
-        &quot;errors&quot;: 0,                        //出现错误次数
-        &quot;filesUploaded&quot;: 1,                 //成功上传个数
-        &quot;speed&quot;: 1.3864336222627736         //平均速度 kb/s
-    }
+&quot;allComplete&quot;&nbsp;:&nbsp;全部上传完成&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;:&nbsp;&quot;allComplete&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;allBytesLoaded&quot;:&nbsp;389,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//成功上传字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;errors&quot;:&nbsp;0,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//出现错误次数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;filesUploaded&quot;:&nbsp;1,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//成功上传个数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;speed&quot;:&nbsp;1.3864336222627736&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//平均速度&nbsp;kb/s
+&nbsp;&nbsp;&nbsp;&nbsp;}
 },
-&quot;cancel&quot;      : 删除指定上传 {
-    &quot;0&quot;: &quot;cancel&quot;,
-    &quot;1&quot;: &quot;KEKMLH&quot;,
-    &quot;2&quot;: {
-        &quot;size&quot;: 986,                        //文件字节
-        &quot;type&quot;: &quot;.txT&quot;,                     //文件扩展
-        &quot;name&quot;: &quot;新建文本文档.txt&quot;,         //文件名称
-        &quot;modificationDate&quot;: {               //最后修改时间
-            &quot;time&quot;: 1428613192753
-        }
-    },
-    &quot;3&quot;: {
-        &quot;allBytesTotal&quot;: 0,                 //剩余文件字节
-        &quot;fileCount&quot;: 0                      //剩余文件个数
-    }
+&quot;cancel&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;删除指定上传&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;:&nbsp;&quot;cancel&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;:&nbsp;&quot;KEKMLH&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;2&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;size&quot;:&nbsp;986,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;.txT&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件扩展
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;:&nbsp;&quot;新建文本文档.txt&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件名称
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;modificationDate&quot;:&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最后修改时间
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;:&nbsp;1428613192753
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;3&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;allBytesTotal&quot;:&nbsp;0,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//剩余文件字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;fileCount&quot;:&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//剩余文件个数
+&nbsp;&nbsp;&nbsp;&nbsp;}
 },
-&quot;clearQueue&quot;  : 清除上传队列 {
-    &quot;0&quot; : &quot;clearQueue&quot;
+&quot;clearQueue&quot;&nbsp;&nbsp;:&nbsp;清除上传队列&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;&nbsp;:&nbsp;&quot;clearQueue&quot;
 },
-&quot;error&quot;       : 出现相关错误 {
-    &quot;0&quot;: &quot;error&quot;,
-    &quot;1&quot;: &quot;QUDVUT&quot;,
-    &quot;2&quot;: {
-        &quot;size&quot;: 986,                        //文件字节
-        &quot;type&quot;: &quot;.txT&quot;,                     //文件扩展
-        &quot;name&quot;: &quot;新建文本文档.txt&quot;,         //文件名称
-        &quot;modificationDate&quot;: {               //最后修改时间
-            &quot;time&quot;: 1428613192753
-        }
-    },
-    &quot;3&quot;: {
-        &quot;type&quot;: &quot;HTTP&quot;,                     //错误类型, HTTP=服务器错误, IO=文件读取错误, SIZE=文件超出范围, TYPE=非法扩展名, Security=跨域等安全错误
-        &quot;info&quot;: 404                         //相关信息, 服务器状态吗,    错误信息,        限制文件字节       限制扩展名       错误信息
-    }
+&quot;error&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;出现相关错误&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;0&quot;:&nbsp;&quot;error&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;1&quot;:&nbsp;&quot;QUDVUT&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;2&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;size&quot;:&nbsp;986,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件字节
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;.txT&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件扩展
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;:&nbsp;&quot;新建文本文档.txt&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件名称
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;modificationDate&quot;:&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最后修改时间
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;:&nbsp;1428613192753
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;3&quot;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;HTTP&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//错误类型,&nbsp;HTTP=服务器错误,&nbsp;IO=文件读取错误,&nbsp;SIZE=文件超出范围,&nbsp;TYPE=非法扩展名,&nbsp;Security=跨域等安全错误
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;info&quot;:&nbsp;404&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//相关信息,&nbsp;服务器状态吗,&nbsp;&nbsp;&nbsp;&nbsp;错误信息,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;限制文件字节&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;限制扩展名&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;错误信息
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
             </li>
         </ul>
@@ -256,16 +256,16 @@
  -      &quot;setting&quot; : 设置读取方法(读写值, 对应值(不写便是读取))
  -  }
 --&gt;</font><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/oUpload_demo.jpg" class="right">
-&lt;input type=&quot;button&quot; value=&quot;打开oUpload&quot; id=&quot;oUpload&quot;&gt;
+&lt;input&nbsp;type=&quot;button&quot;&nbsp;value=&quot;打开oUpload&quot;&nbsp;id=&quot;oUpload&quot;&gt;
 &lt;script&gt;
-var file = L.open(&#039;oUpload&#039;, {
-    &#039;node&#039;  : document.getElementById(&#039;oUpload&#039;),
-    &#039;auto&#039;  : false,
-    &#039;multi&#039; : true,
-    &#039;call&#039;  : function () {
-        document.title = this.setting(&#039;queueSize&#039;);     <font color="red">//剩余上传数量</font>
-        this.node.value = arguments[3];                 //文件路径
-    }
+var&nbsp;file&nbsp;=&nbsp;L.open(&#039;oUpload&#039;,&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;node&#039;&nbsp;&nbsp;:&nbsp;document.getElementById(&#039;oUpload&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;auto&#039;&nbsp;&nbsp;:&nbsp;false,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;multi&#039;&nbsp;:&nbsp;true,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;&nbsp;:&nbsp;function&nbsp;()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.title&nbsp;=&nbsp;this.setting(&#039;queueSize&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">//剩余上传数量</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.node.value&nbsp;=&nbsp;arguments[3];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件路径
+&nbsp;&nbsp;&nbsp;&nbsp;}
 });
 
 &lt;/script&gt;</pre>

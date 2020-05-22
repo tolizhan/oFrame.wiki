@@ -16,11 +16,11 @@
     <div class="block">
         <pre>
 &lt;?php
-class demo extends L {
-    public function test() {
-        $this-&gt;view-&gt;attr = array(&#039;k&quot;ey&#039; =&gt; &quot;&lt;&gt;&quot;);     //编码为 array(&#039;k&amp;quot;ey&#039; =&gt; &quot;&amp;lt;&amp;gt;&quot;), <font color="red">只会编码字符串</font>
-        $this-&gt;view-&gt;<font color="red">_</font>attr = array(&#039;k&quot;ey&#039; =&gt; &quot;&lt;&gt;&quot;);    //因为&quot;_&quot;开始的属性名,所以不会编码
-    }
+class&nbsp;demo&nbsp;extends&nbsp;L&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;test()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;view-&gt;attr&nbsp;=&nbsp;array(&#039;k&quot;ey&#039;&nbsp;=&gt;&nbsp;&quot;&lt;&gt;&quot;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//编码为&nbsp;array(&#039;k&amp;quot;ey&#039;&nbsp;=&gt;&nbsp;&quot;&amp;lt;&amp;gt;&quot;),&nbsp;<font color="red">只会编码字符串</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;view-&gt;<font color="red">_</font>attr&nbsp;=&nbsp;array(&#039;k&quot;ey&#039;&nbsp;=&gt;&nbsp;&quot;&lt;&gt;&quot;);&nbsp;&nbsp;&nbsp;&nbsp;//因为&quot;_&quot;开始的属性名,所以不会编码
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 ?&gt;</pre>
     </div>

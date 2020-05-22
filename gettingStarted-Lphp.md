@@ -47,8 +47,8 @@
         </li>
         <pre>
 &lt;?php
-//如 <a href="gettingStarted-demo#login">模块层 $this-&gt;display();</a>, 实际上调用的就是
-L::display(&#039;viewTest&#039;, self::path() . &#039;/tpl/demo/ofControllers&#039;);
+//如&nbsp;<a href="gettingStarted-demo#login">模块层 $this-&gt;display();</a>,&nbsp;实际上调用的就是
+L::display(&#039;viewTest&#039;,&nbsp;self::path()&nbsp;.&nbsp;&#039;/tpl/demo/ofControllers&#039;);
 ?&gt;</pre>
         <li id="sql">
             <span class="arguement"> &amp;sql($sql, $key = &#039;default&#039;) <span>获取数据连接或执行sql <a href="helpManual-dbLink#sql">详细</a></span> </span>
@@ -65,7 +65,7 @@ L::display(&#039;viewTest&#039;, self::path() . &#039;/tpl/demo/ofControllers&#0
         </li>
         <pre>
 &lt;?php
-L::sql(&#039;SELECT 1 a&#039;);                  //结果集 array(array(&#039;a&#039; =&gt; &#039;1&#039;));
+L::sql(&#039;SELECT&nbsp;1&nbsp;a&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//结果集&nbsp;array(array(&#039;a&#039;&nbsp;=&gt;&nbsp;&#039;1&#039;));
 ?&gt;</pre>
         <li> <span class="arguement"> &amp;get($key = null, $default = null) <span>获取get数据</span> </span>
             <div class="box">
@@ -81,10 +81,10 @@ L::sql(&#039;SELECT 1 a&#039;);                  //结果集 array(array(&#039;a
         </li>
         <pre>
 &lt;?php
-//假设 $_GET[&#039;a&#039;][&#039;b&#039;] === &#039;1&#039;;
-L::get(&#039;a&#039;, &#039;none&#039;) == array(&#039;b&#039; =&gt; &#039;1&#039;);
-L::get(&#039;a.b&#039;, &#039;none&#039;) === &#039;1&#039;;
-L::get(&#039;a.c&#039;, &#039;none&#039;) === &#039;none&#039;;
+//假设&nbsp;$_GET[&#039;a&#039;][&#039;b&#039;]&nbsp;===&nbsp;&#039;1&#039;;
+L::get(&#039;a&#039;,&nbsp;&#039;none&#039;)&nbsp;==&nbsp;array(&#039;b&#039;&nbsp;=&gt;&nbsp;&#039;1&#039;);
+L::get(&#039;a.b&#039;,&nbsp;&#039;none&#039;)&nbsp;===&nbsp;&#039;1&#039;;
+L::get(&#039;a.c&#039;,&nbsp;&#039;none&#039;)&nbsp;===&nbsp;&#039;none&#039;;
 ?&gt;</pre>
         <li> <span class="arguement"> &amp;post($key = null, $default = null) <span>获取post数据</span> </span>
             <div class="box">
@@ -132,7 +132,7 @@ L::get(&#039;a.c&#039;, &#039;none&#039;) === &#039;none&#039;;
         </li>
         <pre>
 &lt;?php
-L::cookie(&#039;a[b]&#039;, &#039;5&#039;);        //设置$_COOKIE[&#039;a&#039;][&#039;b&#039;] = &#039;5&#039;;
+L::cookie(&#039;a[b]&#039;,&nbsp;&#039;5&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置$_COOKIE[&#039;a&#039;][&#039;b&#039;]&nbsp;=&nbsp;&#039;5&#039;;
 ?&gt;</pre>
         <li> <span class="arguement"> &amp;buffer($mode = true, $pool = null) <span>输出缓冲控制</span> </span>
             <div class="box">
@@ -148,36 +148,36 @@ L::cookie(&#039;a[b]&#039;, &#039;5&#039;);        //设置$_COOKIE[&#039;a&#039
         </li>
         <pre>
 &lt;?php
-/* 返回 :
- *      mode=bool              : 保存并返回在服务器中的缓存内容
- *      mode=字符串            : 保存并返回在服务器中的缓存内容, 同时输出pool缓冲池的内容
- *      mode=null              : 返回并清空缓冲内容
- *      mode=null,pool=false时 : 返回当期状态 {
- *          &quot;mode&quot; : 缓存状态,bool
- *          &quot;pool&quot; : 当前缓存池
- *      }
- */
-echo &#039;php缓存控制示例&#039;;
-L::buffer(false);                       //输出 &quot;php缓存控制示例&quot;, 关闭缓存, 下面的输出和同缓冲池的内容直接发送
-for($i = 0; $i &lt; 3; ++$i) {
-    sleep(1);                           //睡眠1秒
-    echo $i;                            //每个1秒, 浏览器会收到 $i, <font color="red">在win下nts版本 或 webServer有二级缓存时, 不起作用</font>
+/*&nbsp;返回&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mode=bool&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;保存并返回在服务器中的缓存内容
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mode=字符串&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;保存并返回在服务器中的缓存内容,&nbsp;同时输出pool缓冲池的内容
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mode=null&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;返回并清空缓冲内容
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mode=null,pool=false时&nbsp;:&nbsp;返回当期状态&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mode&quot;&nbsp;:&nbsp;缓存状态,bool
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;:&nbsp;当前缓存池
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*/
+echo&nbsp;&#039;php缓存控制示例&#039;;
+L::buffer(false);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//输出&nbsp;&quot;php缓存控制示例&quot;,&nbsp;关闭缓存,&nbsp;下面的输出和同缓冲池的内容直接发送
+for($i&nbsp;=&nbsp;0;&nbsp;$i&nbsp;&lt;&nbsp;3;&nbsp;++$i)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;sleep(1);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//睡眠1秒
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;$i;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//每个1秒,&nbsp;浏览器会收到&nbsp;$i,&nbsp;<font color="red">在win下nts版本 或 webServer有二级缓存时, 不起作用</font>
 }
-L::buffer(true, &#039;aa&#039;);                  //下面的输出将保留在&quot;aa&quot;缓存池里
-echo &#039;111&#039;;                             //&quot;111&quot;待存如&quot;aa&quot;, &quot;aa&quot;缓存池里目前是&quot;&quot;
-L::buffer(true, &#039;bb&#039;);                  //下面的输出将保留在&quot;bb&quot;缓存池里, 返回最近输出内容&quot;111&quot;, &quot;aa&quot;缓存池里目前是&quot;111&quot;
-echo &#039;xxx&#039;;                             //&quot;111&quot;待存如&quot;bb&quot;, &quot;bb&quot;缓存池里目前是&quot;&quot;
-L::buffer(&#039;ooo&#039;, &#039;aa&#039;);                 //&quot;ooo&quot;将代替&quot;xxx&quot;被存入&quot;bb&quot;中, 返回&quot;xxx&quot;, &quot;bb&quot;缓存池里目前是&quot;ooo&quot;
-echo &#039;222&#039;;                             //&quot;222&quot;待存如&quot;aa&quot;, &quot;aa&quot;缓存池里目前是&quot;111&quot;
-$aa = L::buffer(true, &#039;bb&#039;);            //下面的输出将保留在&quot;bb&quot;缓存池里, 返回内容&quot;222&quot;, &quot;aa&quot;缓存池里目前是&quot;111222&quot;
-echo &#039;333&#039;;                             //&quot;333&quot;待存如&quot;bb&quot;, &quot;bb&quot;缓存池里目前是&quot;ooo&quot;
-$bb = L::buffer(true, &#039;aa&#039;);            //下面的输出将保留在&quot;aa&quot;缓存池里, &quot;333&quot;被存入&quot;bb&quot;中, 返回&quot;333&quot;, &quot;bb&quot;缓存池里目前是&quot;ooo333&quot;
-echo &#039;444&#039;;                             //&quot;444&quot;待存如&quot;aa&quot;, &quot;aa&quot;缓存池里目前是&quot;111222&quot;
-$cc = L::buffer(true, &#039;&#039;);              //<font color="red">只有&quot;&quot;的缓存池作为系统默认输出</font>, 返回&quot;444&quot;, &quot;aa&quot;缓存池里目前是&quot;111222444&quot;
-echo &#039;&lt;br&gt;&#039;;
-echo &#039;变量aa bb cc内容为: &#039;, $aa, &#039;-&#039;, $bb, &#039;-&#039;, $cc, &#039;&lt;br&gt;&#039;;     //222-333-444
-echo &#039;aa缓存池的完整内容: &#039;, L::buffer(null, &#039;aa&#039;), &#039;&lt;br&gt;&#039;;       //111222444, &quot;aa&quot;缓存池里目前是&quot;&quot;
-echo &#039;bb缓存池的完整内容: &#039;, L::buffer(null, &#039;bb&#039;);               //ooo333, &quot;bb&quot;缓存池里目前是&quot;&quot;
+L::buffer(true,&nbsp;&#039;aa&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//下面的输出将保留在&quot;aa&quot;缓存池里
+echo&nbsp;&#039;111&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;111&quot;待存如&quot;aa&quot;,&nbsp;&quot;aa&quot;缓存池里目前是&quot;&quot;
+L::buffer(true,&nbsp;&#039;bb&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//下面的输出将保留在&quot;bb&quot;缓存池里,&nbsp;返回最近输出内容&quot;111&quot;,&nbsp;&quot;aa&quot;缓存池里目前是&quot;111&quot;
+echo&nbsp;&#039;xxx&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;111&quot;待存如&quot;bb&quot;,&nbsp;&quot;bb&quot;缓存池里目前是&quot;&quot;
+L::buffer(&#039;ooo&#039;,&nbsp;&#039;aa&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;ooo&quot;将代替&quot;xxx&quot;被存入&quot;bb&quot;中,&nbsp;返回&quot;xxx&quot;,&nbsp;&quot;bb&quot;缓存池里目前是&quot;ooo&quot;
+echo&nbsp;&#039;222&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;222&quot;待存如&quot;aa&quot;,&nbsp;&quot;aa&quot;缓存池里目前是&quot;111&quot;
+$aa&nbsp;=&nbsp;L::buffer(true,&nbsp;&#039;bb&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//下面的输出将保留在&quot;bb&quot;缓存池里,&nbsp;返回内容&quot;222&quot;,&nbsp;&quot;aa&quot;缓存池里目前是&quot;111222&quot;
+echo&nbsp;&#039;333&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;333&quot;待存如&quot;bb&quot;,&nbsp;&quot;bb&quot;缓存池里目前是&quot;ooo&quot;
+$bb&nbsp;=&nbsp;L::buffer(true,&nbsp;&#039;aa&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//下面的输出将保留在&quot;aa&quot;缓存池里,&nbsp;&quot;333&quot;被存入&quot;bb&quot;中,&nbsp;返回&quot;333&quot;,&nbsp;&quot;bb&quot;缓存池里目前是&quot;ooo333&quot;
+echo&nbsp;&#039;444&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;444&quot;待存如&quot;aa&quot;,&nbsp;&quot;aa&quot;缓存池里目前是&quot;111222&quot;
+$cc&nbsp;=&nbsp;L::buffer(true,&nbsp;&#039;&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">只有&quot;&quot;的缓存池作为系统默认输出</font>,&nbsp;返回&quot;444&quot;,&nbsp;&quot;aa&quot;缓存池里目前是&quot;111222444&quot;
+echo&nbsp;&#039;&lt;br&gt;&#039;;
+echo&nbsp;&#039;变量aa&nbsp;bb&nbsp;cc内容为:&nbsp;&#039;,&nbsp;$aa,&nbsp;&#039;-&#039;,&nbsp;$bb,&nbsp;&#039;-&#039;,&nbsp;$cc,&nbsp;&#039;&lt;br&gt;&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//222-333-444
+echo&nbsp;&#039;aa缓存池的完整内容:&nbsp;&#039;,&nbsp;L::buffer(null,&nbsp;&#039;aa&#039;),&nbsp;&#039;&lt;br&gt;&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//111222444,&nbsp;&quot;aa&quot;缓存池里目前是&quot;&quot;
+echo&nbsp;&#039;bb缓存池的完整内容:&nbsp;&#039;,&nbsp;L::buffer(null,&nbsp;&#039;bb&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//ooo333,&nbsp;&quot;bb&quot;缓存池里目前是&quot;&quot;
 ?&gt;</pre>
         <li>
             <span class="arguement"> header($code, $text = null) <span>发送头信息</span> </span>
@@ -198,11 +198,11 @@ echo &#039;bb缓存池的完整内容: &#039;, L::buffer(null, &#039;bb&#039;); 
                 <div class="arguement bottomBorder">rule<span>array</span></div>
                 <div class="block">
                     验证的规则 <pre class="block">{
-    调度的方法名 : {
-        $GLOBALS 中的get post等键名 : {
-            符合 <a href="components-data#rule">of_base_com_data::rule</a> 规则
-        }
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;调度的方法名&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$GLOBALS&nbsp;中的get&nbsp;post等键名&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;符合&nbsp;<a href="components-data#rule">of_base_com_data::rule</a>&nbsp;规则
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
                 </div>
                 <div class="arguement bottomBorder">exit<span>bool</span></div>
@@ -214,12 +214,12 @@ echo &#039;bb缓存池的完整内容: &#039;, L::buffer(null, &#039;bb&#039;); 
         <pre>
 &lt;?php
 //定义全局规则
-$rule = array(
-    &#039;getMsgs&#039; =&gt; array(
-        &#039;get&#039; =&gt; array(
-            &#039;size&#039; =&gt; &#039;int&#039;
-        )
-    )
+$rule&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;getMsgs&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;get&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;size&#039;&nbsp;=&gt;&nbsp;&#039;int&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;)
 );
 
 <font color="red">//无返回, 校验失败直接 exit 并输出标准json响应结构</font>
@@ -234,35 +234,35 @@ L::rule($rule);</pre>
         <pre>
 &lt;?php
 /**
- * 以下代码等同于
- * $obj = new of_base_com_str;
- * $obj-&gt;strsub(&#039;我a是m&#039;, 2) === &#039;是m&#039;;
- */
-$this-&gt;_str-&gt;strsub(&#039;我a是m&#039;, 2) === &#039;是m&#039;;        //按字符截取UTF8字符串,<a href="components-common">详细参看 &quot;组件使用&quot; 章节</a>
+&nbsp;*&nbsp;以下代码等同于
+&nbsp;*&nbsp;$obj&nbsp;=&nbsp;new&nbsp;of_base_com_str;
+&nbsp;*&nbsp;$obj-&gt;strsub(&#039;我a是m&#039;,&nbsp;2)&nbsp;===&nbsp;&#039;是m&#039;;
+&nbsp;*/
+$this-&gt;_str-&gt;strsub(&#039;我a是m&#039;,&nbsp;2)&nbsp;===&nbsp;&#039;是m&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//按字符截取UTF8字符串,<a href="components-common">详细参看 &quot;组件使用&quot; 章节</a>
 ?&gt;</pre>
     </div>
     <h2 class="bottomBorder arguement">插件调用<span class="fontSize">通过 <a href="integrated-phpAddin">L::open 打开</a> &quot;/addin/config.php&quot; 加载对应插件</span></h2>
     <ul class="block">
         <li> 
             <pre>
-&lt;?php    // &quot;/addin/config.php&quot; 配置文件
-switch( $name ) {
-    case &#039;excel&#039;:                                                                                                       //phpExcel
-        class_exists(&#039;PHPExcel&#039;, false) || require OF_DIR . &#039;/addin/PHPOffice/PHPExcel.php&#039;;
-    case &#039;word&#039; :                                                                                                       //phpWord
-        class_exists(&#039;PHPWord&#039;, false) || require OF_DIR . &#039;/addin/PHPOffice/PHPWord.php&#039;;
-    case &#039;soap&#039; :                                                                                                       //phpSoap
-        class_exists(&#039;nusoap_base&#039;, false) || require OF_DIR . &#039;/addin/nusoap/nusoap.php&#039;;
-    case &#039;mail&#039; :                                                                                                       //phpMailer
-        function_exists(&#039;PHPMailerAutoload&#039;) || require OF_DIR . &#039;/addin/PHPMailer/PHPMailerAutoload.php&#039;;
-    case &#039;pdf&#039; :                                                                                                        //tcPdf
-        class_exists(&#039;TCPDF&#039;, false) || require OF_DIR . &#039;/addin/tcpdf/tcpdf.php&#039;;
-    case &#039;phprpc&#039; :                                                                                                     //phprpc
-        class_exists(&#039;PHPRPC_Client&#039;, false) || 
-        class_exists(&#039;PHPRPC_Server&#039;, false) || 
-        class_exists(&#039;PHPRPC_Date&#039;, false) || of::event(&#039;of::loadClass&#039;, array(
-            &#039;classPre&#039; =&gt; &#039;PHPRPC_&#039;, &#039;mapping&#039; =&gt; substr(OF_DIR, strlen(ROOT_DIR)) . &#039;/addin/phprpc/phprpc_&#039;
-        ), true);
+&lt;?php&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;&quot;/addin/config.php&quot;&nbsp;配置文件
+switch(&nbsp;$name&nbsp;)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;excel&#039;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//phpExcel
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPExcel&#039;,&nbsp;false)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/PHPOffice/PHPExcel.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;word&#039;&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//phpWord
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPWord&#039;,&nbsp;false)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/PHPOffice/PHPWord.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;soap&#039;&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//phpSoap
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;nusoap_base&#039;,&nbsp;false)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/nusoap/nusoap.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;mail&#039;&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//phpMailer
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function_exists(&#039;PHPMailerAutoload&#039;)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/PHPMailer/PHPMailerAutoload.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;pdf&#039;&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//tcPdf
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;TCPDF&#039;,&nbsp;false)&nbsp;||&nbsp;require&nbsp;OF_DIR&nbsp;.&nbsp;&#039;/addin/tcpdf/tcpdf.php&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#039;phprpc&#039;&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//phprpc
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPRPC_Client&#039;,&nbsp;false)&nbsp;||&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPRPC_Server&#039;,&nbsp;false)&nbsp;||&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPRPC_Date&#039;,&nbsp;false)&nbsp;||&nbsp;of::event(&#039;of::loadClass&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;classPre&#039;&nbsp;=&gt;&nbsp;&#039;PHPRPC_&#039;,&nbsp;&#039;mapping&#039;&nbsp;=&gt;&nbsp;substr(OF_DIR,&nbsp;strlen(ROOT_DIR))&nbsp;.&nbsp;&#039;/addin/phprpc/phprpc_&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),&nbsp;true);
 }</pre>
         </li>
     </ul>

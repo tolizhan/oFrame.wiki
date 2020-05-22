@@ -26,12 +26,12 @@
     <div class="block">
         设置响应头 Cache-Control 为 no-cache 便可, 如: apache 配置方法
         <pre>
-#开启 mod_headers 模块
-LoadModule headers_module modules/mod_headers.so
+#开启&nbsp;mod_headers&nbsp;模块
+LoadModule&nbsp;headers_module&nbsp;modules/mod_headers.so
 
 #禁止css与js文件浏览器缓存
-&lt;FilesMatch &quot;\.(css|js)$&quot;&gt;
-    header set Cache-Control &quot;max-age=0, no-cache&quot;
+&lt;FilesMatch&nbsp;&quot;\.(css|js)$&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;header&nbsp;set&nbsp;Cache-Control&nbsp;&quot;max-age=0,&nbsp;no-cache&quot;
 &lt;/FilesMatch&gt;</pre>
     </div>
     <h2 class="bottomBorder">
@@ -43,21 +43,21 @@ LoadModule headers_module modules/mod_headers.so
         二, 为网络请求函数设置&quot;响应超时&quot;排查网络异常, &quot;脚本超时&quot;对&quot;响应超时&quot;无效
         <pre>
 //不包含CURL的响应超时
-ini_set(&#039;default_socket_timeout&#039;, 60);
+ini_set(&#039;default_socket_timeout&#039;,&nbsp;60);
 
-//CURL 响应超时(60s)
-curl_setopt($ch, CURLOPT_TIMEOUT, 60);
+//CURL&nbsp;响应超时(60s)
+curl_setopt($ch,&nbsp;CURLOPT_TIMEOUT,&nbsp;60);
 
-//file_get_contents 响应超时(60s)
-file_get_contents(URL, false, stream_context_create(array(
-    &#039;http&#039; =&gt; array(
-        &#039;timeout&#039; =&gt; 60
-    )
+//file_get_contents&nbsp;响应超时(60s)
+file_get_contents(URL,&nbsp;false,&nbsp;stream_context_create(array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;http&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;timeout&#039;&nbsp;=&gt;&nbsp;60
+&nbsp;&nbsp;&nbsp;&nbsp;)
 )));
 
-//推荐 <a href="components-net">of_base_com_net::request</a> 默认default_socket_timeout超时设置
+//推荐&nbsp;<a href="components-net">of_base_com_net::request</a>&nbsp;默认default_socket_timeout超时设置
 of_base_com_net::request(URL);</pre>
         三, 上述无效时, 添加&quot;调试代码&quot;, 记录每个节点位置, 再分析排查
-        <pre>linux 通过 ps -ef |grep index.php 查看异步进程</pre>
+        <pre>linux&nbsp;通过&nbsp;ps&nbsp;-ef&nbsp;|grep&nbsp;index.php&nbsp;查看异步进程</pre>
     </div>
 </div>

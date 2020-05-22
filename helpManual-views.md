@@ -9,7 +9,7 @@
     <div class="block">
         <pre>
 &lt;?php
-of_view::inst() === of_view::inst();</pre>
+of_view::inst()&nbsp;===&nbsp;of_view::inst();</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of_view::path($isUrl = false)
@@ -26,11 +26,11 @@ of_view::inst() === of_view::inst();</pre>
         <pre>
 &lt;?php
 //模拟通过程序切换视图模版路径
-$_COOKIE[&#039;of_view&#039;][&#039;viewPath&#039;] = &#039;/views&#039;;
+$_COOKIE[&#039;of_view&#039;][&#039;viewPath&#039;]&nbsp;=&nbsp;&#039;/views&#039;;
 //读取模版磁盘路径
-of_view::path(false) === ROOT_DIR . &#039;/views&#039;;
+of_view::path(false)&nbsp;===&nbsp;ROOT_DIR&nbsp;.&nbsp;&#039;/views&#039;;
 //读取模版网络路径
-of_view::path(true) === ROOT_URL . &#039;/views&#039;;</pre>
+of_view::path(true)&nbsp;===&nbsp;ROOT_URL&nbsp;.&nbsp;&#039;/views&#039;;</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of_view::display($tpl = null)
@@ -53,6 +53,6 @@ of_view::path(true) === ROOT_URL . &#039;/views&#039;;</pre>
         <li>
             <div class="arguement bottomBorder">params<span>array, string</span></div>
             <pre class="block">
-一个打印的相关信息,如果=false则打印HTML尾信息, array=打印HTML头信息{
-    &quot;title&quot;  : 网页的标题
-    &quot;js&quot;     : 在网页</pre></li></ul></div>
+一个打印的相关信息,如果=false则打印HTML尾信息,&nbsp;array=打印HTML头信息{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;title&quot;&nbsp;&nbsp;:&nbsp;网页的标题
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;js&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;在网页</pre></li></ul></div>

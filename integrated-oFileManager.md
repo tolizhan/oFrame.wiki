@@ -33,7 +33,7 @@
                     指定$browseDir下可浏览的路径<br>
                     <pre>
 array(
-    &#039;/test&#039;    //允许浏览$browseDir . &#039;/test&#039;路径
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;/test&#039;&nbsp;&nbsp;&nbsp;&nbsp;//允许浏览$browseDir&nbsp;.&nbsp;&#039;/test&#039;路径
 )</pre>
                 </li>
                 <li>
@@ -41,7 +41,7 @@ array(
                     排除$browseDir下可浏览的路径<br>
                     <pre>
 array(
-    &#039;/test/excluded&#039;    //不允许浏览$browseDir . &#039;/test/excluded&#039;路径
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;/test/excluded&#039;&nbsp;&nbsp;&nbsp;&nbsp;//不允许浏览$browseDir&nbsp;.&nbsp;&#039;/test/excluded&#039;路径
 )</pre>
                 </li>
             </ul>
@@ -162,16 +162,16 @@ array(
             <pre>
 &lt;script&gt;
 window.L.open(&#039;oFM&#039;)(
-    function(systemObj,callBackObj)
-    {
-        alert(systemObj.url);
-        //alert(systemObj.handle);
-        //alert(callBackObj.lizhan);
-        oFileManager.close();    //手动关闭
-    },
-    {&#039;lizhan&#039;:5},
-    false,    //取消自动关闭
-    {fileExt:&#039;txt;doc&#039;,browseDir:&#039;/.&#039;,selectExt:&#039;exe;txt&#039;}
+&nbsp;&nbsp;&nbsp;&nbsp;function(systemObj,callBackObj)
+&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(systemObj.url);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//alert(systemObj.handle);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//alert(callBackObj.lizhan);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oFileManager.close();&nbsp;&nbsp;&nbsp;&nbsp;//手动关闭
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&#039;lizhan&#039;:5},
+&nbsp;&nbsp;&nbsp;&nbsp;false,&nbsp;&nbsp;&nbsp;&nbsp;//取消自动关闭
+&nbsp;&nbsp;&nbsp;&nbsp;{fileExt:&#039;txt;doc&#039;,browseDir:&#039;/.&#039;,selectExt:&#039;exe;txt&#039;}
 );
 &lt;/script&gt;</pre>
         </li>

@@ -9,56 +9,56 @@
             <div class="arguement bottomBorder">参数使用</div>
             <pre class="block">
 #创建连接池(数组)
- key  : 连接池名称
- pool : 连接参数, 若key已创建过, 便不起作用, 与_of.db 配置结构相同
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
+&nbsp;pool&nbsp;:&nbsp;连接参数,&nbsp;若key已创建过,&nbsp;便不起作用,&nbsp;与_of.db&nbsp;配置结构相同
 
 #读取连接池(null)
- key  : 连接池名称
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 
-#查询事务层次(文本), 每开启事务会加一, 完结事务会减一
- key  : 连接池名称
- pool : 固定&quot;level&quot;
+#查询事务层次(文本),&nbsp;每开启事务会加一,&nbsp;完结事务会减一
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
+&nbsp;pool&nbsp;:&nbsp;固定&quot;level&quot;
 
 #检查连接是否正常(文本)
- key  : 连接池名称
- pool : 固定&quot;ping&quot;
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
+&nbsp;pool&nbsp;:&nbsp;固定&quot;ping&quot;
 
-#查询事务最终提交状态(文本), 当SQL执行失败, 状态自动改false
- key  : 连接池名称
- pool : 固定&quot;state&quot;
- val  : 默认null=读取状态, false=强制最终回滚
+#查询事务最终提交状态(文本),&nbsp;当SQL执行失败,&nbsp;状态自动改false
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
+&nbsp;pool&nbsp;:&nbsp;固定&quot;state&quot;
+&nbsp;val&nbsp;&nbsp;:&nbsp;默认null=读取状态,&nbsp;false=强制最终回滚
 
 #重命名指定连接池(文本)
- key  : 连接池名称
- pool : 固定&quot;rename&quot;
- val  : 新连接池名, 若新名已存在, 则会替换
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
+&nbsp;pool&nbsp;:&nbsp;固定&quot;rename&quot;
+&nbsp;val&nbsp;&nbsp;:&nbsp;新连接池名,&nbsp;若新名已存在,&nbsp;则会替换
 
 #克隆连接池(文本)
- key  : 连接池名称
- pool : 固定&quot;clone&quot;
- val  : 克隆连接池名, 若名称已存在, 会将原连接改名唯一值
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
+&nbsp;pool&nbsp;:&nbsp;固定&quot;clone&quot;
+&nbsp;val&nbsp;&nbsp;:&nbsp;克隆连接池名,&nbsp;若名称已存在,&nbsp;会将原连接改名唯一值
 
 #关闭并删除指定连接池(文本)
- key  : 连接池名称
- pool : 固定&quot;clean&quot;
- val  : 清理方式, 默认null=全部清理, 1=仅清理事务</pre>
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
+&nbsp;pool&nbsp;:&nbsp;固定&quot;clean&quot;
+&nbsp;val&nbsp;&nbsp;:&nbsp;清理方式,&nbsp;默认null=全部清理,&nbsp;1=仅清理事务</pre>
             <div class="arguement bottomBorder">对应返回</div>
             <pre class="block">
 #创建连接池(数组)
 #读取连接池(null)
- 返回连接池结构, 如果失败则报错并结束脚本
+&nbsp;返回连接池结构,&nbsp;如果失败则报错并结束脚本
 
 #查询事务层次(&quot;level&quot;)
- 不在事务中返回0, 一层事务返回1, ...
+&nbsp;不在事务中返回0,&nbsp;一层事务返回1,&nbsp;...
 
 #检查连接是否正常(&quot;ping&quot;)
- 连接正常返回true, 反之false
+&nbsp;连接正常返回true,&nbsp;反之false
 
 #查询事务最终提交状态(&quot;state&quot;)
- 最终提交事务true, 反之false
+&nbsp;最终提交事务true,&nbsp;反之false
 
 #克隆连接池(&quot;clone&quot;)
- 若克隆名已存在, 返回原连接改名的唯一值</pre>
+&nbsp;若克隆名已存在,&nbsp;返回原连接改名的唯一值</pre>
         </div>
     </div>
     <ul id="sql" class="block">
@@ -74,23 +74,23 @@
             </div>
             <pre>&lt;?php
 /**
- * 描述 : 执行sql语句,根据不同语句返回不同结果
- *      sql : 字符串 = 执行传入的sql
- *            null   = 开启事务, <font color="red">支持嵌套事务</font>
- *            true   = 提交事务,
- *            false  = 回滚事务, <font color="red">若子事务回滚,则父事务也回滚,而非Savepoint方式</font>
- *      key : 连接池区分符, 默认=default
- * 返回 :
- *      sql为字符串时 : <font color="red">若SQL执行失败, 则所在的事务最终会回滚</font>
- *          存储类,返回三维数组    CALL
- *          查询类,返回二维数组    SELECT
- *          插入类,返回插入ID      INSERT
- *          删改类,返回影响行数    UPDATE
- *      sql为其它时 : 成功返回 true, 失败返回 false
- */
-of_db::sql(&#039;SELECT 1 a&#039;);                       //使用默认连接池查询SQL
-of_db::sql(&#039;SELECT 1 a&#039;, &#039;test&#039;);               //使用test连接池查询SQL
-of_db::sql(&#039;<font color="red">/*call*/</font>SELECT 1 a;SELECT 2 b&#039;);    //使用CALL模式,返回三维数组</pre>
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;执行sql语句,根据不同语句返回不同结果
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql&nbsp;:&nbsp;字符串&nbsp;=&nbsp;执行传入的sql
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;null&nbsp;&nbsp;&nbsp;=&nbsp;开启事务,&nbsp;<font color="red">支持嵌套事务</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true&nbsp;&nbsp;&nbsp;=&nbsp;提交事务,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false&nbsp;&nbsp;=&nbsp;回滚事务,&nbsp;<font color="red">若子事务回滚,则父事务也回滚,而非Savepoint方式</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;key&nbsp;:&nbsp;连接池区分符,&nbsp;默认=default
+&nbsp;*&nbsp;返回&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql为字符串时&nbsp;:&nbsp;<font color="red">若SQL执行失败, 则所在的事务最终会回滚</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;存储类,返回三维数组&nbsp;&nbsp;&nbsp;&nbsp;CALL
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;查询类,返回二维数组&nbsp;&nbsp;&nbsp;&nbsp;SELECT
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;插入类,返回插入ID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INSERT
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;删改类,返回影响行数&nbsp;&nbsp;&nbsp;&nbsp;UPDATE
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql为其它时&nbsp;:&nbsp;成功返回&nbsp;true,&nbsp;失败返回&nbsp;false
+&nbsp;*/
+of_db::sql(&#039;SELECT&nbsp;1&nbsp;a&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//使用默认连接池查询SQL
+of_db::sql(&#039;SELECT&nbsp;1&nbsp;a&#039;,&nbsp;&#039;test&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//使用test连接池查询SQL
+of_db::sql(&#039;<font color="red">/*call*/</font>SELECT&nbsp;1&nbsp;a;SELECT&nbsp;2&nbsp;b&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//使用CALL模式,返回三维数组</pre>
         </li>
     </ul>
     <h2 class="bottomBorder arguement">接口对接</h2>

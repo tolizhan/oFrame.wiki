@@ -14,12 +14,12 @@
         </ol>
         <pre>
 &lt;?php
-abstract protected function _connect();                                 //连接到存储结构
-abstract protected function _add(&amp;$name, &amp;$value, &amp;$time);              //添加数据, value仅字符串
-abstract protected function _del(&amp;$name);                               //删除数据
-abstract protected function _set(&amp;$name, &amp;$value, &amp;$time);              //设置数据
-abstract protected function _get(&amp;$name);                               //读取数据, value仅字符串
-abstract protected function _close();                                   //关闭连接源
+abstract&nbsp;protected&nbsp;function&nbsp;_connect();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//连接到存储结构
+abstract&nbsp;protected&nbsp;function&nbsp;_add(&amp;$name,&nbsp;&amp;$value,&nbsp;&amp;$time);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//添加数据,&nbsp;value仅字符串
+abstract&nbsp;protected&nbsp;function&nbsp;_del(&amp;$name);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//删除数据
+abstract&nbsp;protected&nbsp;function&nbsp;_set(&amp;$name,&nbsp;&amp;$value,&nbsp;&amp;$time);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置数据
+abstract&nbsp;protected&nbsp;function&nbsp;_get(&amp;$name);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取数据,&nbsp;value仅字符串
+abstract&nbsp;protected&nbsp;function&nbsp;_close();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//关闭连接源
 </pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -28,13 +28,13 @@ abstract protected function _close();                                   //关闭
     <ul class="block">
         <li>
             <div class="arguement bottomBorder">name<span>string</span></div>
-            <pre class="block">指定操作的键名, 可为数组 {
-    &quot;name&quot;  : 指定键名
-    &quot;value&quot; : 默认值, 默认false
-    &quot;time&quot;  : 过期时间秒, 默认86400
-    &quot;pool&quot;  : 连接池, 默认&#039;default&#039;
-    &quot;json&quot;  : 数据是否为json, 默认true,
-    &quot;retry&quot; : 尝试重试到成功, 0=不尝试
+            <pre class="block">指定操作的键名,&nbsp;可为数组&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;:&nbsp;指定键名
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;value&quot;&nbsp;:&nbsp;默认值,&nbsp;默认false
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;&nbsp;:&nbsp;过期时间秒,&nbsp;默认86400
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;连接池,&nbsp;默认&#039;default&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;json&quot;&nbsp;&nbsp;:&nbsp;数据是否为json,&nbsp;默认true,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;retry&quot;&nbsp;:&nbsp;尝试重试到成功,&nbsp;0=不尝试
 }</pre>
         </li>
         <li>
@@ -58,9 +58,9 @@ abstract protected function _close();                                   //关闭
         <pre>
 &lt;?php
 /**
- * 返回值 false=指定键名已存在, true=成功创建
- */
-of_base_com_kv::add(&#039;test&#039;, &#039;demo&#039;, 10);             //添加 键为&quot;test&quot;, 值为&quot;demo&quot;, 有效期 10s的数据
+&nbsp;*&nbsp;返回值&nbsp;false=指定键名已存在,&nbsp;true=成功创建
+&nbsp;*/
+of_base_com_kv::add(&#039;test&#039;,&nbsp;&#039;demo&#039;,&nbsp;10);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//添加&nbsp;键为&quot;test&quot;,&nbsp;值为&quot;demo&quot;,&nbsp;有效期&nbsp;10s的数据
 </pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -81,9 +81,9 @@ of_base_com_kv::add(&#039;test&#039;, &#039;demo&#039;, 10);             //添�
         <pre>
 &lt;?php
 /**
- * 返回值 false=删除失败, true=删除成功
- */
-of_base_com_kv::del(&#039;test&#039;);                //删除 键为&quot;test&quot; 的数据
+&nbsp;*&nbsp;返回值&nbsp;false=删除失败,&nbsp;true=删除成功
+&nbsp;*/
+of_base_com_kv::del(&#039;test&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//删除&nbsp;键为&quot;test&quot;&nbsp;的数据
 </pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -93,12 +93,12 @@ of_base_com_kv::del(&#039;test&#039;);                //删除 键为&quot;test&
     <ul class="block">
         <li>
             <div class="arguement bottomBorder">name<span>string</span></div>
-            <pre class="block">指定操作的键名, 可为数组 {
-    &quot;name&quot;  : 指定键名
-    &quot;value&quot; : 默认值, 默认false
-    &quot;time&quot;  : 过期时间秒, 默认86400
-    &quot;pool&quot;  : 连接池, 默认&#039;default&#039;
-    &quot;json&quot;  : 数据是否为json, 默认true
+            <pre class="block">指定操作的键名,&nbsp;可为数组&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;:&nbsp;指定键名
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;value&quot;&nbsp;:&nbsp;默认值,&nbsp;默认false
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;&nbsp;:&nbsp;过期时间秒,&nbsp;默认86400
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;连接池,&nbsp;默认&#039;default&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;json&quot;&nbsp;&nbsp;:&nbsp;数据是否为json,&nbsp;默认true
 }</pre>
         </li>
         <li>
@@ -118,9 +118,9 @@ of_base_com_kv::del(&#039;test&#039;);                //删除 键为&quot;test&
         <pre>
 &lt;?php
 /**
- * 返回值 false=修改失败, true=修改或创建成功
- */
-of_base_com_kv::set(&#039;test&#039;, &#039;demo&#039;, 10);             //修改 键为&quot;test&quot;, 值为&quot;demo&quot;, 有效期 10s的数据
+&nbsp;*&nbsp;返回值&nbsp;false=修改失败,&nbsp;true=修改或创建成功
+&nbsp;*/
+of_base_com_kv::set(&#039;test&#039;,&nbsp;&#039;demo&#039;,&nbsp;10);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//修改&nbsp;键为&quot;test&quot;,&nbsp;值为&quot;demo&quot;,&nbsp;有效期&nbsp;10s的数据
 </pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -130,11 +130,11 @@ of_base_com_kv::set(&#039;test&#039;, &#039;demo&#039;, 10);             //修�
     <ul class="block">
         <li>
             <div class="arguement bottomBorder">name<span>string</span></div>
-            <pre class="block">指定操作的键名, 可为数组 {
-    &quot;name&quot;    : 指定键名
-    &quot;default&quot; : 默认值, 默认false
-    &quot;pool&quot;    : 连接池, 默认&#039;default&#039;
-    &quot;json&quot;    : 数据是否为json, 默认true
+            <pre class="block">指定操作的键名,&nbsp;可为数组&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;指定键名
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;default&quot;&nbsp;:&nbsp;默认值,&nbsp;默认false
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;连接池,&nbsp;默认&#039;default&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;json&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;数据是否为json,&nbsp;默认true
 }</pre>
         </li>
         <li>
@@ -146,9 +146,9 @@ of_base_com_kv::set(&#039;test&#039;, &#039;demo&#039;, 10);             //修�
         <pre>
 &lt;?php
 /**
- * 返回值 false=不存在, 数据=数据存在
- */
-of_base_com_kv::get(&#039;test&#039;);             //查询 键为&quot;test&quot; 的数据
+&nbsp;*&nbsp;返回值&nbsp;false=不存在,&nbsp;数据=数据存在
+&nbsp;*/
+of_base_com_kv::get(&#039;test&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//查询&nbsp;键为&quot;test&quot;&nbsp;的数据
 </pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -165,9 +165,9 @@ of_base_com_kv::get(&#039;test&#039;);             //查询 键为&quot;test&quo
         <pre>
 &lt;?php
 /**
- * 返回原始资源
- */
-of_base_com_kv::link();             //如: 返回 memcache 或 redis 实例化对象, files 返回存储路径
+&nbsp;*&nbsp;返回原始资源
+&nbsp;*/
+of_base_com_kv::link();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//如:&nbsp;返回&nbsp;memcache&nbsp;或&nbsp;redis&nbsp;实例化对象,&nbsp;files&nbsp;返回存储路径
 </pre>
     </div>
 </div>

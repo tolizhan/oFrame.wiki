@@ -26,7 +26,7 @@
             </ul>
             <pre>
 &lt;?php
-$hParseObj = new of_base_com_hParse(&#039;&lt;div style=&quot;background-color:blue;&quot;&gt;&lt;/div&gt;&#039;);</pre>
+$hParseObj&nbsp;=&nbsp;new&nbsp;of_base_com_hParse(&#039;&lt;div&nbsp;style=&quot;background-color:blue;&quot;&gt;&lt;/div&gt;&#039;);</pre>
         </li>
     </ul>
     <ul class="block">
@@ -40,9 +40,9 @@ $hParseObj = new of_base_com_hParse(&#039;&lt;div style=&quot;background-color:b
             </div>
             <pre>
 &lt;?php
-$hParseObj-&gt;m(&#039;div&#039;);                   //查询div标签
+$hParseObj-&gt;m(&#039;div&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//查询div标签
 <font color="red">$hParseObj-&gt;m(&#039;[@^attr=value@i]&#039;);      //可以通过m或find等方法以&quot;@&quot;开通正则匹配&quot;属性名=属性值&quot;</font>
-$hParseObj-&gt;m(&#039;&lt;div&gt;&#039;);                 //解析一个字符串
+$hParseObj-&gt;m(&#039;&lt;div&gt;&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//解析一个字符串
 <font color="red">$hParseObj-&gt;m(&#039;&lt;/&gt;创建纯文本借点&#039;);     //通过 &#039;&lt;/&gt;&#039;xxx 这种方式可以创建纯文本节点</font></pre>
         </li>
     </ul>
@@ -68,9 +68,8 @@ $hParseObj-&gt;m(&#039;&lt;div&gt;&#039;);                 //解析一个字符�
         </li>
         <pre>
 &lt;?php
-$hParseObj-&gt;m(&#039;div&#039;)-&gt;attr(&#039;kk&#039;, &#039;&lt;?php&#039;);    //kk的值为&amp;lt;?php
-$hParseObj-&gt;m(&#039;div&#039;)-&gt;attr(&#039;&#039;, &#039;kk=&quot;&lt;?php&quot;&#039;);    //kk的值为&lt;?php</pre>
-        
+$hParseObj-&gt;m(&#039;div&#039;)-&gt;attr(&#039;kk&#039;,&nbsp;&#039;&lt;?php&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//kk的值为&amp;lt;?php
+$hParseObj-&gt;m(&#039;div&#039;)-&gt;attr(&#039;&#039;,&nbsp;&#039;kk=&quot;&lt;?php&quot;&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//kk的值为&lt;?php</pre>
     </ul>
     <ul class="block">
         <li>
@@ -92,8 +91,8 @@ $hParseObj-&gt;m(&#039;div&#039;)-&gt;attr(&#039;&#039;, &#039;kk=&quot;&lt;?php
             </div>
             <pre>
 &lt;?php
-$hParseObj-&gt;m(&#039;div&#039;)-&gt;doc(&#039;obj&#039;);    //返回$hParseObj对象
-$hParseObj-&gt;m(&#039;div&#039;)-&gt;doc(&#039;str&#039;);    //返回$hParseObj转换的html字符</pre>
+$hParseObj-&gt;m(&#039;div&#039;)-&gt;doc(&#039;obj&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//返回$hParseObj对象
+$hParseObj-&gt;m(&#039;div&#039;)-&gt;doc(&#039;str&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//返回$hParseObj转换的html字符</pre>
         </li>
     </ul>
     <ul class="block">
@@ -104,9 +103,9 @@ $hParseObj-&gt;m(&#039;div&#039;)-&gt;doc(&#039;str&#039;);    //返回$hParseOb
                 数字=返回包含指定索引节点的对象,null(默认)=返回包含每个节点对象的数组
             </div>
             <pre>
-&lt;?php串
-$hParseObj-&gt;m(&#039;div&#039;)-&gt;eq();    //返回包含每个div对象的数组
-$hParseObj-&gt;m(&#039;div&#039;)-&gt;eq(1);    //返回第二个元素的对象</pre>
+&lt;?php
+$hParseObj-&gt;m(&#039;div&#039;)-&gt;eq();&nbsp;&nbsp;&nbsp;&nbsp;//返回包含每个div对象的数组
+$hParseObj-&gt;m(&#039;div&#039;)-&gt;eq(1);&nbsp;&nbsp;&nbsp;&nbsp;//返回第二个元素的对象</pre>
         </li>
     </ul>
     <ul class="block">
@@ -117,9 +116,9 @@ $hParseObj-&gt;m(&#039;div&#039;)-&gt;eq(1);    //返回第二个元素的对象
                 true=返回节点列表, false=返回所有属性{&#039;callerObj&#039; : 上一次调用的对象, &#039;docNodeKey&#039; : 文档个根节点, &#039;nodeList&#039; : 包含的节点列表}
             </div>
             <pre>
-&lt;?php串
-$hParseObj-&gt;m(&#039;div&#039;)-&gt;get();            //返回包含节点的数组[节点键,节点键...] <a href="#nodeKey">配合节点键操作方法提升性能</a>
-$hParseObj-&gt;m(&#039;div&#039;)-&gt;get(false);       //返回对象属性</pre>
+&lt;?php
+$hParseObj-&gt;m(&#039;div&#039;)-&gt;get();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//返回包含节点的数组[节点键,节点键...]&nbsp;<a href="#nodeKey">配合节点键操作方法提升性能</a>
+$hParseObj-&gt;m(&#039;div&#039;)-&gt;get(false);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//返回对象属性</pre>
         </li>
     </ul>
     <ul class="block">
@@ -545,15 +544,15 @@ $hParseObj-&gt;m(&#039;div&#039;)-&gt;get(false);       //返回对象属性</pr
             插入时有效,true=插入头部,false(默认)=插入尾部,数字=插入指定节点键前,null=替换插入(移除目标子节点后插入)
         </div>
         <pre>
-//创建测试节点: &lt;div&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-$hParseObj = new of_base_com_hParse(&#039;&lt;div&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&#039;);
+//创建测试节点:&nbsp;&lt;div&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+$hParseObj&nbsp;=&nbsp;new&nbsp;of_base_com_hParse(&#039;&lt;div&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;&#039;);
 //获取节点键(节点数组)
-$nodeKeys = $hParseObj-&gt;get();
+$nodeKeys&nbsp;=&nbsp;$hParseObj-&gt;get();
 //搜索span节点
-$nodeKeys = of_base_com_hParse::selectors($nodeKeys, &#039;span&#039;);
+$nodeKeys&nbsp;=&nbsp;of_base_com_hParse::selectors($nodeKeys,&nbsp;&#039;span&#039;);
 //修改节点属性(单节点操作)
-of_base_com_hParse::nodeAttr($nodeKeys[0], &#039;innerHTML&#039;, &#039;test&#039;);
-//输出整个文档: &lt;div&gt;&lt;span&gt;test&lt;/span&gt;&lt;/div&gt;
-echo $hParseObj-&gt;doc(&#039;str&#039;);</pre>
+of_base_com_hParse::nodeAttr($nodeKeys[0],&nbsp;&#039;innerHTML&#039;,&nbsp;&#039;test&#039;);
+//输出整个文档:&nbsp;&lt;div&gt;&lt;span&gt;test&lt;/span&gt;&lt;/div&gt;
+echo&nbsp;$hParseObj-&gt;doc(&#039;str&#039;);</pre>
     </div>
 </div>

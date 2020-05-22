@@ -13,14 +13,14 @@
                     <div class="arguement bottomBorder">$key<span>指定获取的常量值,null返回所有常量,未找到返回null</span></div>
                     可以获取的常量 : <pre class="block">
 {
-    &#039;file&#039;     : 代替扩展类中__FILE__魔术常量,如 L::getText(&#039;使用语言包&#039;, array(&#039;file&#039; =&gt; <font color="red">$this-&gt;_getConst(&#039;__FILE__&#039;)</font>, &#039;line&#039; =&gt; __LINE__))
-    &#039;eKey&#039;     : 当前扩展的扩展键
-    &#039;eDbPre&#039;   : 当前扩展的数据库前缀
-    &#039;eDir&#039;     : 当前扩展根目录的磁盘路径
-    &#039;eUrl&#039;     : 当前扩展根目录的网络路径
-    &#039;sDir&#039;     : 当前扩展存储目录的磁盘路径
-    &#039;sUrl&#039;     : 当前扩展存储目录的网络路径
-    &#039;matchUri&#039; : 当前匹配的页面地址
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;file&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;代替扩展类中__FILE__魔术常量,如&nbsp;L::getText(&#039;使用语言包&#039;,&nbsp;array(&#039;file&#039;&nbsp;=&gt;&nbsp;<font color="red">$this-&gt;_getConst(&#039;__FILE__&#039;)</font>,&nbsp;&#039;line&#039;&nbsp;=&gt;&nbsp;__LINE__))
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;eKey&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展的扩展键
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;eDbPre&#039;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展的数据库前缀
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;eDir&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展根目录的磁盘路径
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;eUrl&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展根目录的网络路径
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;sDir&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展存储目录的磁盘路径
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;sUrl&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展存储目录的网络路径
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;matchUri&#039;&nbsp;:&nbsp;当前匹配的页面地址
 }</pre>
                 </li>
             </ul>
@@ -32,10 +32,10 @@
                     <div class="arguement bottomBorder">$key<span>传递 __FILE__ 魔术常量时</span></div>
                     由于类文件特殊的编译方式导致__FILE__不能在类文件中正确使用,可以使用下列方法自动转换 : 
                     <pre class="block">
-在扩展类中调用 : $this-&gt;_getConst(__FILE__) === $this-&gt;_getConst(&#039;file&#039;);
-                 $this-&gt;_getConst(__FILE__) !== __FILE__;
-常规脚本中调用 : $this-&gt;_getConst(__FILE__) !== $this-&gt;_getConst(&#039;file&#039;);
-                 $this-&gt;_getConst(__FILE__) === __FILE__;</pre>
+在扩展类中调用&nbsp;:&nbsp;$this-&gt;_getConst(__FILE__)&nbsp;===&nbsp;$this-&gt;_getConst(&#039;file&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;_getConst(__FILE__)&nbsp;!==&nbsp;__FILE__;
+常规脚本中调用&nbsp;:&nbsp;$this-&gt;_getConst(__FILE__)&nbsp;!==&nbsp;$this-&gt;_getConst(&#039;file&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;_getConst(__FILE__)&nbsp;===&nbsp;__FILE__;</pre>
                 </li>
             </ul>
         </li>
@@ -57,7 +57,7 @@
                 </li>
             </ul><pre>
 //生成动态页面地址(一个仅由本扩展使用的地址)
-echo $this-&gt;_getExUrl(&#039;sd&#039;);</pre>
+echo&nbsp;$this-&gt;_getExUrl(&#039;sd&#039;);</pre>
         </li>
     </ul>
     <h2 class="bottomBorder">
@@ -81,8 +81,8 @@ echo $this-&gt;_getExUrl(&#039;sd&#039;);</pre>
                 </li>
             </ul><pre>
 //加载扩展类演示
-$this-&gt;_loadClass(&#039;main_demo&#039;)    //加载并编译/main/demo.php类文件
-     -&gt;callTest();                //调用callTest方法</pre>
+$this-&gt;_loadClass(&#039;main_demo&#039;)&nbsp;&nbsp;&nbsp;&nbsp;//加载并编译/main/demo.php类文件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt;callTest();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调用callTest方法</pre>
         </li>
     </ul>
     <h2 class="bottomBorder">
@@ -102,12 +102,12 @@ $this-&gt;_loadClass(&#039;main_demo&#039;)    //加载并编译/main/demo.php�
                 </li>
             </ul><pre>
 //加载文件演示
-$this-&gt;_loadFile(&#039;/main/loadFileTest.php&#039;);           //加载并返回代码值
-$this-&gt;_loadFile(&#039;/main/loadFileTest.php&#039;, &#039;dir&#039;);    //打印网络路径
-$this-&gt;_loadFile(&#039;/main/loadFileTest.php&#039;, &#039;css&#039;);    //指定css方式加载
-$this-&gt;_loadFile(array(                               //匹配加载
-    &#039;/main/loadFileTest.js&#039;,
-    &#039;/main/loadFileTest.php&#039;
+$this-&gt;_loadFile(&#039;/main/loadFileTest.php&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加载并返回代码值
+$this-&gt;_loadFile(&#039;/main/loadFileTest.php&#039;,&nbsp;&#039;dir&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//打印网络路径
+$this-&gt;_loadFile(&#039;/main/loadFileTest.php&#039;,&nbsp;&#039;css&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//指定css方式加载
+$this-&gt;_loadFile(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//匹配加载
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;/main/loadFileTest.js&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;/main/loadFileTest.php&#039;
 ));</pre>
         </li>
     </ul>
@@ -125,17 +125,17 @@ $this-&gt;_loadFile(array(                               //匹配加载
                 </li>
             </ul><pre>
 //sharedData演示
-$data = &amp;$this-&gt;_shareData();        //读取原始数据 {&#039;test&#039; : &#039;原始数据&#039;} 假设值
-$data[&#039;test&#039;] = &#039;演示数据&#039;;          //修改缓存数据 {&#039;test&#039; : &#039;演示数据&#039;} 本次会话中数据是共享的,但不允许保存
-$this-&gt;_shareData();                 //读取缓存数据 {&#039;test&#039; : &#039;演示数据&#039;}
-$data = null;                        //重置缓存数据 null
-$this-&gt;_shareData();                 //读取原始数据 {&#039;test&#039; : &#039;原始数据&#039;}
-$data[&#039;test&#039;] = &#039;演示数据&#039;;          //修改缓存数据 {&#039;test&#039; : &#039;演示数据&#039;}
-$this-&gt;_shareData(true);             //加锁原始数据 {&#039;test&#039; : &#039;原始数据&#039;} 只有加锁后才允许保存
-$data[&#039;test&#039;] = &#039;测试数据&#039;;          //修改缓存数据 {&#039;test&#039; : &#039;测试数据&#039;} 本次会话中数据是共享的,并且允许保存
-$temp = $this-&gt;_shareData(false);    //解锁保存数据 {&#039;test&#039; : &#039;测试数据&#039;}
-echo $temp ? &#039;成功&#039; : &#039;失败&#039;;        //缓存数据是数组 且 保存成功 ? true : false
-print_r($data);                      //打印数据    {&#039;test&#039; : &#039;测试数据&#039;}</pre>
+$data&nbsp;=&nbsp;&amp;$this-&gt;_shareData();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取原始数据&nbsp;{&#039;test&#039;&nbsp;:&nbsp;&#039;原始数据&#039;}&nbsp;假设值
+$data[&#039;test&#039;]&nbsp;=&nbsp;&#039;演示数据&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//修改缓存数据&nbsp;{&#039;test&#039;&nbsp;:&nbsp;&#039;演示数据&#039;}&nbsp;本次会话中数据是共享的,但不允许保存
+$this-&gt;_shareData();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取缓存数据&nbsp;{&#039;test&#039;&nbsp;:&nbsp;&#039;演示数据&#039;}
+$data&nbsp;=&nbsp;null;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//重置缓存数据&nbsp;null
+$this-&gt;_shareData();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取原始数据&nbsp;{&#039;test&#039;&nbsp;:&nbsp;&#039;原始数据&#039;}
+$data[&#039;test&#039;]&nbsp;=&nbsp;&#039;演示数据&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//修改缓存数据&nbsp;{&#039;test&#039;&nbsp;:&nbsp;&#039;演示数据&#039;}
+$this-&gt;_shareData(true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加锁原始数据&nbsp;{&#039;test&#039;&nbsp;:&nbsp;&#039;原始数据&#039;}&nbsp;只有加锁后才允许保存
+$data[&#039;test&#039;]&nbsp;=&nbsp;&#039;测试数据&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//修改缓存数据&nbsp;{&#039;test&#039;&nbsp;:&nbsp;&#039;测试数据&#039;}&nbsp;本次会话中数据是共享的,并且允许保存
+$temp&nbsp;=&nbsp;$this-&gt;_shareData(false);&nbsp;&nbsp;&nbsp;&nbsp;//解锁保存数据&nbsp;{&#039;test&#039;&nbsp;:&nbsp;&#039;测试数据&#039;}
+echo&nbsp;$temp&nbsp;?&nbsp;&#039;成功&#039;&nbsp;:&nbsp;&#039;失败&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//缓存数据是数组&nbsp;且&nbsp;保存成功&nbsp;?&nbsp;true&nbsp;:&nbsp;false
+print_r($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//打印数据&nbsp;&nbsp;&nbsp;&nbsp;{&#039;test&#039;&nbsp;:&nbsp;&#039;测试数据&#039;}</pre>
         </li>
     </ul>
     <h2 class="bottomBorder">
@@ -153,9 +153,9 @@ print_r($data);                      //打印数据    {&#039;test&#039; : &#039
                 多池区分符, 指定 框架配置[&#039;db&#039;] 中的键或者 of_db::setPool 设置的键
             </div><pre>
 //执行sql演示
-$ePrefix = $this-&gt;_getConst(&#039;eDbPre&#039;);                   //当前扩展的数据库前缀
-print_r($this-&gt;_sql(&quot;SELECT * FROM `{<font color="#FF0000">$ePrefix</font>}cc`&quot;));    //使用扩展数据库
-print_r($this-&gt;_sql(&#039;SELECT &quot;sql演示&quot; test&#039;));            //使用常规数据库</pre>
+$ePrefix&nbsp;=&nbsp;$this-&gt;_getConst(&#039;eDbPre&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//当前扩展的数据库前缀
+print_r($this-&gt;_sql(&quot;SELECT&nbsp;*&nbsp;FROM&nbsp;`{<font color="#FF0000">$ePrefix</font>}cc`&quot;));&nbsp;&nbsp;&nbsp;&nbsp;//使用扩展数据库
+print_r($this-&gt;_sql(&#039;SELECT&nbsp;&quot;sql演示&quot;&nbsp;test&#039;));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//使用常规数据库</pre>
         </li>
     </ul>
     <h2 id="hook" class="bottomBorder">
@@ -179,8 +179,8 @@ print_r($this-&gt;_sql(&#039;SELECT &quot;sql演示&quot; test&#039;));         
                 </li>
             </ul><pre>
 //钩子演示
-$this-&gt;_addHook(&#039;ss&#039;, array($this, &#039;callbackPublicHookTest&#039;), array(&#039;自定义公有参数&#039;));         //添加公有钩子
-$this-&gt;_addHook(&#039;_s&#039;, array($this, &#039;callbackPrivateHookTest&#039;), array(&#039;自定义私有钩子参数&#039;));    //添加私有钩子</pre>
+$this-&gt;_addHook(&#039;ss&#039;,&nbsp;array($this,&nbsp;&#039;callbackPublicHookTest&#039;),&nbsp;array(&#039;自定义公有参数&#039;));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//添加公有钩子
+$this-&gt;_addHook(&#039;_s&#039;,&nbsp;array($this,&nbsp;&#039;callbackPrivateHookTest&#039;),&nbsp;array(&#039;自定义私有钩子参数&#039;));&nbsp;&nbsp;&nbsp;&nbsp;//添加私有钩子</pre>
         </li>
     </ul>
     <h2 id="hook" class="bottomBorder">
@@ -208,8 +208,8 @@ $this-&gt;_addHook(&#039;_s&#039;, array($this, &#039;callbackPrivateHookTest&#0
                 </li>
             </ul><pre>
 //钩子演示
-$this-&gt;_fireHook(&#039;ss&#039;, array(&#039;触发时公有参数&#039;));       //触发公有钩子
-$this-&gt;_fireHook(&#039;_s&#039;, array(&#039;触发时私有钩子参数&#039;));    //触发私有钩子</pre>
+$this-&gt;_fireHook(&#039;ss&#039;,&nbsp;array(&#039;触发时公有参数&#039;));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//触发公有钩子
+$this-&gt;_fireHook(&#039;_s&#039;,&nbsp;array(&#039;触发时私有钩子参数&#039;));&nbsp;&nbsp;&nbsp;&nbsp;//触发私有钩子</pre>
         </li>
     </ul>
     <h2 id="hook" class="bottomBorder">
@@ -234,8 +234,8 @@ $this-&gt;_fireHook(&#039;_s&#039;, array(&#039;触发时私有钩子参数&#039
                 </li>
             </ul><pre>
 //钩子演示
-$this-&gt;_removeHook(&#039;ss&#039;);                                             //移除全部钩子
-$this-&gt;_removeHook(&#039;_s&#039;, array($this, &#039;callbackPrivateHookTest&#039;));    //移除指定钩子</pre>
+$this-&gt;_removeHook(&#039;ss&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//移除全部钩子
+$this-&gt;_removeHook(&#039;_s&#039;,&nbsp;array($this,&nbsp;&#039;callbackPrivateHookTest&#039;));&nbsp;&nbsp;&nbsp;&nbsp;//移除指定钩子</pre>
         </li>
     </ul>
 </div>

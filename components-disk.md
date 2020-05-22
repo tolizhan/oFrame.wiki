@@ -25,10 +25,10 @@
     <div class="block">
         <pre>
 &lt;?php
-of_base_com_disk::file(ROOT_DIR . &#039;/test.txt&#039;, array(&#039;12&#039;));             //向根目录的test.txt文件中写入一个数组
-of_base_com_disk::file(ROOT_DIR . &#039;/test.txt&#039;, true);                    //读取后返回写入的数组
-$fp = of_base_com_disk::file(ROOT_DIR . &#039;/test.txt&#039;, null, null);        //读取独享锁连接
-of_base_com_disk::file($fp, true);                                       //独享锁读取文本</pre>
+of_base_com_disk::file(ROOT_DIR&nbsp;.&nbsp;&#039;/test.txt&#039;,&nbsp;array(&#039;12&#039;));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//向根目录的test.txt文件中写入一个数组
+of_base_com_disk::file(ROOT_DIR&nbsp;.&nbsp;&#039;/test.txt&#039;,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取后返回写入的数组
+$fp&nbsp;=&nbsp;of_base_com_disk::file(ROOT_DIR&nbsp;.&nbsp;&#039;/test.txt&#039;,&nbsp;null,&nbsp;null);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取独享锁连接
+of_base_com_disk::file($fp,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//独享锁读取文本</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of_base_com_disk::lock($name, $lock = LOCK_EX)
@@ -48,11 +48,11 @@ of_base_com_disk::file($fp, true);                                       //独�
         <pre>
 &lt;?php
 /**
- * 成功返回true, 失败返回false
- * 使用类似 LOCK_EX | LOCK_NB 方式尝试加锁
- */
-of_base_com_disk::lock(&#039;demo&#039;, LOCK_EX);    //打开demo标识独享锁
-of_base_com_disk::lock(&#039;demo&#039;, LOCK_UN);    //关闭demo标识独享锁</pre>
+&nbsp;*&nbsp;成功返回true,&nbsp;失败返回false
+&nbsp;*&nbsp;使用类似&nbsp;LOCK_EX&nbsp;|&nbsp;LOCK_NB&nbsp;方式尝试加锁
+&nbsp;*/
+of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_EX);&nbsp;&nbsp;&nbsp;&nbsp;//打开demo标识独享锁
+of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_UN);&nbsp;&nbsp;&nbsp;&nbsp;//关闭demo标识独享锁</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of_base_com_disk::each(&amp;$dir, &amp;$data, $single = true)
@@ -77,17 +77,17 @@ of_base_com_disk::lock(&#039;demo&#039;, LOCK_UN);    //关闭demo标识独享�
     <div class="block">
         <pre>
 &lt;?php
-$path = ROOT_DIR . &#039;/test&#039;;                                 //测试目录
-while (of_base_com_disk::each($path, $data)) {              //遍历结束返回false
-    foreach(data as $dir =&gt; &amp;$isDir) {
-        if ($isDir) {                                       //是目录
-            $baseName = basename($dir);                     //获取文件夹名
-            if ($baseName[0] === &#039;a&#039;) {                     //以&quot;a&quot;开头的文件夹
-                $isDir = false;                             //<font color="red">设置false不继续遍历</font>
-            }
-        }
-    }
-    print_r(of_base_com_disk::each($path, $data, null));    //<font color="red">永远返回 $path 子目录, 不影响遍历</font>
+$path&nbsp;=&nbsp;ROOT_DIR&nbsp;.&nbsp;&#039;/test&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//测试目录
+while&nbsp;(of_base_com_disk::each($path,&nbsp;$data))&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//遍历结束返回false
+&nbsp;&nbsp;&nbsp;&nbsp;foreach(data&nbsp;as&nbsp;$dir&nbsp;=&gt;&nbsp;&amp;$isDir)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;($isDir)&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//是目录
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$baseName&nbsp;=&nbsp;basename($dir);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//获取文件夹名
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;($baseName[0]&nbsp;===&nbsp;&#039;a&#039;)&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//以&quot;a&quot;开头的文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$isDir&nbsp;=&nbsp;false;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">设置false不继续遍历</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;print_r(of_base_com_disk::each($path,&nbsp;$data,&nbsp;null));&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">永远返回 $path 子目录, 不影响遍历</font>
 }</pre>
     </div>
     <h2 class="bottomBorder arguement">
@@ -103,8 +103,8 @@ while (of_base_com_disk::each($path, $data)) {              //遍历结束返回
     <div class="block">
         <pre>
 &lt;?php
-of_base_com_disk::temp(false);    //大概返回 C:/windows/temp
-of_base_com_disk::temp(true);     //大概返回 C:/windows/temp/随机数的文件名</pre>
+of_base_com_disk::temp(false);&nbsp;&nbsp;&nbsp;&nbsp;//大概返回&nbsp;C:/windows/temp
+of_base_com_disk::temp(true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//大概返回&nbsp;C:/windows/temp/随机数的文件名</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of_base_com_disk::delete($path, $clear = false)
@@ -123,7 +123,7 @@ of_base_com_disk::temp(true);     //大概返回 C:/windows/temp/随机数的文
     <div class="block">
         <pre>
 &lt;?php
-of_base_com_disk::delete(ROOT_DIR . &#039;/test/demo&#039;, true);    //删除文件夹后检测如果/test为空,那么/test也删除,再依次检测上一层是否为空</pre>
+of_base_com_disk::delete(ROOT_DIR&nbsp;.&nbsp;&#039;/test/demo&#039;,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;//删除文件夹后检测如果/test为空,那么/test也删除,再依次检测上一层是否为空</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of_base_com_disk::copy($source, $dest, &amp;$exclude = array())
@@ -146,8 +146,8 @@ of_base_com_disk::delete(ROOT_DIR . &#039;/test/demo&#039;, true);    //删除�
     <div class="block">
         <pre>
 &lt;?php
-of_base_com_disk::delete(ROOT_DIR . &#039;/test&#039;, ROOT_DIR . &#039;/toTest&#039;, array(
-    ROOT_DIR . &#039;/test/demo&#039; =&gt; true                                                  //demo文件夹不拷贝
+of_base_com_disk::delete(ROOT_DIR&nbsp;.&nbsp;&#039;/test&#039;,&nbsp;ROOT_DIR&nbsp;.&nbsp;&#039;/toTest&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;ROOT_DIR&nbsp;.&nbsp;&#039;/test/demo&#039;&nbsp;=&gt;&nbsp;true&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//demo文件夹不拷贝
 ));</pre>
     </div>
 </div>

@@ -19,12 +19,12 @@
                 <div class="arguement bottomBorder">字符串<span>请求地址(data, func参数启用)</span></div>
                 <div class="arguement bottomBorder">对象<span>请求参数</span></div>
                 <pre class="block">{
-    &quot;async&quot;   : true(默认) = 异步请求,false = 同步请求
-    &quot;context&quot; : 指定方法回调的this对象,默认window
-    &quot;data&quot;    : 字符串=post数据,{&#039;get&#039;:obj|str, &#039;post&#039;:obj|str}=综合数据
-    &quot;error&quot;   : 错误时回调(请求对象)
-    &quot;success&quot; : 成功时回调(请求的文本, 请求对象)
-    &quot;url&quot;     : 请求地址,默认当前网址
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;async&quot;&nbsp;&nbsp;&nbsp;:&nbsp;true(默认)&nbsp;=&nbsp;异步请求,false&nbsp;=&nbsp;同步请求
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;context&quot;&nbsp;:&nbsp;指定方法回调的this对象,默认window
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;字符串=post数据,{&#039;get&#039;:obj|str,&nbsp;&#039;post&#039;:obj|str}=综合数据
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;error&quot;&nbsp;&nbsp;&nbsp;:&nbsp;错误时回调(请求对象)
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;success&quot;&nbsp;:&nbsp;成功时回调(请求的文本,&nbsp;请求对象)
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;url&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;请求地址,默认当前网址
 }</pre>
             </div>
         </li>
@@ -33,26 +33,26 @@
     </ul>
     <div class="block">
         <pre>/**
- * <font color="red">返回结构</font> : {
- *     &quot;ajax&quot;   : ajax的对象
- *     &quot;config&quot; : 生成的配置文件(完整value对象参数)
- * }
- */
-L.ajax({                                                               //方式一
-    &quot;data&quot;    : {&#039;get&#039; : {&#039;c&#039; : 5}, &#039;post&#039; : {&#039;a&#039; : 6}},
-    &quot;success&quot; : function(data) { alert(data); }
+&nbsp;*&nbsp;<font color="red">返回结构</font>&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;ajax&quot;&nbsp;&nbsp;&nbsp;:&nbsp;ajax的对象
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;config&quot;&nbsp;:&nbsp;生成的配置文件(完整value对象参数)
+&nbsp;*&nbsp;}
+&nbsp;*/
+L.ajax({&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//方式一
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{&#039;get&#039;&nbsp;:&nbsp;{&#039;c&#039;&nbsp;:&nbsp;5},&nbsp;&#039;post&#039;&nbsp;:&nbsp;{&#039;a&#039;&nbsp;:&nbsp;6}},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;success&quot;&nbsp;:&nbsp;function(data)&nbsp;{&nbsp;alert(data);&nbsp;}
 });
-L.ajax(&#039;&#039;, {&#039;get&#039; : {&#039;c&#039; : 5}, &#039;post&#039; : {&#039;a&#039; : 6}}, function(data){    //方式二
-    alert(data);
+L.ajax(&#039;&#039;,&nbsp;{&#039;get&#039;&nbsp;:&nbsp;{&#039;c&#039;&nbsp;:&nbsp;5},&nbsp;&#039;post&#039;&nbsp;:&nbsp;{&#039;a&#039;&nbsp;:&nbsp;6}},&nbsp;function(data){&nbsp;&nbsp;&nbsp;&nbsp;//方式二
+&nbsp;&nbsp;&nbsp;&nbsp;alert(data);
 })</pre>
     </div>
     <h2 class="bottomBorder"> L.browser </h2>
     <div class="block"> 判断浏览器类型(IE, chrome, friefox)及版本
         <pre>&lt;script&gt;
-alert(&#039;IE ? &#039; + L.browser.msie);
-alert(&#039;chrome ? &#039; + L.browser.webkit);
-alert(&#039;friefox ? &#039; + L.browser.mozilla);
-alert(&#039;版本 : &#039; + L.browser.version);
+alert(&#039;IE&nbsp;?&nbsp;&#039;&nbsp;+&nbsp;L.browser.msie);
+alert(&#039;chrome&nbsp;?&nbsp;&#039;&nbsp;+&nbsp;L.browser.webkit);
+alert(&#039;friefox&nbsp;?&nbsp;&#039;&nbsp;+&nbsp;L.browser.mozilla);
+alert(&#039;版本&nbsp;:&nbsp;&#039;&nbsp;+&nbsp;L.browser.version);
 &lt;/script&gt;</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.cookie(value, path = &#039;/&#039;, expi = null) <span class="fontSize">cookie相关操作</span> </h2>
@@ -70,13 +70,13 @@ alert(&#039;版本 : &#039; + L.browser.version);
     </ul>
     <div class="block">
         <pre>/**
- * <font color="red">返回结构</font> : 按照查询顺序的数据 
- *      单个查询 : 查询数据(成功为字符串,失败为undefined)
- *      多个查询 : [查询数据, ...]
- */
-L.cookie();                                                        //返回完整cookie对象
-L.cookie(&#039;c[get]=`t; c[set]=k``k; c[del]=`f&#039;);                     //查询`t, 删除`f
-L.cookie({&#039;c&#039; : {&#039;get&#039; : true, &#039;set&#039; : &#039;k`k&#039;, &#039;del&#039; : false}});    //查询true, 删除false</pre>
+&nbsp;*&nbsp;<font color="red">返回结构</font>&nbsp;:&nbsp;按照查询顺序的数据&nbsp;
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;单个查询&nbsp;:&nbsp;查询数据(成功为字符串,失败为undefined)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;多个查询&nbsp;:&nbsp;[查询数据,&nbsp;...]
+&nbsp;*/
+L.cookie();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//返回完整cookie对象
+L.cookie(&#039;c[get]=`t;&nbsp;c[set]=k``k;&nbsp;c[del]=`f&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//查询`t,&nbsp;删除`f
+L.cookie({&#039;c&#039;&nbsp;:&nbsp;{&#039;get&#039;&nbsp;:&nbsp;true,&nbsp;&#039;set&#039;&nbsp;:&nbsp;&#039;k`k&#039;,&nbsp;&#039;del&#039;&nbsp;:&nbsp;false}});&nbsp;&nbsp;&nbsp;&nbsp;//查询true,&nbsp;删除false</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.count(value, asNum = false) <span class="fontSize">获取数组或对象的实际长度</span> </h2>
     <ul class="block">
@@ -84,11 +84,11 @@ L.cookie({&#039;c&#039; : {&#039;get&#039; : true, &#039;set&#039; : &#039;k`k&#
         <li><span class="arguement"> asNum <span>仅数字格式的长度(非bool=数组对象互转),true|array=返回数字最大值 + 1,false(默认)|object=实际长度</span> </span></li>
     </ul>
     <div class="block">
-        <pre>var m = {&quot;1&quot; : 1, &quot;3&quot; : &#039;3&#039;, &quot;c&quot; : &quot;c&quot;};
-L.count(m);           // 3 (完整长度)
-L.count(m, true)      // 4 (最大数字 + 1)
-L.count(m, m = [])    // 4 (<font color="red">m对象转数组</font>)
-L.count(m, m = {})    // 2 (<font color="red">m数组转对象</font>)</pre>
+        <pre>var&nbsp;m&nbsp;=&nbsp;{&quot;1&quot;&nbsp;:&nbsp;1,&nbsp;&quot;3&quot;&nbsp;:&nbsp;&#039;3&#039;,&nbsp;&quot;c&quot;&nbsp;:&nbsp;&quot;c&quot;};
+L.count(m);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;3&nbsp;(完整长度)
+L.count(m,&nbsp;true)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;4&nbsp;(最大数字&nbsp;+&nbsp;1)
+L.count(m,&nbsp;m&nbsp;=&nbsp;[])&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;4&nbsp;(<font color="red">m对象转数组</font>)
+L.count(m,&nbsp;m&nbsp;=&nbsp;{})&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;2&nbsp;(<font color="red">m数组转对象</font>)</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.data(name, value, unique) <span class="fontSize">全局数据读取与设置</span> </h2>
     <ul class="block">
@@ -98,9 +98,9 @@ L.count(m, m = {})    // 2 (<font color="red">m数组转对象</font>)</pre>
     </ul>
     <div class="block">
         <pre>
-var m = function(){};    //定义一个方法
-L.data(&#039;c[m][]&#039;, m);     //添加方法
-L.data(&#039;c[m][]&#039;, m);     //<font color="red">添加失败,方法去重</font></pre>
+var&nbsp;m&nbsp;=&nbsp;function(){};&nbsp;&nbsp;&nbsp;&nbsp;//定义一个方法
+L.data(&#039;c[m][]&#039;,&nbsp;m);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//添加方法
+L.data(&#039;c[m][]&#039;,&nbsp;m);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">添加失败,方法去重</font></pre>
     </div>
     <h2 class="bottomBorder arguement"> L.each(arg0, arg1, ...argX = undefined) <span class="fontSize">遍历操作</span> </h2>
     <ul class="block">
@@ -110,11 +110,11 @@ L.data(&#039;c[m][]&#039;, m);     //<font color="red">添加失败,方法去重
     </ul>
     <div class="block">
         <pre>/**
- * arg1为方法时,返回方法返回值并终止遍历
- * arg1遍历方式,返回合并完成的arg0对象
- */
-L.each([1,2,3], function(){
-    alert(this);                    // 弹出 1,2,3
+&nbsp;*&nbsp;arg1为方法时,返回方法返回值并终止遍历
+&nbsp;*&nbsp;arg1遍历方式,返回合并完成的arg0对象
+&nbsp;*/
+L.each([1,2,3],&nbsp;function(){
+&nbsp;&nbsp;&nbsp;&nbsp;alert(this);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;弹出&nbsp;1,2,3
 });</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.entity(value, encode = true) <span class="fontSize">html实体编码互转</span> </h2>
@@ -123,8 +123,8 @@ L.each([1,2,3], function(){
         <li><span class="arguement"> encode <span>true(默认)=编码(&amp;lt;), false=解码(&lt;)</span> </span></li>
     </ul>
     <div class="block">
-        <pre>L.entity(&#039;&lt;&#039;, true);        // &amp;lt;
-L.entity(&#039;&amp;lt;&#039;, false);    // &lt;</pre>
+        <pre>L.entity(&#039;&lt;&#039;,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;&amp;lt;
+L.entity(&#039;&amp;lt;&#039;,&nbsp;false);&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;&lt;</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.event(obj = window, type, func = null, isAdd = true) <span class="fontSize">事件操作</span> </h2>
     <ul class="block">
@@ -137,22 +137,22 @@ L.entity(&#039;&amp;lt;&#039;, false);    // &lt;</pre>
     </ul>
     <div class="block">
         <pre>/**
- * <font color="red">实参结构(evt)</font> : {
- *     &quot;target&quot;    : 事件元素
- *     &quot;type&quot;      : 事件类型
- *     &quot;event&quot;     : 原始事件
- *     &quot;isDefault&quot; : 可修改是(true)否(false)默认动作
- *     &quot;isBubble&quot;  : 可修改是(true)否(false)默认冒泡
- * }
- */
+&nbsp;*&nbsp;<font color="red">实参结构(evt)</font>&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;target&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;事件元素
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;事件类型
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;event&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;原始事件
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;isDefault&quot;&nbsp;:&nbsp;可修改是(true)否(false)默认动作
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;isBubble&quot;&nbsp;&nbsp;:&nbsp;可修改是(true)否(false)默认冒泡
+&nbsp;*&nbsp;}
+&nbsp;*/
 L.event(function(evt){
-    alert(&#039;现在页面可交互&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;alert(&#039;现在页面可交互&#039;)
 });
-L.event(document.body, &#039;click mouseover&#039;, function(evt){    //可以<font color="red">用空格分隔同时绑定多个事件</font>
-    L.event();                                              //读取原始事件对象(<font color="red">任何浏览器target都存在</font>), 当不能得到 evt 参数时很有用
-    return false;                                           //通过return false;同时<font color="red">阻止 默认动作 与 冒泡</font>
+L.event(document.body,&nbsp;&#039;click&nbsp;mouseover&#039;,&nbsp;function(evt){&nbsp;&nbsp;&nbsp;&nbsp;//可以<font color="red">用空格分隔同时绑定多个事件</font>
+&nbsp;&nbsp;&nbsp;&nbsp;L.event();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取原始事件对象(<font color="red">任何浏览器target都存在</font>),&nbsp;当不能得到&nbsp;evt&nbsp;参数时很有用
+&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;false;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//通过return&nbsp;false;同时<font color="red">阻止 默认动作 与 冒泡</font>
 });
-L.event(document.body, &#039;click&#039;, {&#039;isBubble&#039; : false});      //触发 点击, 模拟 禁止冒泡</pre>
+L.event(document.body,&nbsp;&#039;click&#039;,&nbsp;{&#039;isBubble&#039;&nbsp;:&nbsp;false});&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//触发&nbsp;点击,&nbsp;模拟&nbsp;禁止冒泡</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.json(value, encode = false) <span class="fontSize">json的编码与解码,失败返回undefined</span> </h2>
     <ul class="block">
@@ -160,8 +160,8 @@ L.event(document.body, &#039;click&#039;, {&#039;isBubble&#039; : false});      
         <li><span class="arguement"> encode <span>true=强制编码成字符串</span> </span></li>
     </ul>
     <div class="block">
-        <pre>L.json({&#039;a&#039; : 2});      // &#039;{&quot;a&quot; : 2}&#039;
-L.json(&#039;{&quot;a&quot; : 2}&#039;);    // {&quot;a&quot; : 2}</pre>
+        <pre>L.json({&#039;a&#039;&nbsp;:&nbsp;2});&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;&#039;{&quot;a&quot;&nbsp;:&nbsp;2}&#039;
+L.json(&#039;{&quot;a&quot;&nbsp;:&nbsp;2}&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;{&quot;a&quot;&nbsp;:&nbsp;2}</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.open(name, param = undefined, win = window) <span class="fontSize">打开对应插件, 根据 OF_URL/addin/config.js 文件</span> </h2>
     <ul class="block">
@@ -198,13 +198,13 @@ L.json(&#039;{&quot;a&quot; : 2}&#039;);    // {&quot;a&quot; : 2}</pre>
                     <pre>
 <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/L.js_oDialogDiv.jpg" class="right">&lt;script&gt;
 window.L.openCom(&#039;oDialogDiv&#039;)(
-    &quot;点击确认获取取消&quot;, 
-    &#039;text:&lt;div style=&quot;width:200px; height:20px; border:1px solid #000&quot;&gt;&lt;/div&gt;&#039;, 
-    &quot;auto&quot;, 
-    &quot;auto&quot;, 
-    [2, function(mm) {
-        alert(mm?&#039;你点击了确认&#039;:&#039;你点击了取消&#039;)
-    }]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;点击确认获取取消&quot;,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;text:&lt;div&nbsp;style=&quot;width:200px;&nbsp;height:20px;&nbsp;border:1px&nbsp;solid&nbsp;#000&quot;&gt;&lt;/div&gt;&#039;,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;auto&quot;,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;auto&quot;,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;[2,&nbsp;function(mm)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(mm?&#039;你点击了确认&#039;:&#039;你点击了取消&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;}]
 );
 &lt;/script&gt;</pre>
                 </li>
@@ -214,125 +214,125 @@ window.L.openCom(&#039;oDialogDiv&#039;)(
                     <pre>
 &lt;script&gt;
 window.L.openCom(&#039;oFM&#039;)(
-    function(systemObj,callBackObj)    //当用户选择指定文件时,回调函数
-    {
-        alert(systemObj.url);
-    },
-    {&#039;lizhan&#039;:5},    //回调参数,作为第二个参数传的给selectFileCallBackFun
-    false,    //选择后自动关闭文件浏览器页面,默认true
-    {fileExt:&#039;txt;doc&#039;,browseDir:&#039;/.&#039;,selectExt:&#039;exe;txt&#039;}    //系统参数,定义权限路径等等操作
+&nbsp;&nbsp;&nbsp;&nbsp;function(systemObj,callBackObj)&nbsp;&nbsp;&nbsp;&nbsp;//当用户选择指定文件时,回调函数
+&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(systemObj.url);
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;{&#039;lizhan&#039;:5},&nbsp;&nbsp;&nbsp;&nbsp;//回调参数,作为第二个参数传的给selectFileCallBackFun
+&nbsp;&nbsp;&nbsp;&nbsp;false,&nbsp;&nbsp;&nbsp;&nbsp;//选择后自动关闭文件浏览器页面,默认true
+&nbsp;&nbsp;&nbsp;&nbsp;{fileExt:&#039;txt;doc&#039;,browseDir:&#039;/.&#039;,selectExt:&#039;exe;txt&#039;}&nbsp;&nbsp;&nbsp;&nbsp;//系统参数,定义权限路径等等操作
 );
 &lt;/script&gt;</pre>
                 </li>
                 <li>
                     <div class="arguement bottomBorder">oEditor<span>加载富文本编辑器</span></div>
                     整合在oFileManager上,<a href="integrated-oEditor">详细</a>
-                    <pre>&lt;textarea id=&quot;myArea1&quot; style=&quot;width:50%; height:300px; display:none;&quot;&gt;&lt;/textarea&gt;
+                    <pre>&lt;textarea&nbsp;id=&quot;myArea1&quot;&nbsp;style=&quot;width:50%;&nbsp;height:300px;&nbsp;display:none;&quot;&gt;&lt;/textarea&gt;
 &lt;script&gt;
 if(window.L.openCom(&#039;oEditor&#039;))
 {
-    var oEditorObj=new oEditor(
-        {
-            fullPanel : true    //显示全部操作按钮
-            ,maxHeight : 300    //最大滚动条出现高度
-            ,CustomConfig:
-                {
-                    AnswerSelect:    //答案关系,包括类型,回调等等
-                        {
-                            AnswerType:&quot;textbox&quot;    //插入答案的类型
-                        }
-                    ,oFileManager:                                            //oFileManager配置文件
-                        {
-                            quickUploadDir:{                                  //各类型的文件快速上传路径
-                                img         : &#039;/pictures/..quickUpload&#039;       //图片快速上传文件夹
-                                ,media      : &#039;/media/..quickUpload&#039;          //媒体快速上传文件夹
-                                ,attachment : &#039;/attachment/..quickUpload&#039;     //媒体快速上传文件夹
-                            }
-                            ,browseDir:{                                      //各类型文件预览文件夹
-                                img         : &#039;/pictures&#039;                     //图片预览文件夹
-                                ,media      : &#039;/media&#039;                        //媒体预览文件夹
-                                ,attachment : &#039;/attachment&#039;                   //附件上传文件夹
-                            }
-                        }
-                }
-        }
-    ).panelInstance(&#039;myArea1&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;var&nbsp;oEditorObj=new&nbsp;oEditor(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fullPanel&nbsp;:&nbsp;true&nbsp;&nbsp;&nbsp;&nbsp;//显示全部操作按钮
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,maxHeight&nbsp;:&nbsp;300&nbsp;&nbsp;&nbsp;&nbsp;//最大滚动条出现高度
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,CustomConfig:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AnswerSelect:&nbsp;&nbsp;&nbsp;&nbsp;//答案关系,包括类型,回调等等
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AnswerType:&quot;textbox&quot;&nbsp;&nbsp;&nbsp;&nbsp;//插入答案的类型
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,oFileManager:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//oFileManager配置文件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;quickUploadDir:{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//各类型的文件快速上传路径
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;img&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/pictures/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//图片快速上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,media&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/media/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体快速上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,attachment&nbsp;:&nbsp;&#039;/attachment/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体快速上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,browseDir:{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//各类型文件预览文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;img&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/pictures&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//图片预览文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,media&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/media&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体预览文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,attachment&nbsp;:&nbsp;&#039;/attachment&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//附件上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;).panelInstance(&#039;myArea1&#039;);
 }
 &lt;/script&gt;</pre>
                 </li>
                 <li>
                     <div class="arguement bottomBorder">oUpload<span>加载上传组件<a href="integrated-oUpload">详细</a></span></div>
-                    <pre><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/L.js_upload.jpg" class="right">&lt;input type=&quot;button&quot; value=&quot;打开oUpload&quot; id=&quot;oUpload&quot;&gt;
+                    <pre><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/L.js_upload.jpg" class="right">&lt;input&nbsp;type=&quot;button&quot;&nbsp;value=&quot;打开oUpload&quot;&nbsp;id=&quot;oUpload&quot;&gt;
 &lt;script&gt;
-L.open(&#039;oUpload&#039;, {
-    &#039;node&#039;  : document.getElementById(&#039;oUpload&#039;),
-    &#039;auto&#039;  : false,
-    &#039;multi&#039; : true,
-    &#039;call&#039;  : function () {
-        document.title = this.setting(&#039;queueSize&#039;);                                                                 //剩余上传数量
-        this.node.value = arguments[3];                                                                             //文件路径
-    }
+L.open(&#039;oUpload&#039;,&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;node&#039;&nbsp;&nbsp;:&nbsp;document.getElementById(&#039;oUpload&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;auto&#039;&nbsp;&nbsp;:&nbsp;false,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;multi&#039;&nbsp;:&nbsp;true,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;&nbsp;:&nbsp;function&nbsp;()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.title&nbsp;=&nbsp;this.setting(&#039;queueSize&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//剩余上传数量
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.node.value&nbsp;=&nbsp;arguments[3];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件路径
+&nbsp;&nbsp;&nbsp;&nbsp;}
 });
 &lt;/script&gt;</pre>
                 </li>
                 <li>
                     <div class="arguement bottomBorder">eCharts<span>加载图表组件</span></div>
                     一个第三方图表工具,<a href="integrated-echarts">详细</a>
-                    <pre><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/L.js_eCharts.png" class="right">var eCharts = window.L.openCom(&#039;eCharts&#039;, {    //返回图表对象
-    &#039;obj&#039;       : document.getElementById(&#039;eChartsMain&#039;),
-    &#039;setOption&#039; : {
-        tooltip : {
-            trigger: &#039;axis&#039;
-        },
-        legend: {
-            data:[&#039;邮件营销&#039;,&#039;联盟广告&#039;,&#039;视频广告&#039;,&#039;直接访问&#039;,&#039;搜索引擎&#039;]
-        },
-        xAxis : [
-            {
-                type : &#039;category&#039;,
-                boundaryGap : false,
-                data : [&#039;周一&#039;,&#039;周二&#039;,&#039;周三&#039;,&#039;周四&#039;,&#039;周五&#039;,&#039;周六&#039;,&#039;周日&#039;]
-            }
-        ],
-        yAxis : [
-            {
-                type : &#039;value&#039;,
-                splitArea : {show : true}
-            }
-        ],
-        series : [
-            {
-                name:&#039;邮件营销&#039;,
-                type:&#039;line&#039;,
-                stack: &#039;总量&#039;,
-                data:[120, 132, 101, 134, 90, 230, 210]
-            },
-            {
-                name:&#039;联盟广告&#039;,
-                type:&#039;line&#039;,
-                stack: &#039;总量&#039;,
-                data:[220, 182, 191, 234, 290, 330, 310]
-            },
-            {
-                name:&#039;视频广告&#039;,
-                type:&#039;line&#039;,
-                stack: &#039;总量&#039;,
-                data:[150, 232, 201, 154, 190, 330, 410]
-            },
-            {
-                name:&#039;直接访问&#039;,
-                type:&#039;line&#039;,
-                stack: &#039;总量&#039;,
-                data:[320, 332, 301, 334, 390, 330, 320]
-            },
-            {
-                name:&#039;搜索引擎&#039;,
-                type:&#039;line&#039;,
-                stack: &#039;总量&#039;,
-                data:[820, 932, 901, 934, 1290, 1330, 1320]
-            }
-        ]
-    }
+                    <pre><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/L.js_eCharts.png" class="right">var&nbsp;eCharts&nbsp;=&nbsp;window.L.openCom(&#039;eCharts&#039;,&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;//返回图表对象
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;obj&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;document.getElementById(&#039;eChartsMain&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;setOption&#039;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tooltip&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trigger:&nbsp;&#039;axis&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;legend:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data:[&#039;邮件营销&#039;,&#039;联盟广告&#039;,&#039;视频广告&#039;,&#039;直接访问&#039;,&#039;搜索引擎&#039;]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xAxis&nbsp;:&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type&nbsp;:&nbsp;&#039;category&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;boundaryGap&nbsp;:&nbsp;false,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;[&#039;周一&#039;,&#039;周二&#039;,&#039;周三&#039;,&#039;周四&#039;,&#039;周五&#039;,&#039;周六&#039;,&#039;周日&#039;]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;yAxis&nbsp;:&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type&nbsp;:&nbsp;&#039;value&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;splitArea&nbsp;:&nbsp;{show&nbsp;:&nbsp;true}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;],
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;series&nbsp;:&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name:&#039;邮件营销&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type:&#039;line&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stack:&nbsp;&#039;总量&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data:[120,&nbsp;132,&nbsp;101,&nbsp;134,&nbsp;90,&nbsp;230,&nbsp;210]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name:&#039;联盟广告&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type:&#039;line&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stack:&nbsp;&#039;总量&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data:[220,&nbsp;182,&nbsp;191,&nbsp;234,&nbsp;290,&nbsp;330,&nbsp;310]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name:&#039;视频广告&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type:&#039;line&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stack:&nbsp;&#039;总量&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data:[150,&nbsp;232,&nbsp;201,&nbsp;154,&nbsp;190,&nbsp;330,&nbsp;410]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name:&#039;直接访问&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type:&#039;line&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stack:&nbsp;&#039;总量&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data:[320,&nbsp;332,&nbsp;301,&nbsp;334,&nbsp;390,&nbsp;330,&nbsp;320]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name:&#039;搜索引擎&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type:&#039;line&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stack:&nbsp;&#039;总量&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data:[820,&nbsp;932,&nbsp;901,&nbsp;934,&nbsp;1290,&nbsp;1330,&nbsp;1320]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]
+&nbsp;&nbsp;&nbsp;&nbsp;}
 });</pre>
                 </li>
             </ul>
@@ -346,8 +346,8 @@ L.open(&#039;oUpload&#039;, {
         <li><span class="arguement"> separ <span>分隔符,默认&#039;&amp;&#039;</span> </span></li>
     </ul>
     <div class="block">
-        <pre>L.param({&quot;a&quot; : [1]});    // &quot;a[0]=1&quot;
-L.param(&quot;a[0]=1&quot;);       // {&quot;a&quot; : {&quot;0&quot; : 1}}</pre>
+        <pre>L.param({&quot;a&quot;&nbsp;:&nbsp;[1]});&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;&quot;a[0]=1&quot;
+L.param(&quot;a[0]=1&quot;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;{&quot;a&quot;&nbsp;:&nbsp;{&quot;0&quot;&nbsp;:&nbsp;1}}</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.search(data, value, area = &#039;&#039;) <span class="fontSize">在对象中搜索指定值</span> </h2>
     <ul class="block">
@@ -357,10 +357,10 @@ L.param(&quot;a[0]=1&quot;);       // {&quot;a&quot; : {&quot;0&quot; : 1}}</pre
     </ul>
     <div class="block">
         <pre>/**
- * <font color="red">成功返回包含索引键的数组, 失败返回false</font>
- */
-L.search(data, &#039;1&#039;);           //遍历判断是否 data[key] === &#039;1&#039;
-L.search(data, &#039;1&#039;, &#039;m.c&#039;);    //遍历判断是否 data[key].m.c === &#039;1&#039;</pre>
+&nbsp;*&nbsp;<font color="red">成功返回包含索引键的数组, 失败返回false</font>
+&nbsp;*/
+L.search(data,&nbsp;&#039;1&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//遍历判断是否&nbsp;data[key]&nbsp;===&nbsp;&#039;1&#039;
+L.search(data,&nbsp;&#039;1&#039;,&nbsp;&#039;m.c&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//遍历判断是否&nbsp;data[key].m.c&nbsp;===&nbsp;&#039;1&#039;</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.type(value, type = null) <span class="fontSize">获取指定参数的原型,类似于typeof</span> </h2>
     <ul class="block">
@@ -368,9 +368,9 @@ L.search(data, &#039;1&#039;, &#039;m.c&#039;);    //遍历判断是否 data[key
         <li><span class="arguement"> type <span>true=是数组或对象, false=是否引用传值, null(默认)=返回原型字符串</span> </span></li>
     </ul>
     <div class="block">
-        <pre>L.type([]);          // &quot;array&quot;
-L.type([], true);    // true
-L.type(&#039;&#039;, true);    // false</pre>
+        <pre>L.type([]);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;&quot;array&quot;
+L.type([],&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;true
+L.type(&#039;&#039;,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;false</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.val(obj, pos, val = undefined) <span class="fontSize">可以使用&#039;m[-1].c&#039;方式读取或设置对象</span> </h2>
     <ul class="block">
@@ -380,17 +380,17 @@ L.type(&#039;&#039;, true);    // false</pre>
     </ul>
     <div class="block">
         <pre>/**
- * 注意说明 :
- *     <font color="red">&#039;[].`&#039;是关键词,使用时前面加&#039;`&#039;, 如:&#039;m.a`.c&#039;代表m[&#039;a.c&#039;]</font>
- *     <font color="red">&#039;[xxx]&#039;的值不存在时创建数组,&#039;.&#039;创建对象</font>
- *     <font color="red">&#039;[]&#039;和&#039;.&#039;对数组和对象均适用,如:window.m = {&#039;c&#039; : []}; L.var(&#039;m[c].d&#039;, 5); 此时 m.c.d 等于 5;</font>
- * 返回结构 :
- *     <font color="red">读取时,返回读取数据,失败返回undefined</font>
- *     <font color="red">赋值时,返回{&#039;obj&#039; : obj对象, &#039;val&#039; : val值}对象</font>
- */
-var m = {};
-L.val(m, &#039;c[].5&#039;, 10);         // m.c[0][5] === 10
-L.val(m, &#039;c[-1].5&#039;) === 10;    // true
+&nbsp;*&nbsp;注意说明&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">&#039;[].`&#039;是关键词,使用时前面加&#039;`&#039;, 如:&#039;m.a`.c&#039;代表m[&#039;a.c&#039;]</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">&#039;[xxx]&#039;的值不存在时创建数组,&#039;.&#039;创建对象</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">&#039;[]&#039;和&#039;.&#039;对数组和对象均适用,如:window.m = {&#039;c&#039; : []}; L.var(&#039;m[c].d&#039;, 5); 此时 m.c.d 等于 5;</font>
+&nbsp;*&nbsp;返回结构&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">读取时,返回读取数据,失败返回undefined</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">赋值时,返回{&#039;obj&#039; : obj对象, &#039;val&#039; : val值}对象</font>
+&nbsp;*/
+var&nbsp;m&nbsp;=&nbsp;{};
+L.val(m,&nbsp;&#039;c[].5&#039;,&nbsp;10);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;m.c[0][5]&nbsp;===&nbsp;10
+L.val(m,&nbsp;&#039;c[-1].5&#039;)&nbsp;===&nbsp;10;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;true
 </pre>
     </div>
     <h2 class="bottomBorder arguement"> L.window(node) <span class="fontSize">获得任意节点的window对象</span> </h2>
@@ -399,9 +399,9 @@ L.val(m, &#039;c[-1].5&#039;) === 10;    // true
     </ul>
     <div class="block">
         <pre>/**
- * <font color="red">成功返回window对象,没找到返回undefined</font>
- */
-L.window(document.body) === window;    // true
+&nbsp;*&nbsp;<font color="red">成功返回window对象,没找到返回undefined</font>
+&nbsp;*/
+L.window(document.body)&nbsp;===&nbsp;window;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;true
 </pre>
     </div>
     <h2 class="bottomBorder arguement"> L.extension <span class="fontSize">依赖于此对象扩展所注册的变量,具体参看对象扩展</span> </h2>

@@ -24,17 +24,17 @@
                 true=清除错误信息, false=读取错误信息
             </div>
             <pre>&lt;?php
-of_base_error_writeLog::lastError(true);     //清除错误
-...                                          //执行一些代码
-of_base_error_writeLog::lastError(false);    //读取错误, <font color="red">无错误为 null</font>, 结构为 {
-    &#039;logType&#039;            : 错误类型,
-    &#039;environment&#039;        : {
-        &#039;code&#039;           : 错误码,
-        &#039;info&#039;           : 错误信息,
-        &#039;file&#039;           : 错误文件,
-        &#039;line&#039;           : 错误行数,
-        &#039;debugBacktrace&#039; : 错误回溯
-    }
+of_base_error_writeLog::lastError(true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//清除错误
+...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//执行一些代码
+of_base_error_writeLog::lastError(false);&nbsp;&nbsp;&nbsp;&nbsp;//读取错误,&nbsp;<font color="red">无错误为 null</font>,&nbsp;结构为&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;logType&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;错误类型,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;environment&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;code&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;错误码,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;info&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;错误信息,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;file&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;错误文件,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;line&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;错误行数,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;debugBacktrace&#039;&nbsp;:&nbsp;错误回溯
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </li>
     </ul>
@@ -48,27 +48,27 @@ of_base_error_writeLog::lastError(false);    //读取错误, <font color="red">�
             </div>
             <pre>&lt;?php
 /**
- * 记录异常日志并不会影响后代码执行
- */
-try {
-    throw new Exception(&quot;Demo exception&quot;);      //抛出异常
-} catch (Exception $e) {
-    of::event(&#039;of::error&#039;, true, $e);           //记录错误
+&nbsp;*&nbsp;记录异常日志并不会影响后代码执行
+&nbsp;*/
+try&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;throw&nbsp;new&nbsp;Exception(&quot;Demo&nbsp;exception&quot;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//抛出异常
+}&nbsp;catch&nbsp;(Exception&nbsp;$e)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;of::event(&#039;of::error&#039;,&nbsp;true,&nbsp;$e);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//记录错误
 }
 
 /**
- * 自定义错误结构 : {
- *   &quot;code&quot; : 错误代码, 默认 E_USER_NOTICE
- *   &quot;info&quot; : 错误描述, 默认 &quot;Unknown error&quot;
- *   &quot;file&quot; : 文件路径, 默认 代码触发文件
- *   &quot;line&quot; : 错误行数, 默认 代码触发行数
- * }
- */
-of::event(&#039;of::error&#039;, true, array(
-    &#039;code&#039; =&gt; E_USER_WARNING,
-    &#039;info&#039; =&gt; &#039;Demo error&#039;,
-    &#039;file&#039; =&gt; &#039;/var/www/errorFile.php&#039;,
-    &#039;line&#039; =&gt; 12
+&nbsp;*&nbsp;自定义错误结构&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;错误代码,&nbsp;默认&nbsp;E_USER_NOTICE
+&nbsp;*&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误描述,&nbsp;默认&nbsp;&quot;Unknown&nbsp;error&quot;
+&nbsp;*&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;文件路径,&nbsp;默认&nbsp;代码触发文件
+&nbsp;*&nbsp;&nbsp;&nbsp;&quot;line&quot;&nbsp;:&nbsp;错误行数,&nbsp;默认&nbsp;代码触发行数
+&nbsp;*&nbsp;}
+&nbsp;*/
+of::event(&#039;of::error&#039;,&nbsp;true,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;code&#039;&nbsp;=&gt;&nbsp;E_USER_WARNING,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;info&#039;&nbsp;=&gt;&nbsp;&#039;Demo&nbsp;error&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;file&#039;&nbsp;=&gt;&nbsp;&#039;/var/www/errorFile.php&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;line&#039;&nbsp;=&gt;&nbsp;12
 ));
 </pre>
         </li>
@@ -79,34 +79,34 @@ of::event(&#039;of::error&#039;, true, array(
             <h4 class="arguement">of_base_error_writeLog::error<span>发生错误时触发</span></h4>
             <pre>&lt;?php
 /**
- *  回调函数接收的参数($params) {
- *      &quot;type&quot; : 错误来源, 其中一个(js, php, sql)
- *      &quot;data&quot; : 错误信息 {
- *          &#039;errorType&#039;   : 错误类型(sqlError, exception, error)
- *          &#039;environment&#039; : 错误体,包括环境,错误细节,回溯 {
- *              &#039;type&#039;    : php=错误级别, sql=错误码及说明
- *              &#039;info&#039;    : php=错误描述, sql=错误sql
- *              &#039;file&#039;    : 定位-&gt;路径
- *              &#039;line&#039;    : 定位-&gt;行数
- *              &#039;envVar&#039;  : 环境变量 {
- *                  &#039;_GET&#039;     : 对应超全局变量
- *                  &#039;_POST&#039;    : 对应超全局变量
- *                  &#039;_COOKIE&#039;  : 对应超全局变量
- *                  &#039;_SESSION&#039; : 对应超全局变量
- *                  &#039;_SERVER&#039;  : 对应超全局变量
- *                  &#039;_REQUEST&#039; : 对应超全局变量
- *                  &#039;iStream&#039;  : 原始请求输入流
- *              }
- *              &#039;backtrace&#039; : 回溯信息,js没有 {}
- *          }
- *          &#039;time&#039;        : 生成时间戳
- *      }
- *  }
- */
-function errorCallback($params) {
-    print_r($params);
+&nbsp;*&nbsp;&nbsp;回调函数接收的参数($params)&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;错误来源,&nbsp;其中一个(js,&nbsp;php,&nbsp;sql)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;错误信息&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;errorType&#039;&nbsp;&nbsp;&nbsp;:&nbsp;错误类型(sqlError,&nbsp;exception,&nbsp;error)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;environment&#039;&nbsp;:&nbsp;错误体,包括环境,错误细节,回溯&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;type&#039;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;php=错误级别,&nbsp;sql=错误码及说明
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;info&#039;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;php=错误描述,&nbsp;sql=错误sql
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;file&#039;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;定位-&gt;路径
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;line&#039;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;定位-&gt;行数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;envVar&#039;&nbsp;&nbsp;:&nbsp;环境变量&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_GET&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;对应超全局变量
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_POST&#039;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;对应超全局变量
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_COOKIE&#039;&nbsp;&nbsp;:&nbsp;对应超全局变量
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_SESSION&#039;&nbsp;:&nbsp;对应超全局变量
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_SERVER&#039;&nbsp;&nbsp;:&nbsp;对应超全局变量
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_REQUEST&#039;&nbsp;:&nbsp;对应超全局变量
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;iStream&#039;&nbsp;&nbsp;:&nbsp;原始请求输入流
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;backtrace&#039;&nbsp;:&nbsp;回溯信息,js没有&nbsp;{}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;time&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;生成时间戳
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;}
+&nbsp;*/
+function&nbsp;errorCallback($params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;print_r($params);
 }
-of::event(&#039;of_base_error_writeLog::error&#039;, &#039;errorCallback&#039;);</pre>
+of::event(&#039;of_base_error_writeLog::error&#039;,&nbsp;&#039;errorCallback&#039;);</pre>
         </li>
     </ul>
 </div>

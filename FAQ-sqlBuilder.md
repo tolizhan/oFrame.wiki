@@ -29,103 +29,103 @@
         <pre>
 &lt;?php
 /**
- * 描述 : sql请求构造器演示类
- */
-class of_base_sqlQuery_builder {
-    private $params = array();
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;sql请求构造器演示类
+&nbsp;*/
+class&nbsp;of_base_sqlQuery_builder&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;private&nbsp;$params&nbsp;=&nbsp;array();
 
-    /**
-     * 描述 : 构造函数
-     * 参数 :
-     *     &amp;data : 构造数据
-     *     &amp;pool : 连接池
-     */
-    public function __construct(&amp;$data, &amp;$pool) {
-        $this-&gt;params[&#039;data&#039;] = &amp;$data;
-        $this-&gt;params[&#039;pool&#039;] = &amp;$pool;
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;构造函数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;参数&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;data&nbsp;:&nbsp;构造数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;pool&nbsp;:&nbsp;连接池
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;__construct(&amp;$data,&nbsp;&amp;$pool)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;params[&#039;data&#039;]&nbsp;=&nbsp;&amp;$data;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;params[&#039;pool&#039;]&nbsp;=&nbsp;&amp;$pool;
+&nbsp;&nbsp;&nbsp;&nbsp;}
 
-    /**
-     * 描述 : 指定操作表名
-     * 参数 :
-     *      table
-     * 返回 :
-     *      当前对象
-     */
-    public function &amp;from($table) {
-        $this-&gt;params[&#039;table&#039;] = &amp;$table;
-        return $this;
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;指定操作表名
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;参数&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;table
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;返回&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;当前对象
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;&amp;from($table)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;params[&#039;table&#039;]&nbsp;=&nbsp;&amp;$table;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;$this;
+&nbsp;&nbsp;&nbsp;&nbsp;}
 
-    /**
-     * 描述 : 指定操作条件
-     * 参数 :
-     *      where
-     * 返回 :
-     *      当前对象
-     */
-    public function &amp;where($where) {
-        $this-&gt;params[&#039;where&#039;] = &amp;$where;
-        return $this;
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;指定操作条件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;参数&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;返回&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;当前对象
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;&amp;where($where)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;params[&#039;where&#039;]&nbsp;=&nbsp;&amp;$where;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;$this;
+&nbsp;&nbsp;&nbsp;&nbsp;}
 
-    /**
-     * 描述 : 执行查询操作
-     * 参数 :
-     *      limit
-     * 返回 :
-     *      当前对象
-     */
-    public function &amp;select($limit = null) {
-        $index = &amp;$this-&gt;params;
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;执行查询操作
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;参数&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;limit
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;返回&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;当前对象
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;&amp;select($limit&nbsp;=&nbsp;null)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$index&nbsp;=&nbsp;&amp;$this-&gt;params;
 
-        $sql = &#039;SELECT `&#039; . join(&#039;`, `&#039;, $index[&#039;data&#039;]) . &#039;`&#039;;
-        $sql .= &#039; FROM &#039; . $index[&#039;table&#039;];
-        empty($index[&#039;where&#039;]) || $sql .= &#039; WHERE &#039; . $index[&#039;where&#039;];
-        $limit === null || $sql .= &#039; LIMIT &#039; . $limit;
-        return of_db::sql($sql, $index[&#039;pool&#039;]);
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$sql&nbsp;=&nbsp;&#039;SELECT&nbsp;`&#039;&nbsp;.&nbsp;join(&#039;`,&nbsp;`&#039;,&nbsp;$index[&#039;data&#039;])&nbsp;.&nbsp;&#039;`&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$sql&nbsp;.=&nbsp;&#039;&nbsp;FROM&nbsp;&#039;&nbsp;.&nbsp;$index[&#039;table&#039;];
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;empty($index[&#039;where&#039;])&nbsp;||&nbsp;$sql&nbsp;.=&nbsp;&#039;&nbsp;WHERE&nbsp;&#039;&nbsp;.&nbsp;$index[&#039;where&#039;];
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$limit&nbsp;===&nbsp;null&nbsp;||&nbsp;$sql&nbsp;.=&nbsp;&#039;&nbsp;LIMIT&nbsp;&#039;&nbsp;.&nbsp;$limit;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;of_db::sql($sql,&nbsp;$index[&#039;pool&#039;]);
+&nbsp;&nbsp;&nbsp;&nbsp;}
 
-    /**
-     * 描述 : 消息初始化
-     * 返回 :
-     *      参数为数组时返回构造对象, 其它返回执行结果
-     */
-    public static function &amp;init(&amp;$sql, &amp;$key) {
-        //<font color="red">实例化构造对象</font>
-        if (is_array($sql)) {
-            $result = new self($sql, $key);
-        //<font color="red">bool, null, string 直接查询</font>
-        } else {
-            $result = &amp;of_db::sql($sql, $key);
-        }
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;消息初始化
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;返回&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;参数为数组时返回构造对象,&nbsp;其它返回执行结果
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;static&nbsp;function&nbsp;&amp;init(&amp;$sql,&nbsp;&amp;$key)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">实例化构造对象</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(is_array($sql))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;new&nbsp;self($sql,&nbsp;$key);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">bool, null, string 直接查询</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;&amp;of_db::sql($sql,&nbsp;$key);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-        return $result;
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;$result;
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 
 //<font color="red">注册快捷方法, 重写SQL执行方式</font>
-of::link(&#039;&amp;sql&#039;, &#039;$sql, $key = \&#039;default\&#039;&#039;, &#039;return of_base_sqlQuery_builder::init($sql, $key);&#039;);
+of::link(&#039;&amp;sql&#039;,&nbsp;&#039;$sql,&nbsp;$key&nbsp;=&nbsp;\&#039;default\&#039;&#039;,&nbsp;&#039;return&nbsp;of_base_sqlQuery_builder::init($sql,&nbsp;$key);&#039;);
 </pre>
         <h4 class="arguement">框架配置文件设置预加载类</h4>
         <pre>
 &lt;?php
-//修改框架配置文件中的 preloaded 项
-return array(
-    //预先装载类
-    &#039;preloaded&#039;   =&gt; array(
-        //加载SQL构造器
-        &#039;of_base_sqlQuery_builder &#039;
-    )
+//修改框架配置文件中的&nbsp;preloaded&nbsp;项
+return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;//预先装载类
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;preloaded&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加载SQL构造器
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;of_base_sqlQuery_builder&nbsp;&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;)
 );
 </pre>
         <h4 class="arguement">调用演示</h4>
         <pre>
 &lt;?php
-$data = L::sql(array(&#039;id&#039;, &#039;name&#039;))
-    -&gt;from(&#039;_of_sso_func&#039;)
-    -&gt;where(&#039;id &gt; 1&#039;)
-    -&gt;select(&#039;2, 3&#039;);
+$data&nbsp;=&nbsp;L::sql(array(&#039;id&#039;,&nbsp;&#039;name&#039;))
+&nbsp;&nbsp;&nbsp;&nbsp;-&gt;from(&#039;_of_sso_func&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;-&gt;where(&#039;id&nbsp;&gt;&nbsp;1&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;-&gt;select(&#039;2,&nbsp;3&#039;);
 print_r($data);</pre>
     </div>
 </div>

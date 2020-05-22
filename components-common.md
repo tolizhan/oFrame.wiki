@@ -27,7 +27,7 @@
         <li>
             /views/demo/ofControllers/viewTest.tpl.php
             <pre>
-&lt;img src=&quot;&lt;?php echo OF_URL; ?&gt;/index.php?c=of_base_com_com&amp;a=captcha&amp;key=user&amp;bgColor=FFFFFF&amp;width=80&amp;height=40&quot; /&gt;
+&lt;img&nbsp;src=&quot;&lt;?php&nbsp;echo&nbsp;OF_URL;&nbsp;?&gt;/index.php?c=of_base_com_com&amp;a=captcha&amp;key=user&amp;bgColor=FFFFFF&amp;width=80&amp;height=40&quot;&nbsp;/&gt;
 <font color="red">&lt;!-- img标签请求参数说明 <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/components/common_captcha.jpg" class="right">
 _GET[a]       : 获取验证码固定为captcha
 _GET[key]     : 指定验证的key,如 key=hh
@@ -35,40 +35,40 @@ _GET[width]   : 指定宽度,如 width=60
 _GET[height]  : 指定高度,如 height=20
 _GET[bgColor] : 指定背景色,如 bgColor = FFFFFF 白色背景
 --&gt;</font>
-&lt;input id=&quot;captcha&quot; type=&quot;text&quot; /&gt;
-&lt;input type=&quot;button&quot; value=&quot;验证&quot; onclick=&quot;captcha(this)&quot; /&gt;
+&lt;input&nbsp;id=&quot;captcha&quot;&nbsp;type=&quot;text&quot;&nbsp;/&gt;
+&lt;input&nbsp;type=&quot;button&quot;&nbsp;value=&quot;验证&quot;&nbsp;onclick=&quot;captcha(this)&quot;&nbsp;/&gt;
 &lt;script&gt;
-function captcha(thisObj)
+function&nbsp;captcha(thisObj)
 {
-    $.post(
-        window.ROOT_URL + &#039;/demo/ofControllers.php?a=captcha&#039;, 
-        {&#039;captcha&#039; : $(&#039;#captcha&#039;).val()}, 
-        function(data) {
-            $(thisObj).val(data ? &#039;成功&#039; : &#039;失败&#039;);
-        }
-    );
+&nbsp;&nbsp;&nbsp;&nbsp;$.post(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window.ROOT_URL&nbsp;+&nbsp;&#039;/demo/ofControllers.php?a=captcha&#039;,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&#039;captcha&#039;&nbsp;:&nbsp;$(&#039;#captcha&#039;).val()},&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function(data)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$(thisObj).val(data&nbsp;?&nbsp;&#039;成功&#039;&nbsp;:&nbsp;&#039;失败&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;);
 }
 &lt;/script&gt;</pre>
             /demo/ofControllers.php
             <pre>
 &lt;?php
-class demo_ofControllers extends L
+class&nbsp;demo_ofControllers&nbsp;extends&nbsp;L
 {
-    /**
-     * 描述:控制层测试
-     */
-    public function viewTest() {
-        $this-&gt;display();
-    }
-    /**
-     * 描述:验证码校验
-     */
-    function captcha() {
-        if($this-&gt;post(&#039;captcha&#039;))
-        {
-            echo $this-&gt;_com-&gt;captcha($this-&gt;post(&#039;captcha&#039;), &#039;user&#039;);    //user为img中的key
-        }
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述:控制层测试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;viewTest()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;display();
+&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述:验证码校验
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;captcha()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if($this-&gt;post(&#039;captcha&#039;))
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;$this-&gt;_com-&gt;captcha($this-&gt;post(&#039;captcha&#039;),&nbsp;&#039;user&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//user为img中的key
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </li>
     </ul>
@@ -96,31 +96,31 @@ class demo_ofControllers extends L
             /demo/ofControllers.php
             <pre>
 &lt;?php
-class demo_ofControllers extends L
+class&nbsp;demo_ofControllers&nbsp;extends&nbsp;L
 {
-    /**
-     * 描述:常用包textToHtml方法测试
-     */
-    function textToHtml() {
-        $textList = array(
-            &#039;y&#039; =&gt; array(
-                &#039;a&#039; =&gt; &#039;a&quot; 1&#039;,
-                &#039;b&#039; =&gt; array(
-                    &#039;c&#039; =&gt; &#039;c&quot; 1&#039;,
-                    &#039;d&quot;&#039; =&gt; &#039;d&quot; 1&#039;
-                )
-            )
-        );
-        $excludeArr = array(
-            &#039;b&#039; =&gt; array(
-                &#039;c&#039; =&gt; false    /*不为null或非空数组的值代表排除该项*/
-            )
-        );
-        if(true)
-        {
-            textToHtml($textList[&#039;y&#039;], $excludeArr);
-            print_r($textList);
-            <font color="red">/* 结果如下:Array
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述:常用包textToHtml方法测试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;textToHtml()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$textList&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;y&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;a&#039;&nbsp;=&gt;&nbsp;&#039;a&quot;&nbsp;1&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;b&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;c&#039;&nbsp;=&gt;&nbsp;&#039;c&quot;&nbsp;1&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;d&quot;&#039;&nbsp;=&gt;&nbsp;&#039;d&quot;&nbsp;1&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$excludeArr&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;b&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;c&#039;&nbsp;=&gt;&nbsp;false&nbsp;&nbsp;&nbsp;&nbsp;/*不为null或非空数组的值代表排除该项*/
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(true)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;textToHtml($textList[&#039;y&#039;],&nbsp;$excludeArr);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print_r($textList);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">/* 结果如下:Array
             (
                 [y] =&gt; Array
                     (
@@ -130,15 +130,13 @@ class demo_ofControllers extends L
                                 [c] =&gt; c&quot; 1
                                 [d&quot;] =&gt; d&amp;quot; 1
                             )
-            
                     )
-            
             )
             */</font>
-        } else {
-            textToHtml($textList[&#039;y&#039;], $excludeArr, <font color="blue">true</font>);
-            print_r($textList);
-            <font color="red">/* 结果如下:Array
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;textToHtml($textList[&#039;y&#039;],&nbsp;$excludeArr,&nbsp;<font color="blue">true</font>);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print_r($textList);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">/* 结果如下:Array
             (
                 [y] =&gt; Array
                     (
@@ -148,13 +146,11 @@ class demo_ofControllers extends L
                                 [c] =&gt; c&quot; 1
                                 [<font color="blue">d&amp;quot;</font>] =&gt; d&amp;quot; 1
                             )
-            
                     )
-            
             )
             */</font>
-        }
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </li>
     </ul>
@@ -177,11 +173,11 @@ class demo_ofControllers extends L
             </ul>
             <pre>
 &lt;?php
-$temp = &amp;cache(&#039;demo_ofControllers::cache&#039;, array(&#039;key&#039; =&gt; true), &#039;bb&#039;);
-//缓存字符串&#039;bb&#039;,此时$temp === &#039;bb&#039;
-echo cache(&#039;demo_ofControllers::cache&#039;, array(&#039;key&#039; =&gt; false)) === null;
+$temp&nbsp;=&nbsp;&amp;cache(&#039;demo_ofControllers::cache&#039;,&nbsp;array(&#039;key&#039;&nbsp;=&gt;&nbsp;true),&nbsp;&#039;bb&#039;);
+//缓存字符串&#039;bb&#039;,此时$temp&nbsp;===&nbsp;&#039;bb&#039;
+echo&nbsp;cache(&#039;demo_ofControllers::cache&#039;,&nbsp;array(&#039;key&#039;&nbsp;=&gt;&nbsp;false))&nbsp;===&nbsp;null;
 //输出true
-echo cache(&#039;demo_ofControllers::cache&#039;, array(&#039;key&#039; =&gt; 1 &lt; 2), &#039;bb&#039;);
+echo&nbsp;cache(&#039;demo_ofControllers::cache&#039;,&nbsp;array(&#039;key&#039;&nbsp;=&gt;&nbsp;1&nbsp;&lt;&nbsp;2),&nbsp;&#039;bb&#039;);
 //输出&#039;bb&#039;
 </pre>
         </li>
@@ -209,14 +205,14 @@ echo cache(&#039;demo_ofControllers::cache&#039;, array(&#039;key&#039; =&gt; 1 
             </ul>
             <pre>
 &lt;?php
-$sql = &#039;SELECT
-    `id`
+$sql&nbsp;=&nbsp;&#039;SELECT
+&nbsp;&nbsp;&nbsp;&nbsp;`id`
 FROM
-    `user`&#039;;
-    
-while( $status = &amp;eachSql($sql, $data) ) {
-    print_r($data);                           //[{&#039;id&#039; : user.id}, ...], 每组 50 条
-                                              //修改 $status = false; 会重置 LIMIT 值
+&nbsp;&nbsp;&nbsp;&nbsp;`user`&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;
+while(&nbsp;$status&nbsp;=&nbsp;&amp;eachSql($sql,&nbsp;$data)&nbsp;)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;print_r($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//[{&#039;id&#039;&nbsp;:&nbsp;user.id},&nbsp;...],&nbsp;每组&nbsp;50&nbsp;条
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//修改&nbsp;$status&nbsp;=&nbsp;false;&nbsp;会重置&nbsp;LIMIT&nbsp;值
 }
 ?&gt;</pre>
         </li>
@@ -233,12 +229,12 @@ while( $status = &amp;eachSql($sql, $data) ) {
                     <div class="arguement bottomBorder">$sort<span>array</span></div>
                     <pre class="block">
 排序规则参数
-type未空时, 按照sort键在data定位的值排序 {
-    定位属性值&#039;.&#039;为分层&#039;`&#039;为转义符 : <font color="red">去SORT_的array_multisort排序常量</font>, 默认&quot;ASC,REGULAR&quot;,
-    ...
+type未空时,&nbsp;按照sort键在data定位的值排序&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;定位属性值&#039;.&#039;为分层&#039;`&#039;为转义符&nbsp;:&nbsp;<font color="red">去SORT_的array_multisort排序常量</font>,&nbsp;默认&quot;ASC,REGULAR&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;...
 }
-type不为时, 按照data键对应sort键的值排序 {
-    data键名 : 被排序数据
+type不为时,&nbsp;按照data键对应sort键的值排序&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;data键名&nbsp;:&nbsp;被排序数据
 }</pre>
                 </li>
                 <li>
@@ -250,42 +246,42 @@ type不为时, 按照data键对应sort键的值排序 {
             </ul>
             <pre>
 &lt;?php
-$data[] = array(&#039;volume&#039; =&gt; array(&#039;abc&#039; =&gt; 4), &#039;volu.me1&#039; =&gt; 67, &#039;edition&#039; =&gt; 2 );
-$data[&#039;a&#039;] = array(&#039;volume&#039; =&gt; array(&#039;abc&#039; =&gt; 2), &#039;volu.me1&#039; =&gt; 85, &#039;edition&#039; =&gt; 86);
-$data[&#039;m&#039;] = array(&#039;volume&#039; =&gt; array(&#039;abc&#039; =&gt; 2), &#039;volu.me1&#039; =&gt; 67, &#039;edition&#039; =&gt; 0 );
-//arraySort($data, array(&#039;0&#039; =&gt; 1, &#039;a&#039; =&gt; 7, &#039;m&#039; =&gt; 5), &#039;asc,NUMERIC&#039;);    //第一种用法
-arraySort($data, array(&quot;volume.abc&quot; =&gt; &#039;ASC,REGULAR&#039;, &#039;edition&#039; =&gt; &#039;ASC&#039;));    //第二种用法
+$data[]&nbsp;=&nbsp;array(&#039;volume&#039;&nbsp;=&gt;&nbsp;array(&#039;abc&#039;&nbsp;=&gt;&nbsp;4),&nbsp;&#039;volu.me1&#039;&nbsp;=&gt;&nbsp;67,&nbsp;&#039;edition&#039;&nbsp;=&gt;&nbsp;2&nbsp;);
+$data[&#039;a&#039;]&nbsp;=&nbsp;array(&#039;volume&#039;&nbsp;=&gt;&nbsp;array(&#039;abc&#039;&nbsp;=&gt;&nbsp;2),&nbsp;&#039;volu.me1&#039;&nbsp;=&gt;&nbsp;85,&nbsp;&#039;edition&#039;&nbsp;=&gt;&nbsp;86);
+$data[&#039;m&#039;]&nbsp;=&nbsp;array(&#039;volume&#039;&nbsp;=&gt;&nbsp;array(&#039;abc&#039;&nbsp;=&gt;&nbsp;2),&nbsp;&#039;volu.me1&#039;&nbsp;=&gt;&nbsp;67,&nbsp;&#039;edition&#039;&nbsp;=&gt;&nbsp;0&nbsp;);
+//arraySort($data,&nbsp;array(&#039;0&#039;&nbsp;=&gt;&nbsp;1,&nbsp;&#039;a&#039;&nbsp;=&gt;&nbsp;7,&nbsp;&#039;m&#039;&nbsp;=&gt;&nbsp;5),&nbsp;&#039;asc,NUMERIC&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//第一种用法
+arraySort($data,&nbsp;array(&quot;volume.abc&quot;&nbsp;=&gt;&nbsp;&#039;ASC,REGULAR&#039;,&nbsp;&#039;edition&#039;&nbsp;=&gt;&nbsp;&#039;ASC&#039;));&nbsp;&nbsp;&nbsp;&nbsp;//第二种用法
 print_r($data);
 
 <font color="red">输出: </font>Array
 (
-    [m] =&gt; Array
-        (
-            [volume] =&gt; Array
-                (
-                    [abc] =&gt; 2
-                )
-            [volu.me1] =&gt; 67
-            [edition] =&gt; 0
-        )
-    [a] =&gt; Array
-        (
-            [volume] =&gt; Array
-                (
-                    [abc] =&gt; 2
-                )
-            [volu.me1] =&gt; 85
-            [edition] =&gt; 86
-        )
-    [0] =&gt; Array
-        (
-            [volume] =&gt; Array
-                (
-                    [abc] =&gt; 4
-                )
-            [volu.me1] =&gt; 67
-            [edition] =&gt; 2
-        )
+&nbsp;&nbsp;&nbsp;&nbsp;[m]&nbsp;=&gt;&nbsp;Array
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[volume]&nbsp;=&gt;&nbsp;Array
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[abc]&nbsp;=&gt;&nbsp;2
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[volu.me1]&nbsp;=&gt;&nbsp;67
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[edition]&nbsp;=&gt;&nbsp;0
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;[a]&nbsp;=&gt;&nbsp;Array
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[volume]&nbsp;=&gt;&nbsp;Array
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[abc]&nbsp;=&gt;&nbsp;2
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[volu.me1]&nbsp;=&gt;&nbsp;85
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[edition]&nbsp;=&gt;&nbsp;86
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;[0]&nbsp;=&gt;&nbsp;Array
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[volume]&nbsp;=&gt;&nbsp;Array
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[abc]&nbsp;=&gt;&nbsp;4
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[volu.me1]&nbsp;=&gt;&nbsp;67
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[edition]&nbsp;=&gt;&nbsp;2
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 )</pre>
         </li>
     </ul>

@@ -25,10 +25,10 @@
     </h2>
     <div class="block">
         <pre>
-&lt;ul class=&quot;nav nav-tabs&quot;&gt;<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/lxui_nav.png" class="right">
-  &lt;li role=&quot;presentation&quot; class=&quot;active&quot;&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
-  &lt;li role=&quot;presentation&quot;&gt;&lt;a href=&quot;#&quot;&gt;Profile&lt;/a&gt;&lt;/li&gt;
-  &lt;li role=&quot;presentation&quot;&gt;&lt;a href=&quot;#&quot;&gt;Messages&lt;/a&gt;&lt;/li&gt;
+&lt;ul&nbsp;class=&quot;nav&nbsp;nav-tabs&quot;&gt;<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/lxui_nav.png" class="right">
+&nbsp;&nbsp;&lt;li&nbsp;role=&quot;presentation&quot;&nbsp;class=&quot;active&quot;&gt;&lt;a&nbsp;href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+&nbsp;&nbsp;&lt;li&nbsp;role=&quot;presentation&quot;&gt;&lt;a&nbsp;href=&quot;#&quot;&gt;Profile&lt;/a&gt;&lt;/li&gt;
+&nbsp;&nbsp;&lt;li&nbsp;role=&quot;presentation&quot;&gt;&lt;a&nbsp;href=&quot;#&quot;&gt;Messages&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</pre>
     </div>
 </div>

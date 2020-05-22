@@ -18,33 +18,33 @@
                 指定加载的功能按钮,其中包括
                 <pre>
 [
-    &#039;bold&#039;,    //加粗
-    &#039;italic&#039;,    //倾斜
-    &#039;underline&#039;,    //下划线
-    &#039;left&#039;,    //左对齐
-    &#039;center&#039;,    //居中对齐
-    &#039;right&#039;,    //右对齐
-    &#039;justify&#039;,    //两端对齐
-    &#039;ol&#039;,    //编号列表
-    &#039;ul&#039;,    //项目列表
-    &#039;fontSize&#039;,    //字体大小
-    &#039;fontFamily&#039;,    //字体
-    &#039;fontFormat&#039;,    //字体格式
-    &#039;image&#039;,    //插入图片
-    &#039;link&#039;,    //连接和附件
-    &#039;unlink&#039;,    //取消连接或附件
-    &#039;forecolor&#039;,    //文本颜色
-    &#039;bgcolor&#039;,    //背景色
-    &#039;table&#039;,    //添加表格
-    &#039;subscript&#039;,    //下标
-    &#039;superscript&#039;,    //上标
-    &#039;strikethrough&#039;,    //删除线
-    &#039;removeformat&#039;,    //清除格式
-    &#039;hr&#039;,    //水平线
-    &#039;xhtml&#039;,    //源码编辑
-    &#039;AnswerSelect&#039;,    //答案标签
-    &#039;ImageArea&#039;,    //图片域
-    &#039;media&#039;    //插入媒体
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;bold&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//加粗
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;italic&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//倾斜
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;underline&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//下划线
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;left&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//左对齐
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;center&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//居中对齐
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;right&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//右对齐
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;justify&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//两端对齐
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;ol&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//编号列表
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;ul&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//项目列表
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;fontSize&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//字体大小
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;fontFamily&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//字体
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;fontFormat&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//字体格式
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;image&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//插入图片
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;link&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//连接和附件
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;unlink&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//取消连接或附件
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;forecolor&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//文本颜色
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;bgcolor&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//背景色
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;table&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//添加表格
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;subscript&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//下标
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;superscript&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//上标
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;strikethrough&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//删除线
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;removeformat&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//清除格式
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;hr&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//水平线
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;xhtml&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//源码编辑
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;AnswerSelect&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//答案标签
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;ImageArea&#039;,&nbsp;&nbsp;&nbsp;&nbsp;//图片域
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;media&#039;&nbsp;&nbsp;&nbsp;&nbsp;//插入媒体
 ]</pre>
             </li>
             <li>
@@ -79,18 +79,18 @@
                         </div>
                         oFileManager配置文件<br>
                         <pre>
-oFileManager:                                         //oFileManager配置文件
+oFileManager:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//oFileManager配置文件
 {
-    quickUploadDir:{                                  //各类型的文件快速上传路径
-        img         : &#039;/pictures/..quickUpload&#039;       //图片快速上传文件夹
-        ,media      : &#039;/media/..quickUpload&#039;          //媒体快速上传文件夹
-        ,attachment : &#039;/attachment/..quickUpload&#039;     //媒体快速上传文件夹
-    }
-    ,browseDir:{                                      //各类型文件预览文件夹
-        img         : &#039;/pictures&#039;                     //图片预览文件夹
-        ,media      : &#039;/media&#039;                        //媒体预览文件夹
-        ,attachment : &#039;/attachment&#039;                   //附件上传文件夹
-    }
+&nbsp;&nbsp;&nbsp;&nbsp;quickUploadDir:{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//各类型的文件快速上传路径
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;img&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/pictures/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//图片快速上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,media&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/media/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体快速上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,attachment&nbsp;:&nbsp;&#039;/attachment/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体快速上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;,browseDir:{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//各类型文件预览文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;img&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/pictures&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//图片预览文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,media&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/media&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体预览文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,attachment&nbsp;:&nbsp;&#039;/attachment&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//附件上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
                     </li>
                 </ul>
@@ -170,30 +170,30 @@ oFileManager:                                         //oFileManager配置文件
         演示示例
     </h2>
     <div class="block">
-        <pre><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/oEditor_demo.jpg" class="right"><br>&lt;textarea id=&quot;myArea1&quot; style=&quot;width:200px; height:100px; display:none;&quot;&gt;&lt;/textarea&gt;
+        <pre><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/oEditor_demo.jpg" class="right"><br>&lt;textarea&nbsp;id=&quot;myArea1&quot;&nbsp;style=&quot;width:200px;&nbsp;height:100px;&nbsp;display:none;&quot;&gt;&lt;/textarea&gt;
 &lt;script&gt;
 if(window.L.open(&#039;oEditor&#039;))
 {
-    var oEditorObj=new oEditor(
-        {
-            CustomConfig:
-            {
-                oFileManager:                                            //oFileManager配置文件
-                    {
-                        quickUploadDir:{                                  //各类型的文件快速上传路径
-                            img         : &#039;/pictures/..quickUpload&#039;       //图片快速上传文件夹
-                            ,media      : &#039;/media/..quickUpload&#039;          //媒体快速上传文件夹
-                            ,attachment : &#039;/attachment/..quickUpload&#039;     //媒体快速上传文件夹
-                        }
-                        ,browseDir:{                                      //各类型文件预览文件夹
-                            img         : &#039;/pictures&#039;                     //图片预览文件夹
-                            ,media      : &#039;/media&#039;                        //媒体预览文件夹
-                            ,attachment : &#039;/attachment&#039;                   //附件上传文件夹
-                        }
-                    }
-            }
-        }
-    ).panelInstance(&#039;myArea1&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;var&nbsp;oEditorObj=new&nbsp;oEditor(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CustomConfig:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oFileManager:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//oFileManager配置文件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;quickUploadDir:{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//各类型的文件快速上传路径
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;img&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/pictures/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//图片快速上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,media&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/media/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体快速上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,attachment&nbsp;:&nbsp;&#039;/attachment/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体快速上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,browseDir:{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//各类型文件预览文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;img&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/pictures&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//图片预览文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,media&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/media&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体预览文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,attachment&nbsp;:&nbsp;&#039;/attachment&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//附件上传文件夹
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;).panelInstance(&#039;myArea1&#039;);
 }
 &lt;/script&gt;</pre>
     </div>

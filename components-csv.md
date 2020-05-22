@@ -21,12 +21,12 @@
         <pre>
 &lt;?php
 /**
- * 可以用下面 addRow 例子为所有已操作好的数组一次性下载
- * <font color="red">也可以像这个例子一样不占用内存,直接下载</font>
- */
-of_base_com_csv::download(&#039;文件名&#039;);                //如果第一行未提供文件名, 那么使用默认文件名&quot;download.csv&quot;
-of_base_com_csv::download(array(&#039;1&#039;, &#039;3&#039;, 2));      //第一行数据 模拟循环
-of_base_com_csv::download(array(&#039;1&#039;, &#039;2&#039;, 3));      //第二行数据 <font color="red">非字符串的数字可以使用office的统计功能</font>
+&nbsp;*&nbsp;可以用下面&nbsp;addRow&nbsp;例子为所有已操作好的数组一次性下载
+&nbsp;*&nbsp;<font color="red">也可以像这个例子一样不占用内存,直接下载</font>
+&nbsp;*/
+of_base_com_csv::download(&#039;文件名&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//如果第一行未提供文件名,&nbsp;那么使用默认文件名&quot;download.csv&quot;
+of_base_com_csv::download(array(&#039;1&#039;,&nbsp;&#039;3&#039;,&nbsp;2));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//第一行数据&nbsp;模拟循环
+of_base_com_csv::download(array(&#039;1&#039;,&nbsp;&#039;2&#039;,&nbsp;3));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//第二行数据&nbsp;<font color="red">非字符串的数字可以使用office的统计功能</font>
 ?&gt;</pre>
         <span class="arguement"> addRow($val, $row = null, $col = false) <span>操作csv内部数组 $fileArr</span> </span>
         <div class="box">
@@ -45,16 +45,16 @@ of_base_com_csv::download(array(&#039;1&#039;, &#039;2&#039;, 3));      //第二
         </div>
         <pre>
 &lt;?php
-of_base_com_csv::addRow(array(1, 2));                           //尾行插入
-of_base_com_csv::addRow(array(3, 4, &quot;sd\nsa&quot;), false, null);    //尾列插入
+of_base_com_csv::addRow(array(1,&nbsp;2));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//尾行插入
+of_base_com_csv::addRow(array(3,&nbsp;4,&nbsp;&quot;sd\nsa&quot;),&nbsp;false,&nbsp;null);&nbsp;&nbsp;&nbsp;&nbsp;//尾列插入
 /**
- * 以上代码等同于
- * <font color="red">of_base_com_csv::$fileArr</font> = array(
- *     array(1,  2,  3),
- *     array(&quot;&quot;, &quot;&quot;, 4),
- *     array(&quot;&quot;, &quot;&quot;, &quot;sd\nsa&quot;)
- * );
- */
+&nbsp;*&nbsp;以上代码等同于
+&nbsp;*&nbsp;<font color="red">of_base_com_csv::$fileArr</font>&nbsp;=&nbsp;array(
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array(1,&nbsp;&nbsp;2,&nbsp;&nbsp;3),
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array(&quot;&quot;,&nbsp;&quot;&quot;,&nbsp;4),
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array(&quot;&quot;,&nbsp;&quot;&quot;,&nbsp;&quot;sd\nsa&quot;)
+&nbsp;*&nbsp;);
+&nbsp;*/
 of_base_com_csv::download(&#039;文件名&#039;);
 ?&gt;</pre>
         <span class="arguement"> &amp;toString($path = null, $charset = &#039;UTF-16LE&#039;) <span>整理csv数组成字符串</span> </span>
@@ -87,9 +87,9 @@ of_base_com_csv::download(&#039;文件名&#039;);
         </div>
         <pre>
 &lt;?php
-$path = ROOT_DIR . &#039;/test.csv&#039;;
-while( $data = &amp;of_base_com_csv::parse($path) ) {
-    print_r($data);                                      //打印一行数据
+$path&nbsp;=&nbsp;ROOT_DIR&nbsp;.&nbsp;&#039;/test.csv&#039;;
+while(&nbsp;$data&nbsp;=&nbsp;&amp;of_base_com_csv::parse($path)&nbsp;)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;print_r($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//打印一行数据
 }
 ?&gt;</pre>
     </div>
