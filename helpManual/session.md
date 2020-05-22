@@ -1,0 +1,37 @@
+﻿<div class="title">
+    <h1>框架会话</h1>
+</div>
+<div class="content">
+    <h2 class="bottomBorder arguement">使用会话</h2>
+    <div class="block">
+        <ol>
+            <li><font color="red">使用 $_SESSION 超全局变量正常操作会话数据</font></li>
+            <li>框架配置preloaded加入&quot;of_base_session_base&quot;启动</li>
+            <li>通过 _of.session 调整会话方式, 目前提供 files, mysql 和 kv 三种</li>
+            <li>可以在 of_dir . &#039;/accy/session&#039; 中编写新的会话方式</li>
+            <li>因 php 5.2 的 bug 问题, <font color="red">开启 session 改用 session_open()</font>, 其它版本可不用此方法</li>
+            <li><font color="red">对接文件要继承 of_base_session_base 并实现以下方法</font></li>
+        </ol>
+    </div>
+    <div class="block">
+        <h4 class="arguement">protected static function _open();<span>开启session</span></h4>
+        <h4 class="arguement">protected static function _close();<span>关闭连接源</span></h4>
+        <h4 class="arguement">protected static function _read(&amp;$sessionId, &amp;$data);<span>读取session,返回字符串</span></h4>
+        <h4 class="arguement">protected static function _write(&amp;$sessionId, &amp;$data, $maxLifeTime);<span>写入session, $maxLifeTime 最大生命周期</span></h4>
+        <h4 class="arguement">protected static function _destroy(&amp;$sessionId);<span>清除session</span></h4>
+        <h4 class="arguement">protected static function _gc($maxlifetime);<span>清理过期session</span></h4>
+    </div>
+    <div class="block">
+        <pre>
+/**
+ * 描述 : mysql方式存储session 时,要创建如下表结构 
+ * 注明 : CREATE TABLE `_of_base_session` (
+ *           `hash` char(50) NOT NULL DEFAULT &#039;&#039; COMMENT &#039;SESSIONID&#039;,
+ *           `data` mediumtext NOT NULL COMMENT &#039;存储数据&#039;,
+ *           `time` timestamp NOT NULL DEFAULT &#039;1971-01-01 00:00:00&#039; COMMENT &#039;时间戳&#039;,
+ *           PRIMARY KEY (`hash`),
+ *           KEY `根据时间查询过期会话` (`time`) USING BTREE
+ *       ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT=&#039;框架SESSION存储列表&#039;;
+ */</pre>
+    </div>
+</div>

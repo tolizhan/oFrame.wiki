@@ -1,0 +1,153 @@
+﻿<div class="title">
+    <h1>磁盘封装</h1>
+</div>
+<div class="content">
+    <h2 class="bottomBorder arguement">
+        of_base_com_disk::file($filePath, $data = false, $protected = false)
+        <span class="fontSize">从一个文件读取或写入数据</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">filePath<span>string</span></div>
+            文件路径,或已经加锁的数据流
+        </li>
+        <li>
+            <div class="arguement bottomBorder">data<span>string, array, boolean, null</span></div>
+            文件数据,false(默认)=读取数据,true=会用unserialize转化,null=返回文件链接源,字符串=写入数据,数组=会用serialize转化
+        </li>
+        <li>
+            <div class="arguement bottomBorder">protected<span>boolean, null</span></div>
+            数据流 : true=写入锁,false=读取锁,null=尾部写入锁;<br> 
+            写入时 : true=向写入的字符串前追加&quot;&lt;?php exit; ?&gt; &quot;15个字符,false=不追加,null=尾部写入<br> 
+            读取时 : true=文件已写入&quot;&lt;?php exit; ?&gt; &quot;保护, false=文件没写入保护示
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+of_base_com_disk::file(ROOT_DIR . &#039;/test.txt&#039;, array(&#039;12&#039;));             //向根目录的test.txt文件中写入一个数组
+of_base_com_disk::file(ROOT_DIR . &#039;/test.txt&#039;, true);                    //读取后返回写入的数组
+$fp = of_base_com_disk::file(ROOT_DIR . &#039;/test.txt&#039;, null, null);        //读取独享锁连接
+of_base_com_disk::file($fp, true);                                       //独享锁读取文本</pre>
+    </div>
+    <h2 class="bottomBorder arguement">
+        of_base_com_disk::lock($name, $lock = LOCK_EX)
+        <span class="fontSize">为并发流程创建独占通道</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">name<span>string</span></div>
+            锁通道标识
+        </li>
+        <li>
+            <div class="arguement bottomBorder">lock<span>int</span></div>
+            文件加锁方式 LOCK_EX, LOCK_SH, LOCK_UN, LOCK_NB
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+/**
+ * 成功返回true, 失败返回false
+ * 使用类似 LOCK_EX | LOCK_NB 方式尝试加锁
+ */
+of_base_com_disk::lock(&#039;demo&#039;, LOCK_EX);    //打开demo标识独享锁
+of_base_com_disk::lock(&#039;demo&#039;, LOCK_UN);    //关闭demo标识独享锁</pre>
+    </div>
+    <h2 class="bottomBorder arguement">
+        of_base_com_disk::each(&amp;$dir, &amp;$data, $single = true)
+        <span class="fontSize">遍历目录结构</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">dir<span>string</span></div>
+            指定遍历的目录
+        </li>
+        <li>
+            <div class="arguement bottomBorder">data<span>array, boolean</span></div>
+            接收的数据,false=结束遍历, 数组={<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;磁盘路 : false=文件,true=目录,<font color="red">如果遍历data时将目录其改成false,那么将不会继续遍历</font><br>
+            }
+        </li>
+        <li>
+            <div class="arguement bottomBorder">single<span>boolean</span></div>
+            单层遍历,true(默认)=每次返回一个文件夹数据,false=一次返回深层数据,null=非遍历方式读取子目录
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+$path = ROOT_DIR . &#039;/test&#039;;                                 //测试目录
+while (of_base_com_disk::each($path, $data)) {              //遍历结束返回false
+    foreach(data as $dir =&gt; &amp;$isDir) {
+        if ($isDir) {                                       //是目录
+            $baseName = basename($dir);                     //获取文件夹名
+            if ($baseName[0] === &#039;a&#039;) {                     //以&quot;a&quot;开头的文件夹
+                $isDir = false;                             //<font color="red">设置false不继续遍历</font>
+            }
+        }
+    }
+    print_r(of_base_com_disk::each($path, $data, null));    //<font color="red">永远返回 $path 子目录, 不影响遍历</font>
+}</pre>
+    </div>
+    <h2 class="bottomBorder arguement">
+        of_base_com_disk::temp($isFile = true)
+        <span class="fontSize">获取临时路径</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">isFile<span>bool</span></div>
+            是否生成临时文件,true(默认)=返回临时文件路径,false=返回临时文件夹路径
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+of_base_com_disk::temp(false);    //大概返回 C:/windows/temp
+of_base_com_disk::temp(true);     //大概返回 C:/windows/temp/随机数的文件名</pre>
+    </div>
+    <h2 class="bottomBorder arguement">
+        of_base_com_disk::delete($path, $clear = false)
+        <span class="fontSize">删除指定文件或文件夹</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">path<span>string</span></div>
+            指定删除路径
+        </li>
+        <li>
+            <div class="arguement bottomBorder">clear<span>bool</span></div>
+            清除父层空文件夹, 默认=false
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+of_base_com_disk::delete(ROOT_DIR . &#039;/test/demo&#039;, true);    //删除文件夹后检测如果/test为空,那么/test也删除,再依次检测上一层是否为空</pre>
+    </div>
+    <h2 class="bottomBorder arguement">
+        of_base_com_disk::copy($source, $dest, &amp;$exclude = array())
+        <span class="fontSize">复制指定文件或文件夹</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">source<span>string</span></div>
+            指定源路径
+        </li>
+        <li>
+            <div class="arguement bottomBorder">dest<span>string</span></div>
+            指定目标路径
+        </li>
+        <li>
+            <div class="arguement bottomBorder">exclude<span>array</span></div>
+            排除路径
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+of_base_com_disk::delete(ROOT_DIR . &#039;/test&#039;, ROOT_DIR . &#039;/toTest&#039;, array(
+    ROOT_DIR . &#039;/test/demo&#039; =&gt; true                                                  //demo文件夹不拷贝
+));</pre>
+    </div>
+</div>
