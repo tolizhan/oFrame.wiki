@@ -45,7 +45,7 @@
     </div>
     <h2 class="bottomBorder arguement">
         入口文件
-        <span class="fontSize">/index.php 详细查看<a href="introduction.md">入门演示</a>和<a href="demo.md">综合演示</a></span>
+        <span class="fontSize">/index.php 详细查看<a href="introduction">入门演示</a>和<a href="demo">综合演示</a></span>
     </h2>
     <div class="block">
         <h4 class="arguement">框架入口 OF_DIR/of.php</h4>
@@ -70,7 +70,7 @@ require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
 //调度代码
 if (isset($_GET[&#039;c&#039;])) {
     //类名, 动作, 安全校验<font color="red">(调用的类文件返回值必须与此值相同才可通过, null=不验证, false=不通过)</font>
-    $result = <a href="../helpManual/controller.md">of::dispatch</a>($_GET[&#039;c&#039;], isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;,  true);
+    $result = <a href="../helpManual/controller">of::dispatch</a>($_GET[&#039;c&#039;], isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;,  true);
     //返回数组转成json
     if (is_array($result)) echo json_encode($result);
 }</pre>
@@ -168,10 +168,10 @@ return array(
 require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
 
 //使用default连接池 打印结果集 array(array(&#039;a&#039; =&gt; &#039;1&#039;));
-print_r(<a href="Lphp.md#sql">L::sql</a>(&#039;SELECT 1 a&#039;));
+print_r(<a href="Lphp#sql">L::sql</a>(&#039;SELECT 1 a&#039;));
 
 //使用test连接池 打印结果集 array(array(&#039;b&#039; =&gt; &#039;2&#039;));
-print_r(<a href="Lphp.md#sql">L::sql</a>(&#039;SELECT 2 b&#039;, &#039;test&#039;));
+print_r(<a href="Lphp#sql">L::sql</a>(&#039;SELECT 2 b&#039;, &#039;test&#039;));
 </pre>
     </div>
 </div>

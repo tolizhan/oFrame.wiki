@@ -9,8 +9,8 @@
         <ol>
             <li>由<font color="red">框架配置</font>(config.php)作为<font color="red">全局配置</font>(config.php中config指的路径)下&quot;_of&quot;属性形成完整配置</li>
             <li>修改全局配置的&quot;_of&quot;属性会覆盖框架配置</li>
-            <li>静态路径形式都从网站根目录开始 <a href="preface.md#note">规范注意第1条</a></li>
-            <li>动态路径第一次使用时回调生成 <a href="preface.md#note">规范注意第5条</a></li>
+            <li>静态路径形式都从网站根目录开始 <a href="preface#note">规范注意第1条</a></li>
+            <li>动态路径第一次使用时回调生成 <a href="preface#note">规范注意第5条</a></li>
         </ol>
     </div>
     <h2 class="bottomBorder">
@@ -53,7 +53,7 @@ echo of::config(&#039;_of.data&#039;, null, 1);    //打印磁盘可写路径
         预先加载
     </h2>
     <div class="block">
-        在一些情况下, 我们需要在系统正式运行前加载必要功能, 如错误日志, 访问监控等, 这时我们可以在框架配置下的 <font color="red">&quot;preloaded&quot;</font> 中设置对应的伪类(仅加载类对应的路径不会实例化), 例如: 下面使用 <a href="../FAQ/composer.md">&quot;composer&quot;(依赖管理工具)</a> 的设置方法
+        在一些情况下, 我们需要在系统正式运行前加载必要功能, 如错误日志, 访问监控等, 这时我们可以在框架配置下的 <font color="red">&quot;preloaded&quot;</font> 中设置对应的伪类(仅加载类对应的路径不会实例化), 例如: 下面使用 <a href="../FAQ/composer">&quot;composer&quot;(依赖管理工具)</a> 的设置方法
         <pre>
 &lt;?php
 <font color="red">//修改框架配置文件中的 preloaded 项</font>

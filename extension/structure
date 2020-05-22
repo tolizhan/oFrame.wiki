@@ -20,7 +20,7 @@
         <li>扩展类 : 由类文件生成的对象叫扩展类</li>
         <li>完整类名 : 类文件会被解析成一个完整的类,其类名以<font color="red">程序</font>根目录开始,&#039;_&#039;为分隔符所组成的字符串,如 : data_extensions_main_demo</li>
         <li>相对类名 : 类文件会被解析成一个完整的类,其类名以<font color="red">扩展</font>根目录开始,&#039;_&#039;为分隔符所组成的字符串,如 : main_demo</li>
-        <li>钩子 : 类似于js的事件功能,在固定位置动态运行指定代码的功能,分为公有,私有及内部<a href="function.md#hook">钩子</a></li>
+        <li>钩子 : 类似于js的事件功能,在固定位置动态运行指定代码的功能,分为公有,私有及内部<a href="function#hook">钩子</a></li>
     </ul>
     <h2 class="bottomBorder">
         扩展目录结构

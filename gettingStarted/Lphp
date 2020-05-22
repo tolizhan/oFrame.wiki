@@ -5,7 +5,7 @@
     <h2 class="bottomBorder"> L类作用 </h2>
     <div class="block">
         作为框架的辅助类, 起到类似快捷方式的作用, 可以在预加载中调用 
-        <a href="../helpManual/controller.md#link">of::link</a> 
+        <a href="../helpManual/controller#link">of::link</a> 
         添加方法
         <br>
         <font color="red">框架配置preloaded加入&quot;of_base_link_setup&quot;来集成一些常用方法, 如下:</font>
@@ -17,7 +17,7 @@
                 work($code, $info = &#039;&#039;, $data = array()) 
                 <span>
                     工作流 of::work 映射方法 
-                    <a href="../helpManual/controller.md#work">详细</a>
+                    <a href="../helpManual/controller#work">详细</a>
                 </span>
             </span>
             <div class="box">
@@ -47,11 +47,11 @@
         </li>
         <pre>
 &lt;?php
-//如 <a href="demo.md#login">模块层 $this-&gt;display();</a>, 实际上调用的就是
+//如 <a href="demo#login">模块层 $this-&gt;display();</a>, 实际上调用的就是
 L::display(&#039;viewTest&#039;, self::path() . &#039;/tpl/demo/ofControllers&#039;);
 ?&gt;</pre>
         <li id="sql">
-            <span class="arguement"> &amp;sql($sql, $key = &#039;default&#039;) <span>获取数据连接或执行sql <a href="../helpManual/dbLink.md#sql">详细</a></span> </span>
+            <span class="arguement"> &amp;sql($sql, $key = &#039;default&#039;) <span>获取数据连接或执行sql <a href="../helpManual/dbLink#sql">详细</a></span> </span>
             <div class="box">
                 <div class="arguement bottomBorder">sql<span>string, null, true, false</span></div>
                 <div class="block">
@@ -200,7 +200,7 @@ echo &#039;bb缓存池的完整内容: &#039;, L::buffer(null, &#039;bb&#039;); 
                     验证的规则 <pre class="block">{
     调度的方法名 : {
         $GLOBALS 中的get post等键名 : {
-            符合 <a href="../components/data.md#rule">of_base_com_data::rule</a> 规则
+            符合 <a href="../components/data#rule">of_base_com_data::rule</a> 规则
         }
     }
 }</pre>
@@ -238,10 +238,10 @@ L::rule($rule);</pre>
  * $obj = new of_base_com_str;
  * $obj-&gt;strsub(&#039;我a是m&#039;, 2) === &#039;是m&#039;;
  */
-$this-&gt;_str-&gt;strsub(&#039;我a是m&#039;, 2) === &#039;是m&#039;;        //按字符截取UTF8字符串,<a href="../components/common.md">详细参看 &quot;组件使用&quot; 章节</a>
+$this-&gt;_str-&gt;strsub(&#039;我a是m&#039;, 2) === &#039;是m&#039;;        //按字符截取UTF8字符串,<a href="../components/common">详细参看 &quot;组件使用&quot; 章节</a>
 ?&gt;</pre>
     </div>
-    <h2 class="bottomBorder arguement">插件调用<span class="fontSize">通过 <a href="../integrated/phpAddin.md">L::open 打开</a> &quot;/addin/config.php&quot; 加载对应插件</span></h2>
+    <h2 class="bottomBorder arguement">插件调用<span class="fontSize">通过 <a href="../integrated/phpAddin">L::open 打开</a> &quot;/addin/config.php&quot; 加载对应插件</span></h2>
     <ul class="block">
         <li> 
             <pre>
@@ -274,19 +274,19 @@ switch( $name ) {
         <li>
             <span class="arguement">
                 fireHook($type, $params = null)
-                <span>触发公有钩子 <a href="../extension/structure.md">参看扩展开发</a></span>
+                <span>触发公有钩子 <a href="../extension/structure">参看扩展开发</a></span>
             </span>
         </li>
         <li>
             <span class="arguement">
                 &amp;getText($string, $params = null) 
-                <span>获取翻译文本, <a href="language.md#phpGetText">参看多语言包</a></span>
+                <span>获取翻译文本, <a href="language#phpGetText">参看多语言包</a></span>
             </span>
         </li>
         <li>
             <span class="arguement">
                 &amp;getHtmlTpl($params)
-                <span>获取html模板的编译文件路径 <a href="../helpManual/htmlTpl.md">参看模板引擎</a></span>
+                <span>获取html模板的编译文件路径 <a href="../helpManual/htmlTpl">参看模板引擎</a></span>
             </span>
         </li>
     </ul>

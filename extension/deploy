@@ -62,12 +62,12 @@ function main(&amp;$params) {
 function test(&amp;$params) {
     //打印绑定参数
     print_r($params);
-    //打印常量演示 <a href="function.md">更多方法</a>
+    //打印常量演示 <a href="function">更多方法</a>
     print_r($this-&gt;_getConst());
 }</pre>
     </div>
     <h2 class="bottomBorder">
-        <a href="function.md#hook">使用钩子</a>
+        <a href="function#hook">使用钩子</a>
     </h2>
     <div class="block">
         <span class="arguement">公有钩子</span>

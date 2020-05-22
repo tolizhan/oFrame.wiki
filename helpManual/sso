@@ -4,7 +4,7 @@
 <div class="content">
     <h2 class="bottomBorder arguement">权限管理</h2>
     <div class="block">
-        大部分系统都需要登录及权限管理功能 <a href="../gettingStarted/demo.md#index">综合演示中有使用示例</a><br>
+        大部分系统都需要登录及权限管理功能 <a href="../gettingStarted/demo#index">综合演示中有使用示例</a><br>
         该单点登录便是集成这两大功能并且实现统一登录登出状态的同步<br>
         这个模块可以独立部署, 也可通过扩展对接LDAP, 实现帐号全局管理<br>
         <img src="../resource/img/helpManual/sso.png" style="width: 100%;">

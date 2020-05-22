@@ -45,7 +45,7 @@
     </h2>
     <ul class="block">
         <li>
-            <h4 class="arguement">返回动态扩展独享页面地址,使用前要在<a href="./deploy.md">配置文件</a>matches下填写对应的匹配扩展页面</h4>
+            <h4 class="arguement">返回动态扩展独享页面地址,使用前要在<a href="./deploy">配置文件</a>matches下填写对应的匹配扩展页面</h4>
             <ul class="box">
                 <li>
                     <div class="arguement bottomBorder">$a<span>指定匹配a参数</span></div>
@@ -69,7 +69,7 @@ echo $this-&gt;_getExUrl(&#039;sd&#039;);</pre>
             <ul class="box">
                 <li>
                     <div class="arguement bottomBorder">$className<span>相对类名</span></div>
-                    指定要调用类文件的<a href="structure.md">相对类名</a>
+                    指定要调用类文件的<a href="structure">相对类名</a>
                 </li>
                 <li>
                     <div class="arguement bottomBorder">$isNew<span>是否创建对象</span></div>
@@ -201,7 +201,7 @@ $this-&gt;_addHook(&#039;_s&#039;, array($this, &#039;callbackPrivateHookTest&#0
                 <li>
                     <div class="arguement bottomBorder">$params<span>传递参数</span></div>
                     由触发方法的第一个参数接收,默认为null<br>
-                    <font color="red">::halt</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {&#039;parse&#039; : 接受一个参数的方法(str=返回响应的字符串,obj=将响应字符串解析并返回<a href="../components/hParse.md">hParse</a>对象)}<br>
+                    <font color="red">::halt</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {&#039;parse&#039; : 接受一个参数的方法(str=返回响应的字符串,obj=将响应字符串解析并返回<a href="../components/hParse">hParse</a>对象)}<br>
                     <font color="red">::sqlBefore</font> &nbsp;&nbsp;&nbsp; {&#039;sql&#039; : &amp;执行的sql语句, &#039;key&#039; : 连接池}<br>
                     <font color="red">::sqlAfter</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {&#039;sql&#039; : &amp;执行的sql语句, &#039;result&#039; : &amp;返回的结果集, &#039;key&#039; : 连接池}<br>
                     <font color="red">::view</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {&#039;tplDir&#039; : &amp;加载的模板路径, &#039;viewObj&#039; : 传递到模板路径中的参数对象}

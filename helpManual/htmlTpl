@@ -22,7 +22,7 @@
         <ol>
             <li>框架配置preloaded加入&quot;of_base_htmlTpl_engine&quot;启动</li>
             <li>模板的路径是 of_view::path() . &#039;/html&#039;, <font color="red">通过of_view::display(&#039;/html/xx.html&#039;) 或 include L::getHtmlTpl(&#039;/html/yy.html&#039;)引用模板</font></li>
-            <li>针对的模板是本地浏览无误的静态页 <a href="../gettingStarted/demo.md#error">综合演示中有使用示例</a></li>
+            <li>针对的模板是本地浏览无误的静态页 <a href="../gettingStarted/demo#error">综合演示中有使用示例</a></li>
             <li>通过框架配置htmlTpl修改语法标识符, 建议保持默认</li>
             <li>通过 框架路径/?c=of_base_htmlTpl_tool 一键清除模版缓存, 生产模式下很有用</li>
         </ol>

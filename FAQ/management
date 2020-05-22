@@ -11,37 +11,37 @@
                 框架路径/index.php
             </li>
             <li>
-                <a href="../components/timer.md" target="_blank">计划任务</a>: 
+                <a href="../components/timer" target="_blank">计划任务</a>: 
                 用于激活及查看框架计划任务
                 框架路径/?c=of_base_com_timer
             </li>
             <li>
-                <a href="../components/mq.md" target="_blank">消息队列</a>: 
+                <a href="../components/mq" target="_blank">消息队列</a>: 
                 用于激活及查看框架消息队列
                 框架路径/?c=of_base_com_mq
             </li>
             <li>
-                <a href="../helpManual/error.md" target="_blank">错误日志</a>: 
+                <a href="../helpManual/error" target="_blank">错误日志</a>: 
                 用于查看系统过往运行中产生的错误
                 框架路径/?c=of_base_error_tool
             </li>
             <li>
-                <a href="../helpManual/htmlTpl.md" target="_blank">清除模版</a>: 
+                <a href="../helpManual/htmlTpl" target="_blank">清除模版</a>: 
                 用于清除模版编译缓存文件
                 框架路径/?c=of_base_htmlTpl_tool
             </li>
             <li>
-                <a href="../extension/structure.md" target="_blank">扩展管理</a>: 
+                <a href="../extension/structure" target="_blank">扩展管理</a>: 
                 用于打包,安装,卸载,维护扩展应用
                 框架路径/?c=of_base_extension_tool
             </li>
             <li>
-                <a href="../gettingStarted/language.md" target="_blank">多语言包</a>: 
+                <a href="../gettingStarted/language" target="_blank">多语言包</a>: 
                 用于创建,整理,翻译,备份语言包
                 框架路径/?c=of_base_language_tool
             </li>
             <li>
-                <a href="../helpManual/sso.md" target="_blank">单点登录</a>: 
+                <a href="../helpManual/sso" target="_blank">单点登录</a>: 
                 用于管理用户及系统之间的权限关系
                 框架路径/?c=of_base_sso_main
             </li>

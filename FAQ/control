@@ -15,7 +15,7 @@
         </ol>
         <h4 class="arguement">控制层返回true并不是必须的</h4>
         <ol>
-            <li>控制层的返回值与 <a href="../helpManual/controller.md">of::dispatch()</a> 第三个参数相同时才可访问</li>
+            <li>控制层的返回值与 <a href="../helpManual/controller">of::dispatch()</a> 第三个参数相同时才可访问</li>
             <li>但第三个参数为 null 时除外, 它会允许访问任何类</li>
             <li>我们可以自定义规则, 比如当是控制层时, 为null, 否则设置 false 来达到目的</li>
             <li>当控制层返回 false 时, 不管如何都是禁止访问的</li>
@@ -36,7 +36,7 @@ if (isset($_GET[&#039;c&#039;])) {
     //初始化 action 参数
     empty($_GET[&#039;a&#039;]) &amp;&amp; $_GET[&#039;a&#039;] = &#039;index&#039;;
     //直接调用 ctrl_test 实例中的 index 方法, <font color="red">只允许访问 ctrl_ 层, 所以不需要安全校验 null</font>
-    $result = <a href="../helpManual/controller.md">of::dispatch</a>($_GET[&#039;c&#039;], $_GET[&#039;a&#039;], <font color="red">strncmp(&#039;ctrl_&#039;, $_GET[&#039;c&#039;], 5) ? false : null</font>);
+    $result = <a href="../helpManual/controller">of::dispatch</a>($_GET[&#039;c&#039;], $_GET[&#039;a&#039;], <font color="red">strncmp(&#039;ctrl_&#039;, $_GET[&#039;c&#039;], 5) ? false : null</font>);
     //返回数组转成json
     if (is_array($result)) echo json_encode($result);
 }

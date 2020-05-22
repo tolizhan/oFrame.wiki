@@ -7,9 +7,9 @@
     </h2>
     <div class="block">
         <ol>
-            <li>按<a href="deploy.md">正式部署</a>完成操作后, 根目录仅有include, index.php 和 license.txt</li>
+            <li>按<a href="deploy">正式部署</a>完成操作后, 根目录仅有include, index.php 和 license.txt</li>
             <li>在index.php同级分别创建 model view ctrl 文件夹, 形成一个MVC架构模式</li>
-            <li>当然也可以使用<a href="../FAQ/architect.md">其它模式</a></li>
+            <li>当然也可以使用<a href="../FAQ/architect">其它模式</a></li>
         </ol>
     </div>
     <h2 class="bottomBorder arguement">
@@ -26,9 +26,9 @@
 //框架唯一入口
 require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
 
-//调用<a href="../components/str.md">文本封装</a>生成唯一值
+//调用<a href="../components/str">文本封装</a>生成唯一值
 echo of_base_com_str::uniqid(), &quot;&lt;br&gt;\n&quot;;
-//调用<a href="Lphp.md">快捷方法</a>查询SQL语句
+//调用<a href="Lphp">快捷方法</a>查询SQL语句
 print_r(L::sql(&#039;SELECT 1&#039;));</pre>
         <h4 class="arguement">运行 /test.php 结果如下</h4>
         <pre class="nocode">
@@ -44,7 +44,7 @@ Array ( [0] =&gt; Array ( [1] =&gt; 1 ) )</pre>
         <pre>
 &lt;?php
 /**
- * 模型层, 类的命名方式 <a href="preface.md#note">规范注意第4条</a>
+ * 模型层, 类的命名方式 <a href="preface#note">规范注意第4条</a>
  */
 class model_test {
     /**
@@ -72,9 +72,9 @@ class ctrl_test extends <font color="red">L</font> {                            
      * 描述 : 使用视图层
      */
     public function view() {                                //通过<font color="red">index.php?c=ctrl_test&amp;a=view</font>访问
-        $this-&gt;view-&gt;argA = model_test::argv();             //向视图层传递数据,没继承L,可以操作 <a href="../helpManual/views.md">of_view::inst()</a> 返回的对象
+        $this-&gt;view-&gt;argA = model_test::argv();             //向视图层传递数据,没继承L,可以操作 <a href="../helpManual/views">of_view::inst()</a> 返回的对象
         $this-&gt;view-&gt;argB = of_base_com_str::uniqid();      //生成唯一值
-        $this-&gt;view-&gt;argC = &#039;&lt;input&gt;&#039;;                      //<font color="red">属性不带下划线的<a href="../helpManual/xssFilter.md">会被编码</a></font>
+        $this-&gt;view-&gt;argC = &#039;&lt;input&gt;&#039;;                      //<font color="red">属性不带下划线的<a href="../helpManual/xssFilter">会被编码</a></font>
         $this-&gt;view-&gt;_argD = &#039;&lt;input&gt;&#039;;                     //<font color="red">属性带下划线的不会被编码</font>
         <font color="red">$this-&gt;display(&#039;/test.html&#039;);</font>                       //加载视图模板,映射的方法是 of_view::display(模板路径)
     }
@@ -86,7 +86,7 @@ class ctrl_test extends <font color="red">L</font> {                            
 &lt;html&gt;
 &lt;head&gt;
     &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;title&gt;使用<a href="../helpManual/htmlTpl.md">模板引擎</a>作为试图&lt;/title&gt;
+    &lt;title&gt;使用<a href="../helpManual/htmlTpl">模板引擎</a>作为试图&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
     &lt;input _value=&quot;$this-&gt;argA&quot; value=&quot;编译前&quot;&gt;
@@ -172,7 +172,7 @@ return true;</pre>
 &lt;html&gt;
 &lt;head&gt;
     &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;title&gt;使用<a href="../helpManual/htmlTpl.md">模板引擎</a>作为试图&lt;/title&gt;
+    &lt;title&gt;使用<a href="../helpManual/htmlTpl">模板引擎</a>作为试图&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
     &lt;input _value=&quot;$this-&gt;argA&quot; value=&quot;编译前&quot;&gt;

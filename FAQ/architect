@@ -16,12 +16,12 @@
         <h4 class="arguement">通过修改寻类方式深入定制</h4>
         <ol>
             <li>大部分情况, 我们并不需要通过这种方式来改变框架默认的寻类方式, 当然都有例外</li>
-            <li>通过 <a href="../helpManual/controller.md#event">of::event</a>(&#039;of::loadClass&#039;, {}) 接收加载的新类</li>
-            <li>通过 <a href="../helpManual/controller.md#link">of::link</a> 注册到 L 类中一些方法</li>
+            <li>通过 <a href="../helpManual/controller#event">of::event</a>(&#039;of::loadClass&#039;, {}) 接收加载的新类</li>
+            <li>通过 <a href="../helpManual/controller#link">of::link</a> 注册到 L 类中一些方法</li>
             <li>
                 也可通过
-                <a href="../helpManual/controller.md#event">of::event</a>(&#039;of::dispatch&#039;, {}) 与 
-                <a href="../gettingStarted/config.md#preloaded">设置框架配置预加载</a> 配合封装架构模式
+                <a href="../helpManual/controller#event">of::event</a>(&#039;of::dispatch&#039;, {}) 与 
+                <a href="../gettingStarted/config#preloaded">设置框架配置预加载</a> 配合封装架构模式
             </li>
         </ol>
     </div>
@@ -71,7 +71,7 @@ require dirname(__FILE__) . &#039;/include/of/of.php&#039;;
 //调度代码, <font color="red">这里的&quot;c&quot;参数假设是 &quot;demo_test&quot;, &quot;a&quot;参数为 &quot;index&quot;</font>
 if (isset($_GET[&#039;c&#039;])) {
     //直接调用 ctrl_demo_test 实例中的 index 方法, <font color="red">直接访问 ctrl_ 层, 所以不需要安全校验 null</font>
-    $result = <a href="../helpManual/controller.md">of::dispatch</a>(<font color="red">&#039;ctrl_&#039;</font> . $_GET[&#039;c&#039;], isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;,  null);
+    $result = <a href="../helpManual/controller">of::dispatch</a>(<font color="red">&#039;ctrl_&#039;</font> . $_GET[&#039;c&#039;], isset($_GET[&#039;a&#039;]) ? $_GET[&#039;a&#039;] : &#039;index&#039;,  null);
     //返回数组转成json
     if (is_array($result)) echo json_encode($result);
 }

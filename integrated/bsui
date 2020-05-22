@@ -14,7 +14,7 @@
         </li>
         <li>
             通过框架配置
-            <a href="../gettingStarted/config.md#preloaded">预先加载</a>
+            <a href="../gettingStarted/config#preloaded">预先加载</a>
             配置 of_addin_bsui_setup 启用 UI 框架
         </li>
         <li>启用后, 所有视图层自动加载 bootstrap 样式</li>

@@ -17,7 +17,7 @@
     </h2>
     <ul class="block">
         <li>可以将任何一个拥有独立功能的工具集成进来</li>
-        <li><a href="../gettingStarted/config.md#preloaded">但符合 Composer 规范的建议直接通过 composer 方式集成</a></li>
+        <li><a href="../gettingStarted/config#preloaded">但符合 Composer 规范的建议直接通过 composer 方式集成</a></li>
         <li>除框架自身集成的插件还可以自定义进行集成</li>
         <li>通过框架配置 _of.link.addin.pConfig 可集成php方式调用的插件, 默认 OF_DIR . &#039;/addin/config.php&#039;</li>
         <li>通过框架配置 _of.link.addin.jConfig 可集成js方式调用的插件, 默认 OF_URL . &#039;/addin/config.js&#039;</li>

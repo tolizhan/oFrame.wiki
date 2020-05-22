@@ -180,7 +180,7 @@ L.json(&#039;{&quot;a&quot; : 2}&#039;);    // {&quot;a&quot; : 2}</pre>
                             指定绑定事件的类型,默认点击事件,<font color="red">obj属性不指定无效</font> </div>
                         <div class="arguement bottomBorder">params<span>object</span></div>
                         <div class="block"> <b>默认 : </b>undefined<br>
-                            像该控件传递的参数,<a href="../integrated/wDate.md">详细</a> </div>
+                            像该控件传递的参数,<a href="../integrated/wDate">详细</a> </div>
                     </div>
                 </li>
                 <li>
@@ -189,12 +189,12 @@ L.json(&#039;{&quot;a&quot; : 2}&#039;);    // {&quot;a&quot; : 2}</pre>
                     <div class="box">
                         <div class="arguement bottomBorder">expand<span>array</span></div>
                         <div class="block"> <b>默认 : </b>undefined<br>
-                            可包含excheck(选择框)与exedit(编辑支持),<a href="../integrated/zTree.md">详细</a></div>
+                            可包含excheck(选择框)与exedit(编辑支持),<a href="../integrated/zTree">详细</a></div>
                     </div>
                 </li>
                 <li>
                     <div class="arguement bottomBorder">oDialogDiv<span>加载弹出层</span></div>
-                    oDialogDiv是oFileManager的一部分,<a href="../integrated/oDialogDiv.md">详细</a>
+                    oDialogDiv是oFileManager的一部分,<a href="../integrated/oDialogDiv">详细</a>
                     <pre>
 <img src="../resource/img/gettingStarted/L.js_oDialogDiv.jpg" class="right">&lt;script&gt;
 window.L.openCom(&#039;oDialogDiv&#039;)(
@@ -210,7 +210,7 @@ window.L.openCom(&#039;oDialogDiv&#039;)(
                 </li>
                 <li>
                     <div class="arguement bottomBorder">oFM<span>加载文件管理系统</span></div>
-                    oFM全称oFileManager,一个文件管理系统,同时继承了oDialogDiv,ofPlayer,oEditor及Uploadify<a href="../integrated/oFileManager.md#LoFM">详细</a>
+                    oFM全称oFileManager,一个文件管理系统,同时继承了oDialogDiv,ofPlayer,oEditor及Uploadify<a href="../integrated/oFileManager#LoFM">详细</a>
                     <pre>
 &lt;script&gt;
 window.L.openCom(&#039;oFM&#039;)(
@@ -226,7 +226,7 @@ window.L.openCom(&#039;oFM&#039;)(
                 </li>
                 <li>
                     <div class="arguement bottomBorder">oEditor<span>加载富文本编辑器</span></div>
-                    整合在oFileManager上,<a href="../integrated/oEditor.md">详细</a>
+                    整合在oFileManager上,<a href="../integrated/oEditor">详细</a>
                     <pre>&lt;textarea id=&quot;myArea1&quot; style=&quot;width:50%; height:300px; display:none;&quot;&gt;&lt;/textarea&gt;
 &lt;script&gt;
 if(window.L.openCom(&#039;oEditor&#039;))
@@ -261,7 +261,7 @@ if(window.L.openCom(&#039;oEditor&#039;))
 &lt;/script&gt;</pre>
                 </li>
                 <li>
-                    <div class="arguement bottomBorder">oUpload<span>加载上传组件<a href="../integrated/oUpload.md">详细</a></span></div>
+                    <div class="arguement bottomBorder">oUpload<span>加载上传组件<a href="../integrated/oUpload">详细</a></span></div>
                     <pre><img src="../resource/img/gettingStarted/L.js_upload.jpg" class="right">&lt;input type=&quot;button&quot; value=&quot;打开oUpload&quot; id=&quot;oUpload&quot;&gt;
 &lt;script&gt;
 L.open(&#039;oUpload&#039;, {
@@ -277,7 +277,7 @@ L.open(&#039;oUpload&#039;, {
                 </li>
                 <li>
                     <div class="arguement bottomBorder">eCharts<span>加载图表组件</span></div>
-                    一个第三方图表工具,<a href="../integrated/echarts.md">详细</a>
+                    一个第三方图表工具,<a href="../integrated/echarts">详细</a>
                     <pre><img src="../resource/img/gettingStarted/L.js_eCharts.png" class="right">var eCharts = window.L.openCom(&#039;eCharts&#039;, {    //返回图表对象
     &#039;obj&#039;       : document.getElementById(&#039;eChartsMain&#039;),
     &#039;setOption&#039; : {
@@ -406,5 +406,5 @@ L.window(document.body) === window;    // true
     </div>
     <h2 class="bottomBorder arguement"> L.extension <span class="fontSize">依赖于此对象扩展所注册的变量,具体参看对象扩展</span> </h2>
     <h2 class="bottomBorder"> L.getText(string str, array params) </h2>
-    <div class="block"> 前端多语言使用方法<a href="language.md#jsGetText">详细</a> </div>
+    <div class="block"> 前端多语言使用方法<a href="language#jsGetText">详细</a> </div>
 </div>

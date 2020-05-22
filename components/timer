@@ -7,7 +7,7 @@
     </h2>
     <div class="block">
         <ol>
-            <li>对于计划任务, 大部分时候我们依赖系统 <a href="../gettingStarted/deploy.md#access">通过CLI方式实现</a>, 如: linux crontab</li>
+            <li>对于计划任务, 大部分时候我们依赖系统 <a href="../gettingStarted/deploy#access">通过CLI方式实现</a>, 如: linux crontab</li>
             <li>而一些情况下, 当需要动态生成异步并发操作时, 我们可以使用 &quot;动态计划任务&quot;</li>
             <li>另一些情况下, 需要并发或失败重试操作时, 我们可以使用 &quot;静态计划任务&quot;</li>
         </ol>

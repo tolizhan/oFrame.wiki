@@ -144,12 +144,12 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);    //读取<font col
  *          &quot;sql&quot;  : &amp;sql语句
  *          &quot;pool&quot; : 连接池键
  *     }
- * of_base_htmlTpl_engine::compile     <a href="htmlTpl.md">编译模版引擎前触发</a>
+ * of_base_htmlTpl_engine::compile     <a href="htmlTpl">编译模版引擎前触发</a>
  *     系统参数 : {
  *          &quot;tplObj&quot; : &amp;模板的hParse对象
  *          &quot;tplDir&quot; : 模版的磁盘路径
  *     }
- * of_base_error_writeLog::error     <a href="error.md">发生错误时触发</a>
+ * of_base_error_writeLog::error     <a href="error">发生错误时触发</a>
  *     系统参数 : {
  *          &quot;type&quot; : 错误来源, 其中一个(js, php, mysql)
  *          &quot;data&quot; : 错误信息

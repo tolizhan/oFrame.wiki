@@ -290,6 +290,6 @@ print_r($data);
         </li>
     </ul>
     <div class="block">
-        <h4 class="arguement">paging($config, $params = null)<span>分页列表<a href="../gettingStarted/pageTable.md">详细</a></span></h4>
+        <h4 class="arguement">paging($config, $params = null)<span>分页列表<a href="../gettingStarted/pageTable">详细</a></span></h4>
     </div>
 </div>

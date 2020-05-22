@@ -36,7 +36,7 @@
         }
     }
     &quot;_atrr&quot; : 全局属性 {
-        &quot;call&quot;   : 回调一次 &quot;data&quot; 当页数据, 符合<a href="../helpManual/controller.md#callFunc">统一回调结构</a>, 默认=不回调, <font color="red">接收参数({
+        &quot;call&quot;   : 回调一次 &quot;data&quot; 当页数据, 符合<a href="../helpManual/controller#callFunc">统一回调结构</a>, 默认=不回调, <font color="red">接收参数({
             &quot;data&quot; : &amp;当页二维数据,
             &quot;attr&quot; : &amp;当前分页属性 {
                 &quot;method&quot; : 分页位置,
