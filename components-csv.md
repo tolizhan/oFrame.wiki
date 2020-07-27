@@ -28,6 +28,35 @@ of_base_com_csv::download(&#039;文件名&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 of_base_com_csv::download(array(&#039;1&#039;,&nbsp;&#039;3&#039;,&nbsp;2));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//第一行数据&nbsp;模拟循环
 of_base_com_csv::download(array(&#039;1&#039;,&nbsp;&#039;2&#039;,&nbsp;3));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//第二行数据&nbsp;<font color="red">非字符串的数字可以使用office的统计功能</font>
 ?&gt;</pre>
+        <span class="arguement"> &amp;toString($path = null, $charset = &#039;UTF-16LE&#039;) <span>整理csv数组成字符串</span> </span>
+        <div class="box">
+            <div class="arguement bottomBorder">path<span>string</span></div>
+            <div class="block">
+                null=仅返回csv字符串, 字符串=覆盖写入磁盘路径, 数据流=追加写入到数据流
+            </div>
+            <div class="arguement bottomBorder">charset<span>string, null</span></div>
+            <div class="block">
+                转化的字符集, 默认 &quot;UTF-16LE&quot;
+            </div>
+        </div>
+        <pre>
+&lt;?php
+//打开文件交流
+$fp&nbsp;=&nbsp;of_base_com_disk::file(ROOT_DIR&nbsp;.&nbsp;&#039;/demo.csv&#039;,&nbsp;null,&nbsp;true);
+
+//模拟循环从数据库中查询
+for&nbsp;($i&nbsp;=&nbsp;0;&nbsp;$i&nbsp;&lt;=&nbsp;2;&nbsp;$i&nbsp;+=&nbsp;2)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//模拟从数据库中查出的二维数组
+&nbsp;&nbsp;&nbsp;&nbsp;of_base_com_csv::$fileArr&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array($i&nbsp;+&nbsp;1,&nbsp;2,&nbsp;3),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array($i&nbsp;+&nbsp;2,&nbsp;2,&nbsp;3)
+&nbsp;&nbsp;&nbsp;&nbsp;);
+&nbsp;&nbsp;&nbsp;&nbsp;//追加写入到数据流
+&nbsp;&nbsp;&nbsp;&nbsp;of_base_com_csv::toString($fp);
+}
+
+//关闭文件交流
+fclose($fp);</pre>
         <span class="arguement"> addRow($val, $row = null, $col = false) <span>操作csv内部数组 $fileArr</span> </span>
         <div class="box">
             <div class="arguement bottomBorder">val<span>array, bool</span></div>
@@ -55,19 +84,7 @@ of_base_com_csv::addRow(array(3,&nbsp;4,&nbsp;&quot;sd\nsa&quot;),&nbsp;false,&n
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array(&quot;&quot;,&nbsp;&quot;&quot;,&nbsp;&quot;sd\nsa&quot;)
 &nbsp;*&nbsp;);
 &nbsp;*/
-of_base_com_csv::download(&#039;文件名&#039;);
-?&gt;</pre>
-        <span class="arguement"> &amp;toString($path = null, $charset = &#039;UTF-16LE&#039;) <span>整理csv数组成字符串</span> </span>
-        <div class="box">
-            <div class="arguement bottomBorder">path<span>string</span></div>
-            <div class="block">
-                字符串=保存到磁盘路径,默认=null
-            </div>
-            <div class="arguement bottomBorder">charset<span>string, null</span></div>
-            <div class="block">
-                转化的字符集, 默认 &quot;UTF-16LE&quot;
-            </div>
-        </div>
+of_base_com_csv::download(&#039;文件名&#039;);</pre>
     </div>
     <h2 class="bottomBorder arguement">
         解析 CSV

@@ -6,8 +6,8 @@
     <div class="block">
         <ol>
             <li>框架配置preloaded加入&quot;of_base_error_writeLog&quot;启动</li>
-            <li>debug模式时,产生错误会有明显的提示</li>
-            <li>非debug模式,加$_REQUEST[&#039;__of_DEBUG__&#039;]参数强制显示错误,如 /index.php?c=xx&amp;<font color="red">__OF_DEBUG__</font></li>
+            <li>开发模式时, 产生错误会有明显的提示</li>
+            <li>生产模式时, 加$_REQUEST[&#039;__of_DEBUG__&#039;]参数强制显示错误,如 /index.php?c=xx&amp;<font color="red">__OF_DEBUG__</font></li>
             <li>访问 <font color="red">框架目录/index.php?c=of_base_error_tool</font> 来查阅以往错误的详细信息</li>
             <li>修改框架配置 _of.error.xxx = false 禁用对于日志的记录</li>
             <li><font color="red">在SQL死锁时, 会尝试使用 PROCESS 权限, 读取死锁日志</font></li>

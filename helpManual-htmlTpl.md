@@ -10,9 +10,9 @@
         <ol>
             <li>该引擎是以html规范来开发视图层的方案</li>
             <img class="right" src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/helpManual/htmlTpl_highlight.gif">
-            <li>只要确认需求,html js php三方可以并行开发</li>
+            <li>编辑器可语法高亮显示, 方便开发与维护</li>
             <li>永远不删除 html 标签, 仅用 __del 属性标记</li>
-            <li><font color="red">不破坏原始html结构</font>, 方便未来维护</li>
+            <li>静态预览可以做原型使用, <font color="red">动态编译不破坏html结构</font></li>
             <li>模板默认会加载语言包等额外信息,节省开发时间</li>
             <li>使用 <a href="#htmlLoad">htmlLoad</a> 实现静态页面 include 的功能</li>
         </ol>

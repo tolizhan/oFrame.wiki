@@ -35,7 +35,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;row&quot;&nbsp;&nbsp;:&nbsp;纵向跨度,&nbsp;默认=自动计算,&nbsp;table的rowspan功能
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;_atrr&quot;&nbsp;:&nbsp;全局属性&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;_attr&quot;&nbsp;:&nbsp;全局属性&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回调一次&nbsp;&quot;data&quot;&nbsp;当页数据,&nbsp;符合<a href="helpManual-controller#callFunc">统一回调结构</a>,&nbsp;默认=不回调,&nbsp;<font color="red">接收参数({
             &quot;data&quot; : &amp;当页二维数据,
             &quot;attr&quot; : &amp;当前分页属性 {

@@ -36,12 +36,15 @@
 #克隆连接池(文本)
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 &nbsp;pool&nbsp;:&nbsp;固定&quot;clone&quot;
-&nbsp;val&nbsp;&nbsp;:&nbsp;克隆连接池名,&nbsp;若名称已存在,&nbsp;会将原连接改名唯一值
+&nbsp;val&nbsp;&nbsp;:&nbsp;新连接池名,&nbsp;若名称已存在,&nbsp;会将原连接改名唯一值
 
 #关闭并删除指定连接池(文本)
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 &nbsp;pool&nbsp;:&nbsp;固定&quot;clean&quot;
-&nbsp;val&nbsp;&nbsp;:&nbsp;清理方式,&nbsp;默认null=全部清理,&nbsp;1=仅清理事务</pre>
+&nbsp;val&nbsp;&nbsp;:&nbsp;清理方式,&nbsp;默认null=全部清理,&nbsp;1=仅清理事务
+
+#读取运行连接信息
+&nbsp;key&nbsp;&nbsp;:&nbsp;固定null</pre>
             <div class="arguement bottomBorder">对应返回</div>
             <pre class="block">
 #创建连接池(数组)
@@ -58,7 +61,14 @@
 &nbsp;最终提交事务true,&nbsp;反之false
 
 #克隆连接池(&quot;clone&quot;)
-&nbsp;若克隆名已存在,&nbsp;返回原连接改名的唯一值</pre>
+&nbsp;若克隆名已存在,&nbsp;返回原连接改名的唯一值
+
+#读取运行连接信息(key为null时)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;连接名称&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;level&quot;&nbsp;:&nbsp;同查询事务层次(&quot;level&quot;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;:&nbsp;同查询事务最终提交状态(&quot;state&quot;)
+&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+}</pre>
         </div>
     </div>
     <ul id="sql" class="block">

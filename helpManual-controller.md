@@ -315,7 +315,7 @@ $result&nbsp;=&nbsp;of::work(array(&#039;default&#039;),&nbsp;function&nbsp;($pa
 &nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;data&#039;]&nbsp;=&nbsp;array(1,&nbsp;2,&nbsp;3);
 &nbsp;&nbsp;&nbsp;&nbsp;//抛出可捕捉异常
 &nbsp;&nbsp;&nbsp;&nbsp;of::work(401,&nbsp;&#039;工作异常不会抛错&#039;,&nbsp;array(4,&nbsp;5,&nbsp;6));
-&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;false&nbsp;回滚工作
+&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;false&nbsp;回滚工作,&nbsp;不写正常提交
 &nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;false;
 });
 

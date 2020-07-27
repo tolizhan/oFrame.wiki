@@ -8,8 +8,8 @@
     <div class="block">
         <ol>
             <li>文件夹 /of/accy/com/kv 下存储着不同方式的对接文件</li>
-            <li>目前有 files, memcache 和 redis 三种存储方式</li>
-            <li>可以通过配置文件 _of.com.kv 来使用不同方式, 支持多连接池</li>
+            <li>目前有 files, memcache 和 redis(单点 集群 分布式) 三种存储方式</li>
+            <li>可以通过配置文件 <a href="gettingStarted-config#ofConfig">_of.com.kv</a> 来使用不同方式, 支持多连接池</li>
             <li>如果开发更多的存储方式, 要继承 of_base_com_kv 类并实现以下方法</li>
         </ol>
         <pre>

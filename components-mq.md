@@ -86,7 +86,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;true=成功删除消息
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false=失败稍后重试
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=指定秒数后重试
-&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;其它=抛出错误稍后重试</pre>
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;其它=抛出错误稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;<a href="helpManual-tool#check">接口响应结构</a>=&quot;code&quot;&nbsp;&lt;&nbsp;400为true,&nbsp;反之为false</pre>
         <ol start="7">
             <li>mysql 方式的消息队列</li>
         </ol>
@@ -329,15 +330,7 @@ public&nbsp;function&nbsp;mqTest($params&nbsp;=&nbsp;null)&nbsp;{
         </li>
     </ul>
     <div class="block">
-        <pre class="block">返回结构:&nbsp;[{
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;响应结果
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true=成功,&nbsp;删除队列
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false=失败,&nbsp;稍后重试,&nbsp;每5次报错一次
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;数字=指定秒数后重试
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其它=抛出错误,&nbsp;稍后重试
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;&nbsp;:&nbsp;调用计数
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&nbsp;调用参数
-},&nbsp;...]</pre>
+        返回结构: true=已匹配到消息, false=未匹配到消息
     </div>
     <h2 class="bottomBorder arguement">
         abstract protected function _begin()

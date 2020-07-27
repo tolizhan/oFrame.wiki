@@ -15,7 +15,7 @@
         </ol>
         <h4 class="arguement">而我们更倾向这样的</h4>
         <ol>
-            <li>一个类似 ORM 的, 却不是面向对象的, 而是面向数据的</li>
+            <li>一个类似 ORM(JPA, Hibernate, Mybatis) 的, 却是面向数据的</li>
             <li>使用起来, 像是给一个封装好的方法传递参数</li>
             <li>一个真正的, 不需要知道SQL结构, 只需照顾业务需求的</li>
             <li>或许应该叫它 DRM(Data Relational Mapping)</li>

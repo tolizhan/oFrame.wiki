@@ -26,7 +26,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;:&nbsp;附件字段名
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;path&quot;&nbsp;:&nbsp;文件磁盘路径,&nbsp;设置&nbsp;data&nbsp;不用设置此值
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;文件二进制数据,&nbsp;设置&nbsp;path&nbsp;时不用设置此值
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mime&quot;&nbsp;:&nbsp;附件类型(&#039;application/octet-stream&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mime&quot;&nbsp;:&nbsp;附件类型,&nbsp;设置Content-Type(&#039;application/octet-stream&#039;)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;head&quot;&nbsp;:&nbsp;自定义头信息(&#039;&#039;),&nbsp;可数组[不换行头,&nbsp;...]
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;附件文件名,&nbsp;默认使用&nbsp;path&nbsp;文件名或生成&#039;xx.bin&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...]
@@ -49,7 +49,7 @@
         <pre>
 &lt;?php
 /**
-&nbsp;*&nbsp;回调或返回的结果结构
+&nbsp;*&nbsp;回调或返回的结果结构,&nbsp;<font color="red">html状态码小于400算成功</font>
 &nbsp;*&nbsp;失败时&nbsp;:&nbsp;{state:false,&nbsp;errno:失败码,&nbsp;errstr:错误描述}
 &nbsp;*&nbsp;成功时&nbsp;:&nbsp;{state:true,&nbsp;header:响应头,&nbsp;response:响应数据}
 &nbsp;*/
@@ -61,7 +61,20 @@ of_base_com_net::request(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;of_base_com_disk::file&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(ROOT_DIR&nbsp;.&nbsp;&#039;/demo.txt&#039;)
 &nbsp;&nbsp;&nbsp;&nbsp;)
-);</pre>
+);
+of_base_com_net::request(&#039;http://www.163.com/&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;get&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;key&#039;&nbsp;=&gt;&nbsp;&#039;val&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置$_GET[&#039;key&#039;]&nbsp;=&nbsp;&#039;val&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;post&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;key&#039;&nbsp;=&gt;&nbsp;&#039;val&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置$_POST[&#039;key&#039;]&nbsp;=&nbsp;&#039;val&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;file&#039;&nbsp;=&gt;&nbsp;array(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">此处是二维数组</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;name&#039;&nbsp;=&gt;&nbsp;&#039;key&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//上传文件$_FILES[&#039;key&#039;]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;data&#039;&nbsp;=&gt;&nbsp;&#039;val&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置$_FILES[&#039;key&#039;][&#039;tmp_name&#039;]文件内容
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;mime&#039;&nbsp;=&gt;&nbsp;&#039;application/json&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置$_FILES[&#039;key&#039;][&#039;type&#039;]&nbsp;=&nbsp;&#039;application/json&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;))
+));</pre>
     </div>
     <h2 class="bottomBorder arguement">
         &amp;of_base_com_net::dechunk(&amp;$str)
