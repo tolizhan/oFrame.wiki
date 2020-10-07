@@ -15,7 +15,7 @@
             <li>四个功能可以如上图在对应的角色中用json和RegEx来自定义权限范围,其中&quot;name&quot;为分页中的数据键,还包含如下信息</li>
         </ol>
         <pre class="block">
-用户&nbsp;:&nbsp;用户ID(id)&nbsp;帐号(name)&nbsp;昵称(nike)&nbsp;标签(lable)
+用户&nbsp;:&nbsp;用户ID(id)&nbsp;帐号(name)&nbsp;昵称(nick)&nbsp;标签(lable)
 域名&nbsp;:&nbsp;域名ID(id)&nbsp;帐号(name)&nbsp;简称(note)
 角色&nbsp;:&nbsp;角色ID(id)&nbsp;键值(name)&nbsp;名称(lable)
 权限&nbsp;:&nbsp;权限ID(id)&nbsp;键值(name)&nbsp;名称(lable)
@@ -122,7 +122,7 @@ of_base_sso_tool::logout();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已登录&nbsp;
 &nbsp;*&nbsp;null=未登录,&nbsp;数组=登录结构&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;&nbsp;&nbsp;:&nbsp;SSO中的用户ID
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户名
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户昵称
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nick&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户昵称
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;:&nbsp;用户备注
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;role&quot;&nbsp;&nbsp;&nbsp;:&nbsp;角色权限包,&nbsp;如果登录了存在&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;allow&quot;&nbsp;:&nbsp;允许访问接口,当获取拥有权限时存在&nbsp;{
@@ -193,7 +193,7 @@ of_base_sso_tool::role(&#039;testRole&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;oPwd&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;按照密码修改数据
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;oAnswer&quot;&nbsp;&nbsp;:&nbsp;按照回答修改数据
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pwd&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;密码
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;昵称
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nick&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;昵称
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;用户备注
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;可用状态,0=冻结,1=启用
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;question&quot;&nbsp;:&nbsp;问题
@@ -204,7 +204,7 @@ of_base_sso_tool::role(&#039;testRole&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;getUser&quot;&nbsp;:&nbsp;获取用户数据&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;200
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;用户名
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;昵称
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nick&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;昵称
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;用户备注
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;question&quot;&nbsp;:&nbsp;问题
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
@@ -250,7 +250,7 @@ data&nbsp;:&nbsp;响应&nbsp;json&nbsp;数据&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;msg&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;提示信息,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户ID,&nbsp;如果登录了存在
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户名,&nbsp;如果登录了存在
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户昵称,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;nick&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户昵称,&nbsp;如果登录了存在
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;:&nbsp;用户备注,&nbsp;如果登录了存在
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;role&quot;&nbsp;&nbsp;&nbsp;:&nbsp;角色包,&nbsp;如果登录了存在&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;deny&quot;&nbsp;&nbsp;&nbsp;:&nbsp;拒绝访问接口,当获取没有权限时存在&nbsp;{
@@ -336,7 +336,7 @@ callback({
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;msg&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;提示信息,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户ID,&nbsp;如果登录了存在
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户名,&nbsp;如果登录了存在
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;nike&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户昵称,&nbsp;如果登录了存在
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;nick&quot;&nbsp;&nbsp;&nbsp;:&nbsp;用户昵称,&nbsp;如果登录了存在
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;:&nbsp;用户备注,&nbsp;如果登录了存在
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;role&quot;&nbsp;&nbsp;&nbsp;:&nbsp;角色包,&nbsp;如果登录了存在&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;deny&quot;&nbsp;&nbsp;&nbsp;:&nbsp;拒绝访问接口,当获取没有权限时存在&nbsp;{
@@ -409,7 +409,7 @@ callback({
             按照回答修改数据
             <div class="arguement bottomBorder">pwd</div>
             密码
-            <div class="arguement bottomBorder">nike</div>
+            <div class="arguement bottomBorder">nick</div>
             昵称
             <div class="arguement bottomBorder">state</div>
             可用状态,0=冻结,1=启用

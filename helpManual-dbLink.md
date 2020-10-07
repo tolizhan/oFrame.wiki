@@ -103,6 +103,77 @@ of_db::sql(&#039;SELECT&nbsp;1&nbsp;a&#039;,&nbsp;&#039;test&#039;);&nbsp;&nbsp;
 of_db::sql(&#039;<font color="red">/*call*/</font>SELECT&nbsp;1&nbsp;a;SELECT&nbsp;2&nbsp;b&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//使用CALL模式,返回三维数组</pre>
         </li>
     </ul>
+    <h2 class="bottomBorder arguement">错误跟踪</h2>
+    <div class="block">
+        <h4 class="arguement">
+            框架配置 db.xxx.params.errorTrace 开关
+            <span><font color="red">默认n=0关闭, n&gt;0记录前n条加锁SQL, n&lt;0不记录SQL</font></span>
+        </h4>
+        <div class="box">
+            <div class="arguement bottomBorder">跟踪超时错误代码逻辑(需mysql &gt;= 5.5 和 PROCESS权限)</div>
+            <pre class="block">
+/*
+&nbsp;*&nbsp;锁超时被阻列表结构错误日志&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;requestId&quot;&nbsp;:&nbsp;请求被阻的连接ID
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lockInfo&quot;&nbsp;&nbsp;:&nbsp;阻塞信息结构&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;被阻时间@阻塞ID&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;rWait&quot;&nbsp;:&nbsp;被阻ID等待时间
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;bInfo&quot;&nbsp;:&nbsp;递归阻塞,&nbsp;同阻塞结构
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lockSqls&quot;&nbsp;&nbsp;:&nbsp;阻塞ID执行SQL&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;阻塞ID&nbsp;:&nbsp;加锁的SQL清单,&nbsp;最大数量由errorTrace配置控制&nbsp;[
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;执行时间&nbsp;&gt;&nbsp;执行SQL,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lockTrace&quot;&nbsp;:&nbsp;阻塞逻辑跟踪&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;阻塞ID&nbsp;:&nbsp;代码执行逻辑,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;}
+&nbsp;*/
+<font color="red">以下日志说明 :</font>
+1.&nbsp;连接&quot;114&quot;在&quot;2020-09-05&nbsp;13:37:21&quot;被连接&quot;111&quot;和&quot;112&quot;阻塞了&quot;9&quot;秒
+2.&nbsp;连接&quot;112&quot;在&quot;2020-09-05&nbsp;13:37:20&quot;被连接&quot;111&quot;阻塞了&quot;10&quot;秒
+Array(
+&nbsp;&nbsp;&nbsp;&nbsp;[requestId]&nbsp;=&gt;&nbsp;114
+&nbsp;&nbsp;&nbsp;&nbsp;[lockInfo]&nbsp;=&gt;&nbsp;Array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2020-09-05&nbsp;13:37:21@111]&nbsp;=&gt;&nbsp;Array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[rWait]&nbsp;=&gt;&nbsp;9
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2020-09-05&nbsp;13:37:21@112]&nbsp;=&gt;&nbsp;Array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[rWait]&nbsp;=&gt;&nbsp;9
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[bInfo]&nbsp;=&gt;&nbsp;Array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2020-09-05&nbsp;13:37:20@111]&nbsp;=&gt;&nbsp;Array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[rWait]&nbsp;=&gt;&nbsp;10
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;)
+)</pre>
+        </div>
+        <div class="box">
+            <div class="arguement bottomBorder">跟踪死锁错误代码逻辑(需mysql &gt;= 5.0 和 PROCESS权限)</div>
+            <pre class="block">
+/*
+&nbsp;*&nbsp;死锁冲突列表结构错误日志&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;requestId&quot;&nbsp;:&nbsp;当前回滚连接ID
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lockSqls&quot;&nbsp;&nbsp;:&nbsp;冲突ID执行SQL&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;冲突ID&nbsp;:&nbsp;加锁的SQL清单,&nbsp;最大数量由errorTrace配置控制&nbsp;[
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;执行时间&nbsp;&gt;&nbsp;执行SQL,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lockTrace&quot;&nbsp;:&nbsp;冲突逻辑跟踪&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;冲突ID&nbsp;:&nbsp;代码执行逻辑,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lockLogs&quot;&nbsp;&nbsp;:&nbsp;死锁日志文本
+&nbsp;*&nbsp;}
+&nbsp;*/</pre>
+        </div>
+    </div>
     <h2 class="bottomBorder arguement">接口对接</h2>
     <div class="block">
         <ol>

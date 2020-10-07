@@ -21,6 +21,7 @@
                 <pre class="block">{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;async&quot;&nbsp;&nbsp;&nbsp;:&nbsp;true(默认)&nbsp;=&nbsp;异步请求,false&nbsp;=&nbsp;同步请求
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;context&quot;&nbsp;:&nbsp;指定方法回调的this对象,默认window
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;header&quot;&nbsp;&nbsp;:&nbsp;设置请求头{键&nbsp;:&nbsp;值,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;字符串=post数据,{&#039;get&#039;:obj|str,&nbsp;&#039;post&#039;:obj|str}=综合数据
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;error&quot;&nbsp;&nbsp;&nbsp;:&nbsp;错误时回调(请求对象)
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;success&quot;&nbsp;:&nbsp;成功时回调(请求的文本,&nbsp;请求对象)

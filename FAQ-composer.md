@@ -16,7 +16,7 @@
             <li>进入&quot;项目目录/include/composer&quot;中</li>
             <li>编辑 /composer.json 集成所需扩展</li>
             <li>执行命令 composer update 进行安装</li>
-            <li>打卡 框架配置, 修改 preloaded 项</li>
+            <li>打开 框架配置, 修改 preloaded 项</li>
             <li>加上 &quot;include_composer_vendor_autoload&quot; <a href="gettingStarted-config#preloaded">预加载项</a></li>
             <li>使用时无需单独加载 vendor/autoload.php</li>
         </ol>

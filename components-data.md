@@ -3,7 +3,7 @@
 </div>
 <div class="content">
     <h2 class="bottomBorder arguement">
-        of_base_com_data::json(&amp;$data, $isEn = true)
+        of_base_com_data::json($data, $mode = 1)
         <span class="fontSize">安全的json</span>
     </h2>
     <ul class="block">
@@ -12,8 +12,13 @@
             编码或解码的数据
         </li>
         <li>
-            <div class="arguement bottomBorder">isEn<span>bool</span></div>
-            true=编码, false=解码
+            <div class="arguement bottomBorder">mode<span>int</span></div>
+            <pre class="block">
+位运算操作选项
+0=解码
+&nbsp;&nbsp;&nbsp;&nbsp;2=解码前去掉反斜杠
+1=编码
+&nbsp;&nbsp;&nbsp;&nbsp;2=编码后添加反斜杠</pre>
         </li>
     </ul>
     <div class="block">
@@ -22,9 +27,33 @@
 /**
 &nbsp;*&nbsp;返回编码解码后的数据
 &nbsp;*/
-$data&nbsp;=&nbsp;&#039;&lt;script&gt;&#039;
-json_encode($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;&lt;script&gt;&quot;
-of_base_com_data::json($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;\u003Cscript\u003E&quot;
+$data&nbsp;=&nbsp;&#039;&lt;script&gt;&quot;嗨&quot;&#039;;
+json_encode($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;&lt;script&gt;\&quot;\u55e8\&quot;&quot;
+
+$result&nbsp;=&nbsp;of_base_com_data::json($data,&nbsp;1);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;&quot;\u003Cscript\u003E\&quot;嗨\&quot;&quot;
+of_base_com_data::json($result,&nbsp;0);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&lt;script&gt;&quot;嗨&quot;
+
+//添加反斜线
+$result&nbsp;=&nbsp;of_base_com_data::json($data,&nbsp;1&nbsp;|&nbsp;2);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//\&quot;\\u003Cscript\\u003E\\\&quot;嗨\\\&quot;\&quot;
+of_base_com_data::json($result,&nbsp;0&nbsp;|&nbsp;2);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&lt;script&gt;&quot;嗨&quot;
+</pre>
+    </div>
+    <h2 class="bottomBorder arguement">
+        of_base_com_data::digest($data)
+        <span class="fontSize">计算数据的唯一摘要值</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">data</div>
+            指定计算的数据
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+//键的顺序不同结果相同
+of_base_com_data::digest(array(&#039;a&#039;&nbsp;=&gt;&nbsp;1,&nbsp;&#039;b&#039;&nbsp;=&gt;&nbsp;2));&nbsp;&nbsp;&nbsp;&nbsp;//ef8ba71070086c47bd785b4271d1fb54
+of_base_com_data::digest(array(&#039;b&#039;&nbsp;=&gt;&nbsp;2,&nbsp;&#039;a&#039;&nbsp;=&gt;&nbsp;1));&nbsp;&nbsp;&nbsp;&nbsp;//ef8ba71070086c47bd785b4271d1fb54
 </pre>
     </div>
     <h2 id="rule" class="bottomBorder arguement">
@@ -107,7 +136,7 @@ $error&nbsp;=&nbsp;of_base_com_data::rule($data,&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;//文本类型切必须存在
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;user&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;text&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;//文本类型自动填充
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;nike&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(&#039;type&#039;&nbsp;=&gt;&nbsp;&#039;text&#039;,&nbsp;&#039;default&#039;&nbsp;=&gt;&nbsp;&#039;昵称&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;nick&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(&#039;type&#039;&nbsp;=&gt;&nbsp;&#039;text&#039;,&nbsp;&#039;default&#039;&nbsp;=&gt;&nbsp;&#039;昵称&#039;),
 &nbsp;&nbsp;&nbsp;&nbsp;//文本类型限制长度
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;captcha&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(&#039;type&#039;&nbsp;=&gt;&nbsp;&#039;text&#039;,&nbsp;&#039;argv&#039;&nbsp;=&gt;&nbsp;array(&#039;min&#039;&nbsp;=&gt;&nbsp;3,&nbsp;&#039;max&#039;&nbsp;=&gt;&nbsp;3)),
 &nbsp;&nbsp;&nbsp;&nbsp;//验证子类型
@@ -145,7 +174,7 @@ echo&nbsp;&#039;结果:&nbsp;&#039;;&nbsp;print_r($data);
             [sex] =&gt; 男
         )
 
-    [nike] =&gt; 昵称
+    [nick] =&gt; 昵称
 )
 */
 </font>
