@@ -202,7 +202,7 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
             <div class="arguement bottomBorder">参数使用说明</div>
             <pre class="block">
 描述&nbsp;:&nbsp;管理工作流程,&nbsp;独立的&nbsp;时间&nbsp;队列&nbsp;错误及事务,&nbsp;让代码更简洁
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;工作可以嵌套,&nbsp;产生任何错误,&nbsp;事务都会回滚
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;工作可以嵌套,&nbsp;产生任何错误,&nbsp;事务都会回滚,&nbsp;<font color="red">嵌套工作会创建额外数据库连接</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以使用&nbsp;try&nbsp;catch&nbsp;或&nbsp;回调方式&nbsp;开始一个工作
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以获取&nbsp;当前工作开始时间&nbsp;与&nbsp;产生的错误
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以抛出&nbsp;工作异常&nbsp;并通过捕获简化代码逻辑
@@ -238,6 +238,23 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 
 &nbsp;&nbsp;&nbsp;&nbsp;#工作信息(文本)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;info&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;获取指定&quot;info&quot;信息,&nbsp;默认=获取全部,&nbsp;字符串=全部项里的键名
+
+&nbsp;&nbsp;&nbsp;&nbsp;#延迟回调(文本)&nbsp;<font color="red">在工作事务提交前按队列顺序执行</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;defer&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;回调方法接收参数结构&nbsp;{&quot;wuid&quot;&nbsp;:&nbsp;工作ID,&nbsp;&quot;isOk&quot;&nbsp;:&nbsp;true=最终提交&nbsp;false=最终回滚}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false&nbsp;=&nbsp;删除指定标识的回调
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;框架回调结构&nbsp;=&nbsp;不开启工作直接回调,&nbsp;若报错将影响当前工作执行结果
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;onWork&quot;&nbsp;:&nbsp;监听数据库,&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;框架回调,&nbsp;&quot;params&quot;&nbsp;:o回调参数}&nbsp;=&nbsp;在新工作中回调
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;回调唯一标识,&nbsp;默认=随机标识,&nbsp;字符串=指定标识
+
+&nbsp;&nbsp;&nbsp;&nbsp;#完成回调(文本)&nbsp;<font color="red">在工作事务提交后按队列顺序执行</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;done&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;回调方法接收参数结构&nbsp;{&quot;wuid&quot;&nbsp;:&nbsp;工作ID,&nbsp;&quot;isOk&quot;&nbsp;:&nbsp;true=最终提交&nbsp;false=最终回滚}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false&nbsp;=&nbsp;删除指定标识的回调
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;框架回调结构&nbsp;=&nbsp;不开启工作直接回调,&nbsp;若报错将影响父级工作执行结果
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;onWork&quot;&nbsp;:&nbsp;监听数据库,&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;框架回调,&nbsp;&quot;params&quot;&nbsp;:o回调参数}&nbsp;=&nbsp;在新工作中回调
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;回调唯一标识,&nbsp;默认=随机标识,&nbsp;字符串=指定标识
 返回&nbsp;:
 &nbsp;&nbsp;&nbsp;&nbsp;#开启工作(数组)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;失败抛出异常,&nbsp;成功&nbsp;{&quot;code&quot;&nbsp;:&nbsp;200,&nbsp;&quot;info&quot;&nbsp;:&nbsp;&quot;Successful&quot;,&nbsp;&quot;data&quot;&nbsp;:&nbsp;[]}
@@ -268,7 +285,9 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
 &nbsp;&nbsp;&nbsp;&nbsp;#工作信息(&quot;info&quot;)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;不在工作中返回&nbsp;null,&nbsp;反之返回&nbsp;{&quot;list&quot;&nbsp;:&nbsp;[监听连接池,&nbsp;...]}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;不在工作中返回&nbsp;null
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;指定项存在,&nbsp;返回项信息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;否则返回全部项&nbsp;{&quot;wuid&quot;&nbsp;:&nbsp;工作ID,&nbsp;&quot;list&quot;&nbsp;:&nbsp;[监听连接池,&nbsp;...]}
 注明&nbsp;:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回的状态码一览表
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;500&nbsp;:&nbsp;发生内部错误(代码报错)</pre>
@@ -284,6 +303,24 @@ try&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;是否产生错误:&nbsp;&#039;,&nbsp;of::work(&#039;error&#039;)&nbsp;?&nbsp;&#039;是&#039;&nbsp;:&nbsp;&#039;否&#039;,&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
 &nbsp;&nbsp;&nbsp;&nbsp;//清除当前工作错误
 &nbsp;&nbsp;&nbsp;&nbsp;of::work(&#039;error&#039;,&nbsp;false);
+
+&nbsp;&nbsp;&nbsp;&nbsp;//添加延迟调用到工作结束前(依然在事务中)
+&nbsp;&nbsp;&nbsp;&nbsp;of::work(&#039;defer&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;onWork&#039;&nbsp;=&gt;&nbsp;array(),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;var_dump&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;\n&lt;br&gt;执行延迟回调:&nbsp;&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;),&nbsp;__METHOD__);
+
+&nbsp;&nbsp;&nbsp;&nbsp;//添加完成调用到工作结束前(在父级工作中)
+&nbsp;&nbsp;&nbsp;&nbsp;of::work(&#039;done&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;onWork&#039;&nbsp;=&gt;&nbsp;of::work(&#039;info&#039;,&nbsp;&#039;list&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;var_dump&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;\n&lt;br&gt;执行完成回调:&nbsp;&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;),&nbsp;__METHOD__);
 
 &nbsp;&nbsp;&nbsp;&nbsp;//不在工作中返回&nbsp;null,&nbsp;反之返回&nbsp;{&quot;list&quot;&nbsp;:&nbsp;[监听连接池,&nbsp;...]}
 &nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;是否在工作中:&nbsp;&#039;,&nbsp;of::work(&#039;info&#039;)&nbsp;?&nbsp;&#039;是&#039;&nbsp;:&nbsp;&#039;否&#039;,&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
@@ -304,6 +341,7 @@ try&nbsp;{
 }
 
 //打印结果级
+echo&nbsp;&#039;&lt;br&gt;工作完成结果:&nbsp;&#039;;
 print_r($result);</pre>
             <div class="arguement bottomBorder">回调用法演示</div>
             <pre>
@@ -365,7 +403,7 @@ echo&nbsp;json_encode($result);</pre>
                 <div class="arguement bottomBorder">call<span>array, 一般来自监听事件</span></div>
                 <pre class="block">
 调用函数的信息有四种写法&nbsp;:
-1.&nbsp;符合&nbsp;is_callable&nbsp;格式的,&nbsp;如&nbsp;&quot;class::action&quot;&nbsp;或&nbsp;[object,&nbsp;action]
+1.&nbsp;符合&nbsp;is_callable&nbsp;格式的,&nbsp;如&nbsp;匿名方法,&nbsp;&quot;class::action&quot;&nbsp;或&nbsp;[object,&nbsp;action]
 2.&nbsp;每次调用创建对象的格式,&nbsp;如&nbsp;[class,&nbsp;action],&nbsp;会将会创建class的对象
 3.&nbsp;自定义调用的信息&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;符合上面两种规范
@@ -375,7 +413,7 @@ echo&nbsp;json_encode($result);</pre>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_&#039;&nbsp;=&gt;&nbsp;null,&nbsp;&nbsp;&nbsp;&nbsp;//params的参数会传到此处
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义参数三,
 }
-4.&nbsp;含&quot;.&quot;的字符串,&nbsp;会从of::config中读取对应配置后按上述格式解析</pre>
+4.&nbsp;含&quot;.&quot;的字符串,&nbsp;会从of::config中读取对应配置后按上述格式解析,&nbsp;配合<a href="gettingStarted-config#dynamic">动态配置</a>更灵活</pre>
                 <pre>
 //调用静态方法
 $call&nbsp;=&nbsp;&#039;action&#039;;

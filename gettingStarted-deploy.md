@@ -17,6 +17,7 @@
         <ol start="0">
             <li>打开框架配置/include/of/config.php</li>
             <li>修改config键值为null <font color="red">目的是删除 demo 对框架的重写</font></li>
+            <li>修改debug键值, <font color="red">生产环境一个要改为&quot;字符串&quot;密码, 防止生产环境敏感信息泄漏, <a href="FAQ-management">带密码访问控制台</a></font></li>
             <li>修改db键值连接一个数据库</li>
             <li>根据实际需求开关 preloaded 中对应的模块</li>
             <li>删除/demo文件夹</li>

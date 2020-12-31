@@ -8,7 +8,7 @@
             <li>
                 综合管理: 
                 会激活各模块(如计划任务),并显示控制台(保持__OF_DEBUG__状态)
-                框架路径/index.php
+                框架路径/index.php<font color="red">?__OF_DEBUG__=框架配置_of.debug的字符串</font>
             </li>
             <li>
                 <a href="components-timer" target="_blank">计划任务</a>: 
@@ -50,7 +50,7 @@
         <ol>
             <li>直接访问管理界面会提示: &quot;Access denied: production mode.&quot;</li>
             <li>需要通过 $_REQUEST 和 $_SERVER[&#039;HTTP_REFERER&#039;] 中的 __OF_DEBUG__ 参数来切换到开发模式</li>
-            <li>只有当框架配置 _of.debug == __OF_DEBUG__ 时, 才能访问, 如: _of.debug 为 &quot;abc&quot; 时, _REQUEST[__OF_DEBUG__]须也为 &quot;abc&quot;</li>
+            <li>只有当框架配置 _of.debug == __OF_DEBUG__ 时, 才能访问, 如: <font color="red">_of.debug 为 &quot;abc&quot; 时, _REQUEST[__OF_DEBUG__]须也为 &quot;abc&quot;</font></li>
         </ol>
     </div>
 </div>

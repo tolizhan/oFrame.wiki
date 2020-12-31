@@ -49,7 +49,6 @@
         <ul>
             <li><a href="integrated-structure"><span>了解插件</span><br><span>集成了一些实用的第三方工具</span></a></li>
             <li><a href="integrated-phpAddin"><span>PHP插件</span><br><span>PHP调用的第三方工具</span></a></li>
-            <li><a href="integrated-bsui"><span>UI 集成</span><br><span>兼容 IE6+ 的 bootstrap v3</span></a></li>
             <li><a href="integrated-echarts"><span>图表插件</span><br><span>echarts</span></a></li>
             <li><a href="integrated-wDate"><span>日期插件</span><br><span>wDate</span></a></li>
             <li><a href="integrated-zTree"><span>树形插件</span><br><span>zTree</span></a></li>
@@ -73,6 +72,7 @@
     <li>
         <span>开发手册</span>
         <ul>
+            <li><a href="helpManual-firewall"><span>访问限制</span><br><span>限制IP访问指定页面</span></a></li>
             <li><a href="helpManual-xssFilter"><span>XSS 防御</span><br><span>关于 XSS 安全说明</span></a></li>
             <li><a href="helpManual-sso"><span>单点登录</span><br><span>集用户和权限管理的用户中心</span></a></li>
             <li><a href="helpManual-tool"><span>工具封装</span><br><span>提供测试探针等方法</span></a></li>

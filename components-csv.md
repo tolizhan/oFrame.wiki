@@ -41,7 +41,7 @@ of_base_com_csv::download(array(&#039;1&#039;,&nbsp;&#039;2&#039;,&nbsp;3));&nbs
         </div>
         <pre>
 &lt;?php
-//打开文件交流
+//打开文件流
 $fp&nbsp;=&nbsp;of_base_com_disk::file(ROOT_DIR&nbsp;.&nbsp;&#039;/demo.csv&#039;,&nbsp;null,&nbsp;true);
 
 //模拟循环从数据库中查询
@@ -55,7 +55,7 @@ for&nbsp;($i&nbsp;=&nbsp;0;&nbsp;$i&nbsp;&lt;=&nbsp;2;&nbsp;$i&nbsp;+=&nbsp;2)&n
 &nbsp;&nbsp;&nbsp;&nbsp;of_base_com_csv::toString($fp);
 }
 
-//关闭文件交流
+//关闭文件流
 fclose($fp);</pre>
         <span class="arguement"> addRow($val, $row = null, $col = false) <span>操作csv内部数组 $fileArr</span> </span>
         <div class="box">

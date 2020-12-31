@@ -55,7 +55,7 @@ of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_EX);&nbsp;&nbsp;&nbsp;&nbsp;/
 of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_UN);&nbsp;&nbsp;&nbsp;&nbsp;//关闭demo标识独享锁</pre>
     </div>
     <h2 class="bottomBorder arguement">
-        of_base_com_disk::each(&amp;$dir, &amp;$data, $single = true)
+        of_base_com_disk::each(&amp;$dir, &amp;$data, $type = true)
         <span class="fontSize">遍历目录结构</span>
     </h2>
     <ul class="block">
@@ -70,8 +70,11 @@ of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_UN);&nbsp;&nbsp;&nbsp;&nbsp;/
             }
         </li>
         <li>
-            <div class="arguement bottomBorder">single<span>boolean</span></div>
-            单层遍历,true(默认)=每次返回一个文件夹数据,false=一次返回深层数据,null=非遍历方式读取子目录
+            <div class="arguement bottomBorder">type<span>boolean</span></div>
+            遍历方式<br>
+            true(默认)=循环返回每个目录的数据(单目录大于一万条拆分多次)<br>
+            false=一次返回深层数据<br>
+            null=非遍历方式读取子目录
         </li>
     </ul>
     <div class="block">

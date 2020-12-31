@@ -15,7 +15,7 @@
             <a target="_blank" href="https://github.com/tolizhan/oFrame/blob/master/changelog.txt">变更日志</a>
             <br>
             <ul class="block">
-                <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/solution.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~7.x</a></li>
+                <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/solution.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.x</a></li>
                 <li>它基于MVCS, 同时<a href="FAQ-architect">支持多种架构模式</a></li>
                 <li>它拥有简洁的<a href="helpManual-controller#work">开发方式</a>, 巧思的<a href="helpManual-htmlTpl">模板引擎</a></li>
                 <li>它支持原生的<a href="components-timer">并发操作</a>, 分布式<a href="components-mq">消息队列</a></li>
@@ -38,7 +38,7 @@
     <div class="block">
         <ol>
             <li>所有目录都是绝对路径写法,并且仅以&quot;/&quot;做分隔符,根目录为&quot;&quot;,如:/xx/xx/index.php</li>
-            <li>在开发状态下,将config.php中debug改为true</li>
+            <li>开发状态下,将config.php中debug改为true利于开发, <font color="red">生产状态时一定要改为&quot;字符串&quot;密码,防止敏感信息泄漏,<a href="FAQ-management">带密码访问控制台</a></font></li>
             <li>命名(包括文件)要使用驼峰(camelCase)写法,只能包含数字和字母,<font color="red">特殊时使用&quot;_&quot;</font></li>
             <li>按文件路径定义的命名空间和类名调用时会自动加载, &quot;_&quot;做类名分隔符, 如: 类名 demo_test_user 或 \demo\test_user 的路径为 /demo/test/user.php</li>
             <li>
