@@ -49,8 +49,8 @@
         <h4 class="arguement">生产模式下访问的方式</h4>
         <ol>
             <li>直接访问管理界面会提示: &quot;Access denied: production mode.&quot;</li>
-            <li>需要通过 $_REQUEST 和 $_SERVER[&#039;HTTP_REFERER&#039;] 中的 __OF_DEBUG__ 参数来切换到开发模式</li>
-            <li>只有当框架配置 _of.debug == __OF_DEBUG__ 时, 才能访问, 如: <font color="red">_of.debug 为 &quot;abc&quot; 时, _REQUEST[__OF_DEBUG__]须也为 &quot;abc&quot;</font></li>
+            <li>需要使 $_REQUEST 和 $_SERVER[&#039;HTTP_REFERER&#039;] 中的 &quot;__OF_DEBUG__参数&quot; == &quot;框架配置_of.debug&quot; 时, 切换到开发模式并访问</li>
+            <li><font color="red">例如: _of.debug 为 &quot;abc&quot; 时, 那么 $_GET[&#039;__OF_DEBUG__&#039;] == &#039;abc&#039;时, 可以访问</font></li>
         </ol>
     </div>
 </div>

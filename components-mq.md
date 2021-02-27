@@ -333,6 +333,27 @@ public&nbsp;function&nbsp;mqTest($params&nbsp;=&nbsp;null)&nbsp;{
         返回结构: true=已匹配到消息, false=未匹配到消息
     </div>
     <h2 class="bottomBorder arguement">
+        abstract protected function _quit(&amp;$data)
+        <span class="fontSize">触发消息队列意外退出时回调</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">data<span>array</span></div>
+            回调参数结构 <pre class="block">{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;指定消息队列池,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;queue&quot;&nbsp;:&nbsp;队列名称,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;key&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消息键,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;this&quot;&nbsp;&nbsp;:&nbsp;当前并发信息&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:&nbsp;回调唯一值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:&nbsp;当前并发值
+&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgId&quot;&nbsp;:&nbsp;消息ID
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;:&nbsp;调用计数,&nbsp;首次为&nbsp;1
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:&nbsp;消息数据
+}</pre>
+        </li>
+    </ul>
+    <h2 class="bottomBorder arguement">
         abstract protected function _begin()
         <span class="fontSize">开启事务, 成功返回 true, 失败返回 false</span>
     </h2>

@@ -11,6 +11,8 @@
             <li>目前有 files, memcache 和 redis(单点 集群 分布式) 三种存储方式</li>
             <li>可以通过配置文件 <a href="gettingStarted-config#ofConfig">_of.com.kv</a> 来使用不同方式, 支持多连接池</li>
             <li>如果开发更多的存储方式, 要继承 of_base_com_kv 类并实现以下方法</li>
+            <li><font color="red">&quot;defalut&quot;默认存在, 未设置时使用&quot;files&quot;方式</font></li>
+            <li><font color="red">&quot;_ofSelf&quot;为框架是使用, 未设置时配置同&quot;defalut&quot;</font></li>
         </ol>
         <pre>
 &lt;?php

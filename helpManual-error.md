@@ -58,7 +58,7 @@ try&nbsp;{
 
 /**
 &nbsp;*&nbsp;自定义错误结构&nbsp;:&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&quot;memo&quot;&nbsp;:&nbsp;<font color="red">作备忘录, 默认 false=正常抛出错误, true=不算错误仅存日志</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&quot;memo&quot;&nbsp;:&nbsp;<font color="red">作备忘录, 默认 false=正常抛出错误, true=不算错误仅存日志, str=指定错误类型</font>
 &nbsp;*&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;错误代码,&nbsp;默认&nbsp;E_USER_NOTICE
 &nbsp;*&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误描述,&nbsp;默认&nbsp;&quot;Unknown&nbsp;error&quot;
 &nbsp;*&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;文件路径,&nbsp;默认&nbsp;代码触发文件
@@ -81,8 +81,8 @@ of::event(&#039;of::error&#039;,&nbsp;true,&nbsp;array(
             <pre>&lt;?php
 /**
 &nbsp;*&nbsp;&nbsp;回调函数接收的参数($params)&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;错误来源,&nbsp;其中一个(js,&nbsp;php,&nbsp;sql)
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;错误信息&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&amp;错误来源,&nbsp;其中一个(js,&nbsp;php,&nbsp;sql)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&amp;错误信息&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;errorType&#039;&nbsp;&nbsp;&nbsp;:&nbsp;错误类型(sqlError,&nbsp;exception,&nbsp;error)
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;environment&#039;&nbsp;:&nbsp;错误体,包括环境,错误细节,回溯&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;type&#039;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;php=错误级别,&nbsp;sql=错误码及说明
@@ -106,6 +106,8 @@ of::event(&#039;of::error&#039;,&nbsp;true,&nbsp;array(
 &nbsp;*/
 function&nbsp;errorCallback($params)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;print_r($params);
+&nbsp;&nbsp;&nbsp;&nbsp;//返回true时,&nbsp;框架不记录日志
+&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;true;
 }
 of::event(&#039;of_base_error_writeLog::error&#039;,&nbsp;&#039;errorCallback&#039;);</pre>
         </li>

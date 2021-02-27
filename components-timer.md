@@ -111,17 +111,16 @@ return&nbsp;array(
         </div>
     </div>
     <h2 class="bottomBorder arguement">
-        of_base_com_timer::data($data = null, $cIds = null, $call = null)
+        of_base_com_timer::data($data = true, $cIds = null, $call = null)
         <span class="fontSize">为并发回调提供共享数据</span>
     </h2>
     <div class="block">
         <div class="box">
             <div class="arguement bottomBorder">data<span>null bool array</span></div>
             <pre class="block">
-读写数据
-&nbsp;&nbsp;&nbsp;&nbsp;null=无锁读取
+读写数据,&nbsp;仅运行进程可修改自身数据
+&nbsp;&nbsp;&nbsp;&nbsp;true=读取数据
 &nbsp;&nbsp;&nbsp;&nbsp;false=清空读取,&nbsp;读取数据后清空原始数据
-&nbsp;&nbsp;&nbsp;&nbsp;true=写锁读取,&nbsp;读取数据同时加独享锁,&nbsp;指针在最后位置
 &nbsp;&nbsp;&nbsp;&nbsp;数组=单层替换,&nbsp;将数组键的值替换对应共享数据键的值</pre>
         </div>
         <div class="box">
@@ -151,7 +150,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;isRun&quot;&nbsp;:&nbsp;是否运行,&nbsp;true=运行,&nbsp;false=停止
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sort&quot;&nbsp;&nbsp;:&nbsp;在返回列表中的位置,&nbsp;从0开始
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;wRes&quot;&nbsp;&nbsp;:&nbsp;写资源,&nbsp;data为true时有效
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:&nbsp;并发所存数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:&nbsp;并发所存修改前的数据
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 }</pre>
         </div>
