@@ -156,6 +156,25 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;回调返回&nbsp;:
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true=接替日志记录,&nbsp;框架不记录日志
+&nbsp;*&nbsp;of_base_com_net::before&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="components-net#netEvent">请求开始前触发</a>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&amp;请求参数&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;交互类型(大写字符串)可以是&nbsp;OPTIONS,GET,HEAD,POST,PUT,DELETE,TRACE
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;报文主体数据(字符串)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;get&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;get数据(字符串)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cookie&quot;&nbsp;&nbsp;:&nbsp;cookie数据(字符串)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;header&quot;&nbsp;&nbsp;:&nbsp;自定义头信息(字符串)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;timeout&quot;&nbsp;:&nbsp;[连接超时,&nbsp;响应超时]
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;url&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;访问路径(字符串)
+
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其它调用调用参数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of_base_com_net::after&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="components-net#netEvent">请求结束后触发</a>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&amp;请求参数,&nbsp;同&quot;of_base_com_net::before事件&quot;结构
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&amp;请求结果,&nbsp;同&quot;of_base_com_net::request&quot;响应结构
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*/
 
 /**
@@ -210,14 +229,15 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以抛出&nbsp;工作异常&nbsp;并通过捕获简化代码逻辑
 参数&nbsp;:
 &nbsp;&nbsp;&nbsp;&nbsp;#开启工作(数组,&nbsp;null)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;监听数据库连接,&nbsp;产生问题会自动回滚,&nbsp;数组=[连接池,&nbsp;...],&nbsp;null=[&quot;default&quot;]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;监听数据库连接,&nbsp;产生问题会自动回滚,&nbsp;数组=[连接池,&nbsp;...],&nbsp;null=自动监听
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;功能参数
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int=增加数据监控,&nbsp;0为当前工作,&nbsp;1=父层工作...,&nbsp;指定工作不存在便使用当前工作
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int=增加数据监控,&nbsp;0为当前工作,&nbsp;1=父层工作...,&nbsp;指定工作不存在抛出异常
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;框架回调结构=回调模式创建工作,&nbsp;不需要&nbsp;try&nbsp;catch
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;回调返回&nbsp;false&nbsp;时,&nbsp;则回滚工作,&nbsp;接收参数&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;&amp;标准结果集
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;:&nbsp;&amp;标准结果集中的data数据
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;null=启动集成工作,&nbsp;统一监听子孙工作事务
 
 &nbsp;&nbsp;&nbsp;&nbsp;#结束工作(布尔)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;完结事务,&nbsp;true=提交,&nbsp;false=回滚
@@ -245,6 +265,7 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;&nbsp;&nbsp;&nbsp;#延迟回调(文本)&nbsp;<font color="red">在工作事务提交前按队列顺序执行</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;defer&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;回调方法接收参数结构&nbsp;{&quot;wuid&quot;&nbsp;:&nbsp;工作ID,&nbsp;&quot;isOk&quot;&nbsp;:&nbsp;true=最终提交&nbsp;false=最终回滚}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true&nbsp;=&nbsp;读取指定标识的回调
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false&nbsp;=&nbsp;删除指定标识的回调
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;框架回调结构&nbsp;=&nbsp;不开启工作直接回调,&nbsp;若报错将影响当前工作执行结果
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;onWork&quot;&nbsp;:&nbsp;监听数据库,&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;框架回调,&nbsp;&quot;params&quot;&nbsp;:o回调参数}&nbsp;=&nbsp;在新工作中回调
@@ -253,6 +274,7 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;&nbsp;&nbsp;&nbsp;#完成回调(文本)&nbsp;<font color="red">在工作事务提交后按队列顺序执行</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;done&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;回调方法接收参数结构&nbsp;{&quot;wuid&quot;&nbsp;:&nbsp;工作ID,&nbsp;&quot;isOk&quot;&nbsp;:&nbsp;true=最终提交&nbsp;false=最终回滚}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true&nbsp;=&nbsp;读取指定标识的回调
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false&nbsp;=&nbsp;删除指定标识的回调
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;框架回调结构&nbsp;=&nbsp;不开启工作直接回调,&nbsp;若报错将影响父级工作执行结果
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;onWork&quot;&nbsp;:&nbsp;监听数据库,&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;框架回调,&nbsp;&quot;params&quot;&nbsp;:o回调参数}&nbsp;=&nbsp;在新工作中回调
@@ -290,6 +312,10 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;不在工作中返回&nbsp;null
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;指定项存在,&nbsp;返回项信息
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;否则返回全部项&nbsp;{&quot;wuid&quot;&nbsp;:&nbsp;工作ID,&nbsp;&quot;list&quot;&nbsp;:&nbsp;[监听连接池,&nbsp;...]}
+
+&nbsp;&nbsp;&nbsp;&nbsp;#延迟回调(&quot;defer&quot;)
+&nbsp;&nbsp;&nbsp;&nbsp;#完成回调(&quot;done&quot;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info为true时,&nbsp;返回回调信息,&nbsp;不存在返回null,&nbsp;不在工作中抛出异常
 注明&nbsp;:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回的状态码一览表
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;500&nbsp;:&nbsp;发生内部错误(代码报错)</pre>

@@ -55,7 +55,7 @@ of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_EX);&nbsp;&nbsp;&nbsp;&nbsp;/
 of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_UN);&nbsp;&nbsp;&nbsp;&nbsp;//关闭demo标识独享锁</pre>
     </div>
     <h2 class="bottomBorder arguement">
-        of_base_com_disk::each(&amp;$dir, &amp;$data, $type = true)
+        of_base_com_disk::each(&amp;$dir, &amp;$data, $type = null)
         <span class="fontSize">遍历目录结构</span>
     </h2>
     <ul class="block">
@@ -65,24 +65,25 @@ of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_UN);&nbsp;&nbsp;&nbsp;&nbsp;/
         </li>
         <li>
             <div class="arguement bottomBorder">data<span>array, boolean</span></div>
-            接收的数据,false=结束遍历, 数组={<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;磁盘路 : false=文件,true=目录,<font color="red">如果遍历data时将目录其改成false,那么将不会继续遍历</font><br>
-            }
+            <pre class="block">接收的目录列表,&nbsp;当type为true时:
+&nbsp;&nbsp;&nbsp;&nbsp;在循环遍历时传入false,&nbsp;则不会继续遍历
+&nbsp;&nbsp;&nbsp;&nbsp;将对应目录设置为false,&nbsp;则不会继续遍历该目录</pre>
         </li>
         <li>
             <div class="arguement bottomBorder">type<span>boolean</span></div>
-            遍历方式<br>
-            true(默认)=循环返回每个目录的数据(单目录大于一万条拆分多次)<br>
-            false=一次返回深层数据<br>
-            null=非遍历方式读取子目录
+            <pre class="block">
+&nbsp;null&nbsp;=(默认)返回指定目录列表
+&nbsp;false=一次返回深层数据
+&nbsp;true&nbsp;=循环返回每个目录的数据(单目录大于一万条拆分多次)</pre>
         </li>
     </ul>
     <div class="block">
         <pre>
 &lt;?php
 $path&nbsp;=&nbsp;ROOT_DIR&nbsp;.&nbsp;&#039;/test&#039;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//测试目录
-while&nbsp;(of_base_com_disk::each($path,&nbsp;$data))&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//遍历结束返回false
-&nbsp;&nbsp;&nbsp;&nbsp;foreach(data&nbsp;as&nbsp;$dir&nbsp;=&gt;&nbsp;&amp;$isDir)&nbsp;{
+while&nbsp;(of_base_com_disk::each($path,&nbsp;$data,&nbsp;true))&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//遍历结束返回false
+&nbsp;&nbsp;&nbsp;&nbsp;print_r($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//{磁盘路&nbsp;:&nbsp;false=文件&nbsp;true=目录,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;foreach($data&nbsp;as&nbsp;$dir&nbsp;=&gt;&nbsp;&amp;$isDir)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;($isDir)&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//是目录
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$baseName&nbsp;=&nbsp;basename($dir);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//获取文件夹名
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;($baseName[0]&nbsp;===&nbsp;&#039;a&#039;)&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//以&quot;a&quot;开头的文件夹
@@ -90,7 +91,7 @@ while&nbsp;(of_base_com_disk::each($path,&nbsp;$data))&nbsp;{&nbsp;&nbsp;&nbsp;&
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;print_r(of_base_com_disk::each($path,&nbsp;$data,&nbsp;null));&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">永远返回 $path 子目录, 不影响遍历</font>
+&nbsp;&nbsp;&nbsp;&nbsp;of_base_com_disk::each($path,&nbsp;$data,&nbsp;null);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">永远返回 $path 子目录, 不影响遍历</font>
 }</pre>
     </div>
     <h2 class="bottomBorder arguement">

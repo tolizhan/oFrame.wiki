@@ -73,6 +73,7 @@
         <span>开发手册</span>
         <ul>
             <li><a href="helpManual-firewall"><span>访问限制</span><br><span>限制IP访问指定页面</span></a></li>
+            <li><a href="helpManual-testing"><span>回归测试</span><br><span>简版测试管理, 可结合第三方工具</span></a></li>
             <li><a href="helpManual-xssFilter"><span>XSS 防御</span><br><span>关于 XSS 安全说明</span></a></li>
             <li><a href="helpManual-sso"><span>单点登录</span><br><span>集用户和权限管理的用户中心</span></a></li>
             <li><a href="helpManual-tool"><span>工具封装</span><br><span>提供测试探针等方法</span></a></li>

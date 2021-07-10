@@ -97,6 +97,10 @@
             <div class="box">服务器响应的分页原始数据,未响应前为 undefined</div>
         </li>
         <li>
+            <span class="arguement"> 分页对象.单条数据(name=&quot;pagingItem&quot;).data <span>单条原始数据</span> </span>
+            <div class="box">服务器响应的分页对应每条原始数据</div>
+        </li>
+        <li>
             <span class="arguement"> L.paging() <span>初始化全部分页</span> </span>
             <div class="box">默认会自动调用, 只在动态生成分页时需手动调用</div>
         </li>

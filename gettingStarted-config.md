@@ -326,6 +326,11 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//功能的前缀&nbsp;__del&nbsp;代表删除&nbsp;当前标签
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;funcPre&#039;&nbsp;=&gt;&nbsp;&#039;__&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;//测试用例库
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;test&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//测试案例配置存在目录,&nbsp;无限分级,&nbsp;&#039;&#039;=关闭
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cPath&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;),
 &nbsp;&nbsp;&nbsp;&nbsp;//单点登录
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;sso&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//单点登录所使用的数据库

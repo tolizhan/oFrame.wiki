@@ -109,15 +109,15 @@ CREATE&nbsp;TABLE&nbsp;`_of_com_mq`&nbsp;(
 &nbsp;&nbsp;&nbsp;&nbsp;`type`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息类型&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`msgId`&nbsp;char(100)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息ID&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`data`&nbsp;mediumtext&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;队列数据&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`syncCount`&nbsp;int(11)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;已同步次数&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`syncCount`&nbsp;int(11)&nbsp;UNSIGNED&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;已同步次数&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`updateTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;消息最后更新时间&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`createTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;消息首次创建时间&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`syncLevel`&nbsp;int(11)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;同步等级,&nbsp;数值越大优先级越低&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`syncLevel`&nbsp;int(11)&nbsp;UNSIGNED&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;同步等级,&nbsp;数值越大优先级越低&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`lockTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;锁定时间,&nbsp;每&nbsp;syncLevel&nbsp;*&nbsp;5&nbsp;分钟重试&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`lockMark`&nbsp;char(32)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;锁定时生成的唯一ID&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(`type`,`mark`)&nbsp;USING&nbsp;BTREE,
-&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;`常规排序搜索`&nbsp;(`type`,`lockTime`,`queue`)&nbsp;USING&nbsp;BTREE
-)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8&nbsp;COMMENT=&#039;消息队列表&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;`consumer`&nbsp;(`type`,`lockTime`,`queue`)&nbsp;USING&nbsp;BTREE
+)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8mb4&nbsp;COMMENT=&#039;消息队列表&#039;
 /*!50100&nbsp;PARTITION&nbsp;BY&nbsp;KEY&nbsp;(`type`)&nbsp;PARTITIONS&nbsp;251&nbsp;*/;
 
 <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/mqMysqlUpdate.zip">下载 of &lt; 200228 mysql模式消息队列升级包: </a>两种升级方式选其一

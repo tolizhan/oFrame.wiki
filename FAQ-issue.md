@@ -58,6 +58,6 @@ file_get_contents(URL,&nbsp;false,&nbsp;stream_context_create(array(
 //推荐&nbsp;<a href="components-net">of_base_com_net::request</a>&nbsp;默认default_socket_timeout超时设置
 of_base_com_net::request(URL);</pre>
         三, 上述无效时, 添加&quot;调试代码&quot;, 记录每个节点位置, 再分析排查
-        <pre>linux&nbsp;通过&nbsp;ps&nbsp;-ef&nbsp;|grep&nbsp;index.php&nbsp;查看异步进程</pre>
+        <pre>linux&nbsp;通过&nbsp;ps&nbsp;-ef&nbsp;|&nbsp;grep&nbsp;index.php&nbsp;查看异步进程</pre>
     </div>
 </div>

@@ -169,10 +169,10 @@ class&nbsp;demo_ofControllers&nbsp;extends&nbsp;L
         <ul class="box">
             <li>
                 <div class="arguement bottomBorder">prefix<span>string</span></div>
-                编码前缀, 不同前缀并发互不影响, &#039;&#039;=生成32位小写字母唯一编码(高并发), 其它=短小有意义可排序的编码
+                编码前缀, 不同前缀并发互不影响, &#039;&#039;=全局32位小写唯一编码, 其它=系统级可排序唯一短编码
             </li>
             <li>
-                <div class="arguement bottomBorder">isShow <span>int, bool, string</span></div>
+                <div class="arguement bottomBorder">isShow<span>int, bool, string</span></div>
                 <pre class="block">
 功能操作
 数字&nbsp;&nbsp;&nbsp;=&nbsp;代替minLen参数,

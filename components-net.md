@@ -125,4 +125,43 @@ of_base_com_net::cookie(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;path&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/&#039;
 ));</pre>
     </div>
+    <h2 id="netEvent" class="bottomBorder arguement">网络请求事件</h2>
+    <div class="block">
+        <h4 class="arguement bottomBorder">of_base_com_net::before<span>请求开始前触发</span></h4>
+        <pre class="block">接收触发参数&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&amp;请求参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;交互类型(大写字符串)可以是&nbsp;OPTIONS,GET,HEAD,POST,PUT,DELETE,TRACE
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;报文主体数据(字符串)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;get&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;get数据(字符串)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cookie&quot;&nbsp;&nbsp;:&nbsp;cookie数据(字符串)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;header&quot;&nbsp;&nbsp;:&nbsp;自定义头信息(字符串)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;timeout&quot;&nbsp;:&nbsp;[连接超时,&nbsp;响应超时]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;url&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;访问路径(字符串)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;oUrl&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;原始访问路径(字符串)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其它调用调用参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+}</pre>
+        <h4 class="arguement bottomBorder">of_base_com_net::after<span>请求结束后触发</span></h4>
+        <pre class="block">接收触发参数&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&amp;请求参数,&nbsp;同&quot;of_base_com_net::before事件&quot;结构
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&amp;请求结果,&nbsp;同&quot;of_base_com_net::request&quot;响应结构
+}</pre>
+        <pre>&lt;?php
+//请求前修改地址
+of::event(&#039;of_base_com_net::before&#039;,&nbsp;function&nbsp;($p)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//修改访问地址<font color="red">(模拟代理)</font>
+&nbsp;&nbsp;&nbsp;&nbsp;$p[&#039;params&#039;][&#039;url&#039;]&nbsp;=&nbsp;&#039;https://www.baidu.com/search/error.html&#039;;
+});
+//请求后修改结果
+of::event(&#039;of_base_com_net::after&#039;,&nbsp;function&nbsp;($p)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//重试访问地址<font color="red">(模拟重试)</font>
+&nbsp;&nbsp;&nbsp;&nbsp;$p[&#039;result&#039;][&#039;state&#039;]&nbsp;||&nbsp;$p[&#039;result&#039;]&nbsp;=&nbsp;of_base_com_net::request($p[&#039;params&#039;][&#039;url&#039;],&nbsp;$p[&#039;params&#039;]);
+});
+
+//模拟访问代理与重试
+print_r(of_base_com_net::request(&#039;http://php.net/&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;post&#039;&nbsp;=&gt;&nbsp;array(&#039;a&#039;&nbsp;=&gt;&nbsp;1)
+)));</pre>
+    </div>
 </div>

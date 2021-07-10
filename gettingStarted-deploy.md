@@ -139,7 +139,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;...
 &nbsp;&nbsp;&nbsp;&nbsp;//数据库连接池
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;db&#039;&nbsp;=&gt;&nbsp;array(
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自动分析读写规则
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">不在事务中的查询类型使用读数据库, 其它使用写数据库</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;write&#039;&nbsp;=&gt;&nbsp;array(单配或混合配置结构),
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;read&#039;&nbsp;&nbsp;=&gt;&nbsp;array(单配或混合配置结构),
 &nbsp;&nbsp;&nbsp;&nbsp;),
@@ -155,7 +155,8 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;//数据库连接池
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;db&#039;&nbsp;=&gt;&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&#039;default&#039;为默认连接源
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;连接池&nbsp;=&gt;&nbsp;以上所有写法结构
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;default&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(以上单连接池写法),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;非默认连接池&#039;&nbsp;=&gt;&nbsp;array(以上单连接池写法),
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
 &nbsp;&nbsp;&nbsp;&nbsp;),
 &nbsp;&nbsp;&nbsp;&nbsp;...

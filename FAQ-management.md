@@ -45,6 +45,11 @@
                 用于管理用户及系统之间的权限关系
                 框架路径/?c=of_base_sso_main
             </li>
+            <li>
+                <a href="helpManual-testing" target="_blank">回归测试</a>: 
+                用于测试用例的管理与日志查看
+                框架路径/?c=of_base_test_tool
+            </li>
         </ol>
         <h4 class="arguement">生产模式下访问的方式</h4>
         <ol>

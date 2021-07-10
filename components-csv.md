@@ -91,23 +91,28 @@ of_base_com_csv::download(&#039;文件名&#039;);</pre>
         <span class="fontSize">是of_base_com_csv类的静态操作</span>
     </h2>
     <div class="block">
-        <span class="arguement">&amp;parse(&amp;$path, $charset = null)<span>解析csv</span> </span>
+        <span class="arguement">&amp;parse(&amp;$path, $func = null)<span>解析csv</span> </span>
         <div class="box">
             <div class="arguement bottomBorder">path<span>string</span></div>
             <div class="block">
                 指定CSV路径
             </div>
-            <div class="arguement bottomBorder">charset<span>string, null</span></div>
-            <div class="block">
-                指定解析编码, null=自动识别 UTF-8, UTF-16LE 和 配置_of.charset 字符集
-            </div>
+            <div class="arguement bottomBorder">func<span>string, null, false</span></div>
+            <pre class="block">
+str=自定文件编码,&nbsp;如:&nbsp;&quot;UTF-8&quot;,&nbsp;&quot;UTF-16LE&quot;
+null=自动识别&nbsp;UTF-8&nbsp;UTF-16LE&nbsp;和&nbsp;配置_of.charset&nbsp;字符集
+false=主动结束循环解析,&nbsp;是否IO占用的资源</pre>
         </div>
         <pre>
 &lt;?php
 $path&nbsp;=&nbsp;ROOT_DIR&nbsp;.&nbsp;&#039;/test.csv&#039;;
-while(&nbsp;$data&nbsp;=&nbsp;&amp;of_base_com_csv::parse($path)&nbsp;)&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;print_r($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//打印一行数据
+while&nbsp;($data&nbsp;=&nbsp;&amp;of_base_com_csv::parse($path))&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;print_r($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//打印一行数据
+&nbsp;&nbsp;&nbsp;&nbsp;break&nbsp;;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//模拟非正常结束
 }
+
+of_base_com_csv::parse($path,&nbsp;false);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//主动结束(非正常结束时调用)
+unlink($path);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//结束后可以调用删除
 ?&gt;</pre>
     </div>
 </div>

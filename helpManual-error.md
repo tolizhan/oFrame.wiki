@@ -58,7 +58,8 @@ try&nbsp;{
 
 /**
 &nbsp;*&nbsp;自定义错误结构&nbsp;:&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&quot;memo&quot;&nbsp;:&nbsp;<font color="red">作备忘录, 默认 false=正常抛出错误, true=不算错误仅存日志, str=指定错误类型</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&quot;memo&quot;&nbsp;:&nbsp;<font color="red">作备忘录, 默认 false=正常抛出错误, true=不算错误仅存日志, str=指定备忘类型</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;<font color="red">错误类型, 字符串类型, 不与&quot;memo&quot;同用</font>
 &nbsp;*&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;错误代码,&nbsp;默认&nbsp;E_USER_NOTICE
 &nbsp;*&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误描述,&nbsp;默认&nbsp;&quot;Unknown&nbsp;error&quot;
 &nbsp;*&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;文件路径,&nbsp;默认&nbsp;代码触发文件
