@@ -35,12 +35,14 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;memory&quot;&nbsp;:&nbsp;单个并发分配内存积累过高后自动重置,&nbsp;单位M,&nbsp;默认50,&nbsp;0=不限制
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;keys&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消费消息时回调结构&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;消息键&nbsp;:&nbsp;不存在的键将被抛弃&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;&nbsp;&nbsp;:&nbsp;并发数量,&nbsp;<font color="red">每个分布系统会分别开启设置的并发数</font>,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回调结构,&nbsp;<font color="red">返回值决定消息的处理方式</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lots&quot;&nbsp;:&nbsp;批量消费,&nbsp;1=单条消费,&nbsp;&gt;1=一次消费最多数量(消息变成一维数组)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;并发数量,&nbsp;<font color="red">每个分布系统会分别开启设置的并发数</font>,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;回调结构,&nbsp;<font color="red">返回值决定消息的处理方式</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;true=成功删除消息
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false=失败稍后重试
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=指定秒数后重试
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;其它=抛出错误稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;接口响应结构=&quot;code&quot;&nbsp;&lt;&nbsp;400为true,&nbsp;反之为false
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
@@ -55,12 +57,14 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;memory&quot;&nbsp;:&nbsp;单个并发分配内存积累过高后自动重置,&nbsp;单位M,&nbsp;默认50,&nbsp;0=不限制
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;keys&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消费消息时回调结构&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;消息键&nbsp;:&nbsp;不存在的键将被抛弃&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;&nbsp;&nbsp;:&nbsp;并发数量,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回调结构
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lots&quot;&nbsp;:&nbsp;批量消费,&nbsp;1=单条消费,&nbsp;&gt;1=一次消费最多数量(消息变成一维数组)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;并发数量,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;回调结构
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;true=成功删除消息
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false=失败稍后重试
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=指定秒数后重试
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;其它=抛出错误稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;接口响应结构=&quot;code&quot;&nbsp;&lt;&nbsp;400为true,&nbsp;反之为false
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
@@ -74,15 +78,23 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;指定消息队列池,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;queue&quot;&nbsp;:&nbsp;队列名称,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;key&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消息键,
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:x消息数据,&nbsp;_fire&nbsp;函数实现
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;lots&quot;&nbsp;&nbsp;:&nbsp;批量消费数量,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;this&quot;&nbsp;&nbsp;:&nbsp;当前并发信息&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:&nbsp;回调唯一值
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:&nbsp;当前并发值
 &nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgId&quot;&nbsp;:&nbsp;消息ID
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;:&nbsp;调用计数,&nbsp;首次为&nbsp;1
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgId&quot;&nbsp;:&nbsp;消息ID列表
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lots=1时&nbsp;:&nbsp;消息ID
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lots&gt;1时&nbsp;:&nbsp;[消息ID,&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:x消息数据,&nbsp;_fire&nbsp;函数实现
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lots=1时&nbsp;:&nbsp;消息数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lots&gt;1时&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;消息ID&nbsp;:&nbsp;消息数据,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 }
-返回值(_of.com.mq.连接池.queues.队列名.keys.消息键.call)&nbsp;:
+<font color="red">返回值(_of.com.mq.连接池.queues.队列名.keys.消息键.call)</font>&nbsp;:
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;true=成功删除消息
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false=失败稍后重试
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=指定秒数后重试
@@ -272,7 +284,7 @@ public&nbsp;function&nbsp;mqTest($params&nbsp;=&nbsp;null)&nbsp;{
             <li>文件夹 /of/accy/com/mq 下存储着不同方式的对接文件</li>
             <li>目前有已封装 mysql </li>
             <li>可以通过配置文件 _of.com.mq 来使用不同方式, 支持多连接池</li>
-            <li>如果开发更多的存储方式, 要继承 of_base_com_mq 类并实现以下方法</li>
+            <li>开发更多的存储方式, 要继承 of_base_com_mq 类并实现以下方法</li>
         </ol>
     </div>
     <h2 class="bottomBorder arguement">
@@ -305,7 +317,7 @@ public&nbsp;function&nbsp;mqTest($params&nbsp;=&nbsp;null)&nbsp;{
         </li>
     </ul>
     <h2 class="bottomBorder arguement">
-        abstract protected function _fire(&amp;$calll, &amp;$data)
+        abstract protected function _fire(&amp;$calll, $data)
         <span class="fontSize">触发消息队列, 根据回调响应值执行对应动作</span>
     </h2>
     <ul class="block">
@@ -319,14 +331,37 @@ public&nbsp;function&nbsp;mqTest($params&nbsp;=&nbsp;null)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;指定消息队列池,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;queue&quot;&nbsp;:&nbsp;队列名称,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;key&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消息键,
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:x消息数据,&nbsp;_fire&nbsp;函数实现
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;lots&quot;&nbsp;&nbsp;:&nbsp;批量消费数量,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;this&quot;&nbsp;&nbsp;:&nbsp;当前并发信息&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:&nbsp;回调唯一值
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:&nbsp;并发ID,&nbsp;从1-n
 &nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgId&quot;&nbsp;:&nbsp;消息ID
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;:&nbsp;调用计数,&nbsp;首次为&nbsp;1
-}</pre>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;:x调用计数,&nbsp;首次为&nbsp;1
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgId&quot;&nbsp;:x消息ID列表
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lots=1时&nbsp;:&nbsp;消息ID
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lots&gt;1时&nbsp;:&nbsp;[消息ID,&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:x消息数据,&nbsp;_fire&nbsp;函数实现
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lots=1时&nbsp;:&nbsp;消息数据
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lots&gt;1时&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;消息ID&nbsp;:&nbsp;消息数据,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+}
+
+<font color="red">在_fire实现的方法中调用of_base_com_mq::callback来执行消息队列</font>
+$result&nbsp;=&nbsp;of_base_com_mq::callback(_fire的$call参数,&nbsp;_fire的$data参数&nbsp;+&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;:&nbsp;调用计数,&nbsp;首次为&nbsp;1,&nbsp;取批量消息中最大值
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgId&quot;&nbsp;:&nbsp;消息ID列表,&nbsp;_fire&nbsp;函数实现&nbsp;[消息ID,&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:&nbsp;消息数据,&nbsp;_fire&nbsp;函数实现&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;消息ID&nbsp;:&nbsp;消息数据,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;}
+));
+<font color="red">同时 $result 的三个返回值, 要去实现</font>
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;true=成功删除消息
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false=失败稍后重试
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=指定秒数后重试
+</pre>
         </li>
     </ul>
     <div class="block">

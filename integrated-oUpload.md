@@ -2,6 +2,15 @@
     <h1>oUpload 统一上传接口</h1>
 </div>
 <div class="content">
+    <h2 class="bottomBorder">
+        安全配置
+    </h2>
+    <div class="block">
+        <ol>
+            <li>框架配置 _of.addin.filtExt 限制上传文件的扩展名, 默认禁止 exe,php,html,htm,js,css及无扩展名</li>
+            <li>框架配置 _of.addin.folder 限制上传文件的路径名, 默认允许 /data/upload/</li>
+        </ol>
+    </div>
     <h2 class="bottomBorder arguement">
         window.L.open(&#039;oUpload&#039;, config)
     </h2>

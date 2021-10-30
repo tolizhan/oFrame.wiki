@@ -223,7 +223,7 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
             <div class="arguement bottomBorder">参数使用说明</div>
             <pre class="block">
 描述&nbsp;:&nbsp;管理工作流程,&nbsp;独立的&nbsp;时间&nbsp;队列&nbsp;错误及事务,&nbsp;让代码更简洁
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;工作可以嵌套,&nbsp;产生任何错误,&nbsp;事务都会回滚,&nbsp;<font color="red">嵌套工作会创建额外数据库连接</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;工作可以嵌套,&nbsp;产生任何错误,&nbsp;事务都会回滚,&nbsp;<font color="red">每个工作都会占用独立数据库连接资源</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以使用&nbsp;try&nbsp;catch&nbsp;或&nbsp;回调方式&nbsp;开始一个工作
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以获取&nbsp;当前工作开始时间&nbsp;与&nbsp;产生的错误
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以抛出&nbsp;工作异常&nbsp;并通过捕获简化代码逻辑
@@ -237,7 +237,7 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;&amp;标准结果集
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;:&nbsp;&amp;标准结果集中的data数据
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;null=启动集成工作,&nbsp;统一监听子孙工作事务
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;null=启动集成工作,&nbsp;统一监听子孙工作事务,&nbsp;启动时自动设置自动监听
 
 &nbsp;&nbsp;&nbsp;&nbsp;#结束工作(布尔)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;完结事务,&nbsp;true=提交,&nbsp;false=回滚
@@ -319,6 +319,22 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 注明&nbsp;:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回的状态码一览表
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;500&nbsp;:&nbsp;发生内部错误(代码报错)</pre>
+            <div class="arguement bottomBorder">回调用法演示(推荐)</div>
+            <pre>
+//开始工作,&nbsp;会启动&quot;default&quot;事务,&nbsp;$params&nbsp;结构&nbsp;{&quot;result&quot;&nbsp;:&nbsp;&amp;接口响应结构,&nbsp;&quot;data&quot;&nbsp;:&nbsp;&amp;标准结果集中的data数据}
+$result&nbsp;=&nbsp;of::work(array(&#039;default&#039;),&nbsp;function&nbsp;($params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//$params[&#039;result&#039;]&nbsp;数据&nbsp;{&quot;code&quot;:200,&quot;info&quot;:&quot;Successful&quot;,&quot;data&quot;:[]}
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;实参数据:&nbsp;&#039;,&nbsp;json_encode($params[&#039;result&#039;]),&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;//修改结果集数据
+&nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;data&#039;]&nbsp;=&nbsp;array(1,&nbsp;2,&nbsp;3);
+&nbsp;&nbsp;&nbsp;&nbsp;//抛出可捕捉异常
+&nbsp;&nbsp;&nbsp;&nbsp;of::work(401,&nbsp;&#039;工作异常不会抛错&#039;,&nbsp;array(4,&nbsp;5,&nbsp;6));
+&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;false&nbsp;强制回滚工作,&nbsp;<font color="red">不写产生错误时回滚</font>
+&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;false;
+});
+
+//打印结果集&nbsp;{&quot;code&quot;401,&quot;info&quot;:&quot;工作异常不会抛错&quot;,&quot;data&quot;:[4,5,6]}
+echo&nbsp;json_encode($result);</pre>
             <div class="arguement bottomBorder">常规用法演示</div>
             <pre>
 try&nbsp;{
@@ -371,22 +387,6 @@ try&nbsp;{
 //打印结果级
 echo&nbsp;&#039;&lt;br&gt;工作完成结果:&nbsp;&#039;;
 print_r($result);</pre>
-            <div class="arguement bottomBorder">回调用法演示</div>
-            <pre>
-//开始工作,&nbsp;会启动&quot;default&quot;事务,&nbsp;$params&nbsp;结构&nbsp;{&quot;result&quot;&nbsp;:&nbsp;&amp;接口响应结构,&nbsp;&quot;data&quot;&nbsp;:&nbsp;&amp;标准结果集中的data数据}
-$result&nbsp;=&nbsp;of::work(array(&#039;default&#039;),&nbsp;function&nbsp;($params)&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;//$params[&#039;result&#039;]&nbsp;数据&nbsp;{&quot;code&quot;:200,&quot;info&quot;:&quot;Successful&quot;,&quot;data&quot;:[]}
-&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;实参数据:&nbsp;&#039;,&nbsp;json_encode($params[&#039;result&#039;]),&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
-&nbsp;&nbsp;&nbsp;&nbsp;//修改结果集数据
-&nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;data&#039;]&nbsp;=&nbsp;array(1,&nbsp;2,&nbsp;3);
-&nbsp;&nbsp;&nbsp;&nbsp;//抛出可捕捉异常
-&nbsp;&nbsp;&nbsp;&nbsp;of::work(401,&nbsp;&#039;工作异常不会抛错&#039;,&nbsp;array(4,&nbsp;5,&nbsp;6));
-&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;false&nbsp;回滚工作,&nbsp;不写正常提交
-&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;false;
-});
-
-//打印结果集&nbsp;{&quot;code&quot;401,&quot;info&quot;:&quot;工作异常不会抛错&quot;,&quot;data&quot;:[4,5,6]}
-echo&nbsp;json_encode($result);</pre>
         </div>
     </div>
     <h2 class="bottomBorder arguement">

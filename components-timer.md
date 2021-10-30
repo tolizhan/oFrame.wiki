@@ -23,7 +23,7 @@
             <pre class="block">任务参数&nbsp;&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;time&#039;&nbsp;:&nbsp;执行时间,&nbsp;五年内的秒数=xx后秒执行,&nbsp;其它=指定时间戳或时间格式
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;:&nbsp;框架标准的回调&nbsp;<font color="red">接收 &quot;自身&quot; 数组做系统参数,可以修改其变量,如try,达到定时执行效果 </font>
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大并发
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大并发,&nbsp;[]=指定并发ID(最小值1)
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;try&#039;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;默认[],&nbsp;如:[100,&nbsp;100,&nbsp;...]
 }</pre>
         </div>
@@ -33,7 +33,7 @@
 &nbsp;*&nbsp;<font color="red">本函数内部会自动运行定时器, 如果定时器进程经常被系统杀死,</font>
 &nbsp;*&nbsp;<font color="red">可以在常用页面使用of_base_com_timer::timer()手动运行</font>
 &nbsp;*&nbsp;_of.com.timer&nbsp;为计划任务的配置
-&nbsp;*&nbsp;<font color="red">如果 _of.com.timer.adapter 为 mysql, 需要下面的语句创建表, 也可以在 time 上做分区</font>
+&nbsp;*&nbsp;<font color="red">如果 _of.com.timer.task.adapter 为 mysql, 需要下面的语句创建表, 也可以在 time 上做分区</font>
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CREATE&nbsp;TABLE&nbsp;`_of_com_timer`&nbsp;(
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`hash`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;&#039;&nbsp;COMMENT&nbsp;&#039;唯一标识符(十六进制时间戳+回调序列化的md5)&#039;,
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`time`&nbsp;int(11)&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;0&#039;&nbsp;COMMENT&nbsp;&#039;执行时间戳&#039;,

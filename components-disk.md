@@ -30,14 +30,14 @@ of_base_com_disk::file(ROOT_DIR&nbsp;.&nbsp;&#039;/test.txt&#039;,&nbsp;true);&n
 $fp&nbsp;=&nbsp;of_base_com_disk::file(ROOT_DIR&nbsp;.&nbsp;&#039;/test.txt&#039;,&nbsp;null,&nbsp;null);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取独享锁连接
 of_base_com_disk::file($fp,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//独享锁读取文本</pre>
     </div>
-    <h2 class="bottomBorder arguement">
+    <h2 id="lock" class="bottomBorder arguement">
         of_base_com_disk::lock($name, $lock = LOCK_EX)
         <span class="fontSize">为并发流程创建独占通道</span>
     </h2>
     <ul class="block">
         <li>
             <div class="arguement bottomBorder">name<span>string</span></div>
-            锁通道标识
+            锁通道标识, 推荐使用一个&quot;::&quot;分组来提升性能
         </li>
         <li>
             <div class="arguement bottomBorder">lock<span>int</span></div>
@@ -51,8 +51,8 @@ of_base_com_disk::file($fp,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
 &nbsp;*&nbsp;成功返回true,&nbsp;失败返回false
 &nbsp;*&nbsp;使用类似&nbsp;LOCK_EX&nbsp;|&nbsp;LOCK_NB&nbsp;方式尝试加锁
 &nbsp;*/
-of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_EX);&nbsp;&nbsp;&nbsp;&nbsp;//打开demo标识独享锁
-of_base_com_disk::lock(&#039;demo&#039;,&nbsp;LOCK_UN);&nbsp;&nbsp;&nbsp;&nbsp;//关闭demo标识独享锁</pre>
+of_base_com_disk::lock(&#039;group::demo&#039;,&nbsp;LOCK_EX);&nbsp;&nbsp;&nbsp;&nbsp;//打开demo标识独享锁
+of_base_com_disk::lock(&#039;group::demo&#039;,&nbsp;LOCK_UN);&nbsp;&nbsp;&nbsp;&nbsp;//关闭demo标识独享锁</pre>
     </div>
     <h2 class="bottomBorder arguement">
         of_base_com_disk::each(&amp;$dir, &amp;$data, $type = null)

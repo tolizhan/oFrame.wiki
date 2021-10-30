@@ -21,7 +21,16 @@
         在网络正常的情况可能是IP6的问题, 在 /etc/resolv.conf 加上 options single-request-reopen 参数
     </div>
     <h2 class="bottomBorder">
-        服务器如何禁止浏览器的内存(from memory cache)与磁盘(rom disk cache)缓存
+        如何降低框架对网络磁盘的依赖
+    </h2>
+    <div class="block">
+        <div>一, 将所有 <a href="components-kv">kv 配置成非files模式</a>, 如redis模式, 注意 default 和 _ofSelf 有默认配置</div>
+        <div>二, 减少不必要 SESSION 生成, 如serv层的API, 可以<a href="helpManual-session">通过 _of.session.autoStart 配置</a></div>
+        <div>三, SESSION切到非files模式, 如kv<a href="components-disk#lock">(轻度依赖磁盘)</a>或db(不依赖磁盘), 最好用cookie绑定将files分布式独立存储</div>
+        <div>四, 动态计划任何切换到db模式, <a href="components-timer">_of.com.timer.task</a></div>
+    </div>
+    <h2 class="bottomBorder">
+        如何禁止浏览器的内存(from memory cache)与磁盘(rom disk cache)缓存
     </h2>
     <div class="block">
         设置响应头 Cache-Control 为 no-cache 便可, 如: apache 配置方法
@@ -35,7 +44,7 @@ LoadModule&nbsp;headers_module&nbsp;modules/mod_headers.so
 &lt;/FilesMatch&gt;</pre>
     </div>
     <h2 class="bottomBorder">
-        异步代码出现卡死该如何排查
+        如何排查异步代码卡死问题
     </h2>
     <div class="block">
         一, 设置&quot;脚本超时&quot;排查代码死循环, 超时后错误日志中会提示代码位置

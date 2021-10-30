@@ -9,25 +9,42 @@
     <div class="block">
         <span class="arguement"> download($filename = &#039;download&#039;, $charset = &#039;UTF-16LE&#039;) <span>以指定的文件名下载csv</span> </span>
         <div class="box">
-            <div class="arguement bottomBorder">filename<span>string</span></div>
-            <div class="block">
-                下载的文件名
-            </div>
+            <div class="arguement bottomBorder">filename<span>string, bool, array</span></div>
+            <pre class="block">
+&nbsp;含&quot;/&quot;字符串=存储到磁盘路径,
+&nbsp;其它字符串=下载文件名,
+&nbsp;false=关闭存储IO
+&nbsp;array=CSV数据,&nbsp;可以是一维(单行)或二维(多行)数组
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</pre>
             <div class="arguement bottomBorder">charset<span>string, null</span></div>
             <div class="block">
-                转化的字符集, 默认 &quot;UTF-16LE&quot;
+                转化的字符集, 可设置 &quot;UTF-16LE&quot;, &quot;UTF-8&quot; 等编码
             </div>
         </div>
         <pre>
 &lt;?php
 /**
-&nbsp;*&nbsp;可以用下面&nbsp;addRow&nbsp;例子为所有已操作好的数组一次性下载
-&nbsp;*&nbsp;<font color="red">也可以像这个例子一样不占用内存,直接下载</font>
+&nbsp;*&nbsp;浏览器访问直接下载
 &nbsp;*/
-of_base_com_csv::download(&#039;文件名&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//如果第一行未提供文件名,&nbsp;那么使用默认文件名&quot;download.csv&quot;
-of_base_com_csv::download(array(&#039;1&#039;,&nbsp;&#039;3&#039;,&nbsp;2));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//第一行数据&nbsp;模拟循环
-of_base_com_csv::download(array(&#039;1&#039;,&nbsp;&#039;2&#039;,&nbsp;3));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//第二行数据&nbsp;<font color="red">非字符串的数字可以使用office的统计功能</font>
-?&gt;</pre>
+of_base_com_csv::download(&#039;文件名&#039;,&nbsp;&#039;UTF-16LE&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//指定下载文件名,&nbsp;设置为UTF-16LE编码
+of_base_com_csv::download(array(&#039;11&#039;,&nbsp;&#039;4&#039;,&nbsp;2));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//第一行数据&nbsp;<font color="red">字符串的数字可以防止过长数字变成科学记数</font>
+of_base_com_csv::download(array(&#039;12&#039;,&nbsp;&#039;3&#039;,&nbsp;3));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//第二行数据&nbsp;<font color="red">非字符串的数字可以使用office的统计功能</font>
+of_base_com_csv::download(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//二维数据演示
+&nbsp;&nbsp;&nbsp;&nbsp;array(&#039;21&#039;,&nbsp;&#039;2&#039;,&nbsp;4),
+&nbsp;&nbsp;&nbsp;&nbsp;array(&#039;22&#039;,&nbsp;&#039;1&#039;,&nbsp;5)
+));
+
+/**
+&nbsp;*&nbsp;生成CSV文件到磁盘
+&nbsp;*/
+of_base_com_csv::download(ROOT_DIR&nbsp;.&nbsp;&#039;/test.csv&#039;);&nbsp;&nbsp;//提供一个磁盘路径
+of_base_com_csv::download(array(&#039;11&#039;,&nbsp;&#039;3&#039;,&nbsp;3));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//单行数据演示
+of_base_com_csv::download(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//二维数据演示
+&nbsp;&nbsp;&nbsp;&nbsp;array(&#039;21&#039;,&nbsp;&#039;2&#039;,&nbsp;4),
+&nbsp;&nbsp;&nbsp;&nbsp;array(&#039;22&#039;,&nbsp;&#039;1&#039;,&nbsp;5)
+));
+of_base_com_csv::download(false);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//关闭存储的文件IO&nbsp;<font color="red">结束时记得调用此方法</font>
+</pre>
         <span class="arguement"> &amp;toString($path = null, $charset = &#039;UTF-16LE&#039;) <span>整理csv数组成字符串</span> </span>
         <div class="box">
             <div class="arguement bottomBorder">path<span>string</span></div>
@@ -101,7 +118,7 @@ of_base_com_csv::download(&#039;文件名&#039;);</pre>
             <pre class="block">
 str=自定文件编码,&nbsp;如:&nbsp;&quot;UTF-8&quot;,&nbsp;&quot;UTF-16LE&quot;
 null=自动识别&nbsp;UTF-8&nbsp;UTF-16LE&nbsp;和&nbsp;配置_of.charset&nbsp;字符集
-false=主动结束循环解析,&nbsp;是否IO占用的资源</pre>
+false=主动结束循环解析,&nbsp;释放IO占用的资源</pre>
         </div>
         <pre>
 &lt;?php

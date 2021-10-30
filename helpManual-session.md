@@ -8,6 +8,7 @@
             <li><font color="red">使用 $_SESSION 超全局变量正常操作会话数据</font></li>
             <li>框架配置preloaded加入&quot;of_base_session_base&quot;启动</li>
             <li>通过 _of.session 调整会话方式, 目前提供 files, mysql 和 kv 三种</li>
+            <li>通过 _of.session.autoStart 可通过正则方式自动启动SESSION, <font color="red">屏蔽API等不必要的启动</font></li>
             <li>可以在 of_dir . &#039;/accy/session&#039; 中编写新的会话方式</li>
             <li>因 php 5.2 的 bug 问题, <font color="red">开启 session 改用 session_open()</font>, 其它版本可不用此方法</li>
             <li><font color="red">对接文件要继承 of_base_session_base 并实现以下方法</font></li>
