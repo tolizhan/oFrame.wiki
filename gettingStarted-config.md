@@ -117,6 +117,8 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;rootUrl&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;null,
 &nbsp;&nbsp;&nbsp;&nbsp;//配置文件路径,&nbsp;数组=动态配置{动态键&nbsp;:&nbsp;配置路径},&nbsp;字符串=等同{&quot;0&quot;&nbsp;:&nbsp;全局配置}
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;config&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/demo/config/config.php&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;//节点名称,&nbsp;以此区别不同分布式节点,&nbsp;默认&nbsp;$_SERVER[&#039;SERVER_ADDR&#039;]+php_uname()
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;nodeName&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;$_SERVER[&#039;SERVER_ADDR&#039;]&nbsp;.&nbsp;php_uname(),
 &nbsp;&nbsp;&nbsp;&nbsp;//系统时区,&nbsp;设置php支持的时区(如:&nbsp;Europe/London&nbsp;支持夏令时),&nbsp;读取格式为&nbsp;&plusmn;00:00
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;timezone&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;PRC&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;//统一调试模式,&nbsp;true=开发环境,&nbsp;null=测试环境,&nbsp;false=生产环境,&nbsp;字符串=切换开发环境密码
@@ -138,7 +140,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;db&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#单数据库混合写法
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//*
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库连接方式(mysqlPdo,&nbsp;mysqli,&nbsp;mysql)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库连接方式(mysqlPdo,&nbsp;mysqli,&nbsp;mysql,&nbsp;tidb)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;adapter&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;mysqli&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库连接参数
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
@@ -153,8 +155,13 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;timezone&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;true,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置隔离级别,&nbsp;&quot;&quot;=跟随系统,&nbsp;&quot;READ&nbsp;UNCOMMITTED&quot;,&nbsp;&quot;READ&nbsp;COMMITTED&quot;,&nbsp;&quot;REPEATABLE&nbsp;READ&quot;,&nbsp;&quot;SERIALIZABLE&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;isolation&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;READ&nbsp;COMMITTED&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//跟踪死锁与超时(需mysql&nbsp;&gt;=&nbsp;5.5,&nbsp;PROCESS权限),&nbsp;默认n=0关闭,&nbsp;n&gt;0记录前n条加锁SQL,&nbsp;n&lt;0不记录SQL
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;errorTrace&#039;&nbsp;=&gt;&nbsp;0,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//跟踪死锁与超时(需mysql&nbsp;&gt;=&nbsp;5.5,&nbsp;PROCESS权限)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;errorTrace&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//默认n=0关闭,&nbsp;n&gt;0记录前n条加锁SQL,&nbsp;n&lt;0不记录SQL
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//正则匹配加锁SQL,&nbsp;针对性跟踪表有利于提升系统性能
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;@.@&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//是否长连接
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;persistent&#039;&nbsp;=&gt;&nbsp;false
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)

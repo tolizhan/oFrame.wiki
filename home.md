@@ -15,7 +15,7 @@
             <a target="_blank" href="https://github.com/tolizhan/oFrame/blob/master/changelog.txt">变更日志</a>
             <br>
             <ul class="block">
-                <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/solution.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.0.x</a></li>
+                <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/solution.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.1.x</a></li>
                 <li>它基于MVCS, 同时<a href="FAQ-architect">支持多种架构模式</a></li>
                 <li>它拥有简洁的<a href="helpManual-controller#work">开发方式</a>, 巧思的<a href="helpManual-htmlTpl">模板引擎</a></li>
                 <li>它支持原生的<a href="components-timer">并发操作</a>, 分布式<a href="components-mq">消息队列</a></li>

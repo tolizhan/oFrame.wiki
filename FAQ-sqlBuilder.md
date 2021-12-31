@@ -11,14 +11,12 @@
             <li>实例化一个对象, 然后按照SQL的结构调用对应方法, 要求调用时要知道如何写SQL</li>
             <li>不断连贯操作的方法调用, 不仅要学习一种语法, 而且浪费性能</li>
             <li>简单的构造调用不如一条SQL语法简洁, 复杂的构造调用不如一条SQL可读性强</li>
-            <li>使用这样的构造器, 难道只是为了一句&quot;面向对象&quot;吗?</li>
         </ol>
         <h4 class="arguement">而我们更倾向这样的</h4>
         <ol>
-            <li>一个类似 ORM(JPA, Hibernate, Mybatis) 的, 却是面向数据的</li>
             <li>使用起来, 像是给一个封装好的方法传递参数</li>
             <li>一个真正的, 不需要知道SQL结构, 只需照顾业务需求的</li>
-            <li>或许应该叫它 DRM(Data Relational Mapping)</li>
+            <li>对应ORM 或许应该叫它 DRM(Data Relational Mapping)</li>
         </ol>
     </div>
     <h2 class="bottomBorder">

@@ -112,13 +112,14 @@ return&nbsp;array(
     </div>
     <h2 class="bottomBorder arguement">
         of_base_com_timer::data($data = true, $cIds = null, $call = null)
-        <span class="fontSize">为并发回调提供共享数据</span>
+        <span class="fontSize">为并发提供共享数据</span>
     </h2>
     <div class="block">
         <div class="box">
             <div class="arguement bottomBorder">data<span>null bool array</span></div>
             <pre class="block">
-读写数据,&nbsp;仅运行进程可修改自身数据
+读写数据,&nbsp;仅运行进程可修改清空自身数据
+&nbsp;&nbsp;&nbsp;&nbsp;null=不读数据,&nbsp;仅关注运行状态使用
 &nbsp;&nbsp;&nbsp;&nbsp;true=读取数据
 &nbsp;&nbsp;&nbsp;&nbsp;false=清空读取,&nbsp;读取数据后清空原始数据
 &nbsp;&nbsp;&nbsp;&nbsp;数组=单层替换,&nbsp;将数组键的值替换对应共享数据键的值</pre>
@@ -149,7 +150,6 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;并发ID,&nbsp;从小到大排序&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;isRun&quot;&nbsp;:&nbsp;是否运行,&nbsp;true=运行,&nbsp;false=停止
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sort&quot;&nbsp;&nbsp;:&nbsp;在返回列表中的位置,&nbsp;从0开始
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;wRes&quot;&nbsp;&nbsp;:&nbsp;写资源,&nbsp;data为true时有效
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;:&nbsp;并发所存修改前的数据
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 }</pre>
@@ -189,7 +189,7 @@ print_r(of_base_com_timer::data(null,&nbsp;true,&nbsp;&#039;/&#039;&nbsp;.&nbsp;
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;}
 &nbsp;*&nbsp;type为2时&nbsp;:&nbsp;分布定时器&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;服务器IP&nbsp;:&nbsp;{}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;节点名称&nbsp;:&nbsp;{}
 &nbsp;*&nbsp;}
 &nbsp;*&nbsp;type其它时&nbsp;:&nbsp;如1+2为3时&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;concurrent&quot;&nbsp;&nbsp;:&nbsp;type为1的结构,

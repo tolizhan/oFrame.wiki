@@ -122,14 +122,14 @@ CREATE&nbsp;TABLE&nbsp;`_of_com_mq`&nbsp;(
 &nbsp;&nbsp;&nbsp;&nbsp;`msgId`&nbsp;char(100)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息ID&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`data`&nbsp;mediumtext&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;队列数据&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`syncCount`&nbsp;int(11)&nbsp;UNSIGNED&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;已同步次数&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`updateTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;消息最后更新时间&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`createTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;消息首次创建时间&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`createTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;生成时间&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;`updateTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;消费时间,&nbsp;2001为删除&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`syncLevel`&nbsp;int(11)&nbsp;UNSIGNED&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;同步等级,&nbsp;数值越大优先级越低&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`lockTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;锁定时间,&nbsp;每&nbsp;syncLevel&nbsp;*&nbsp;5&nbsp;分钟重试&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;`lockMark`&nbsp;char(32)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;锁定时生成的唯一ID&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(`type`,`mark`)&nbsp;USING&nbsp;BTREE,
-&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;`consumer`&nbsp;(`type`,`lockTime`,`queue`)&nbsp;USING&nbsp;BTREE
-)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8mb4&nbsp;COMMENT=&#039;消息队列表&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;`idx_consumer`&nbsp;(`type`,`lockTime`,`queue`)&nbsp;USING&nbsp;BTREE
+)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8&nbsp;COMMENT=&#039;消息队列表&#039;
 /*!50100&nbsp;PARTITION&nbsp;BY&nbsp;KEY&nbsp;(`type`)&nbsp;PARTITIONS&nbsp;251&nbsp;*/;
 
 <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/mqMysqlUpdate.zip">下载 of &lt; 200228 mysql模式消息队列升级包: </a>两种升级方式选其一
@@ -143,28 +143,20 @@ CREATE&nbsp;TABLE&nbsp;`_of_com_mq`&nbsp;(
     </h2>
     <ul class="block">
         <li>
-            <div class="arguement bottomBorder">keys<span>string array</span></div>
-            消息定位<br>
-事务操作: null=开启事务, true=提交事务, false=回滚事务<br>
-生产消息: 字符串=指定消息类型, 数组=[消息类型, 消息ID(null=自动生成), 延迟秒数]
-        </li>
-        <li>
-            <div class="arguement bottomBorder">data</div>
-            消息数据<br>
-事务操作: 代替 pool 参数, 指定消息队列池<br>
-生产消息: null=删除 [消息类型, 消息ID] 指定的信息, 其它=消息数据(包括数组)
-        </li>
-        <li>
-            <div class="arguement bottomBorder">pool<span>string</span></div>
-            消息队列池<br>
-事务操作: 代替 bind 参数, 指定数据库连接池<br>
-生产消息: 指定消息队列池
-        </li>
-        <li>
-            <div class="arguement bottomBorder">bind<span>string null</span></div>
-            事务数据库<br>
-事务操作:  被 pool 代替, null=默认绑定, &quot;&quot;=内部事务<br>
-生产消息: &quot;&quot;=绑定到内部事务, 字符串=绑定数据池同步事务
+            <pre class="block">
+事务操作&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;keys&nbsp;:&nbsp;null=开启事务,&nbsp;true=提交事务,&nbsp;false=回滚事务
+&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;指定消息队列池
+&nbsp;&nbsp;&nbsp;&nbsp;pool&nbsp;:&nbsp;指定数据库连接池
+生产消息,&nbsp;单条模式&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;keys&nbsp;:&nbsp;字符串=指定消息类型,&nbsp;数组=[消息类型,&nbsp;消息ID,&nbsp;延迟秒数]
+&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;null=删除&nbsp;[消息类型,&nbsp;消息ID]&nbsp;指定的信息,&nbsp;其它=消息数据
+&nbsp;&nbsp;&nbsp;&nbsp;pool&nbsp;:&nbsp;指定消息队列池
+&nbsp;&nbsp;&nbsp;&nbsp;bind&nbsp;:&nbsp;&quot;&quot;=绑定到内部事务,&nbsp;字符串=绑定数据池同步事务
+生产消息,&nbsp;批量模式&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;keys&nbsp;:&nbsp;批量消息,&nbsp;[{&quot;keys&quot;&nbsp;:&nbsp;单条模式keys结构,&nbsp;&quot;data&quot;&nbsp;:&nbsp;单条模式data结构},&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;指定消息队列池
+&nbsp;&nbsp;&nbsp;&nbsp;pool&nbsp;:&nbsp;指定数据库连接池</pre>
         </li>
         <pre>
 #_of.com.mq&nbsp;配置结构
@@ -236,8 +228,12 @@ public&nbsp;function&nbsp;mqTest($params&nbsp;=&nbsp;null)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;异步并发消息回调将在此文件中写入数据:&nbsp;&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ROOT_DIR&nbsp;.&nbsp;OF_DATA&nbsp;.&nbsp;&#039;/mqTest.txt&#039;;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L::sql(null);
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//queue1&nbsp;与&nbsp;queue2&nbsp;将同时收到信息
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of_base_com_mq::set(array(&#039;key&#039;,&nbsp;&#039;消息ID&#039;),&nbsp;&#039;消息信息(可传数组)&#039;,&nbsp;&#039;exchange&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//批量创建消息队列,&nbsp;queue1&nbsp;与&nbsp;queue2&nbsp;将同时收到信息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of_base_com_mq::set(array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array(&#039;keys&#039;&nbsp;=&gt;&nbsp;&#039;key&#039;,&nbsp;&#039;data&#039;&nbsp;=&gt;&nbsp;array(1,&nbsp;2,&nbsp;3)),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array(&#039;keys&#039;&nbsp;=&gt;&nbsp;array(&#039;key&#039;),&nbsp;&#039;data&#039;&nbsp;=&gt;&nbsp;array(4,&nbsp;5,&nbsp;6)),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array(&#039;keys&#039;&nbsp;=&gt;&nbsp;array(&#039;key1&#039;,&nbsp;&#039;延迟ID&#039;,&nbsp;600),&nbsp;&#039;data&#039;&nbsp;=&gt;&nbsp;&#039;消息信息(可传数组)&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),&nbsp;&#039;exchange&#039;);
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//因&nbsp;queue2&nbsp;没有&nbsp;key1&nbsp;键,&nbsp;所以仅&nbsp;queue1&nbsp;会收到信息
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of_base_com_mq::set(array(&#039;key1&#039;,&nbsp;&#039;消息ID&#039;),&nbsp;&#039;消息信息(可传数组)&#039;,&nbsp;&#039;exchange&#039;);
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L::sql(true);

@@ -107,8 +107,18 @@ of_db::sql(&#039;<font color="red">/*call*/</font>SELECT&nbsp;1&nbsp;a;SELECT&nb
     <div class="block">
         <h4 class="arguement">
             框架配置 db.xxx.params.errorTrace 开关
-            <span><font color="red">默认n=0关闭, n&gt;0记录前n条加锁SQL, n&lt;0不记录SQL</font></span>
         </h4>
+        <div class="box">
+            <pre class="block">
+/*
+&nbsp;*&nbsp;错误跟踪(errorTrace)配置结构&nbsp;:&nbsp;数字=记录所有加锁SQL的前n条,&nbsp;数组=[
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//默认n=0关闭,&nbsp;n&gt;0记录前n条加锁SQL,&nbsp;n&lt;0不记录SQL
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//正则匹配加锁SQL,&nbsp;针对性跟踪表有利于提升系统性能
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;@.@&#039;
+&nbsp;*&nbsp;]
+&nbsp;*/</pre>
+        </div>
         <div class="box">
             <div class="arguement bottomBorder">跟踪超时错误代码逻辑(需mysql &gt;= 5.5 和 PROCESS权限)</div>
             <pre class="block">
@@ -134,17 +144,18 @@ of_db::sql(&#039;<font color="red">/*call*/</font>SELECT&nbsp;1&nbsp;a;SELECT&nb
 &nbsp;*&nbsp;}
 &nbsp;*/
 <font color="red">以下日志说明 :</font>
-1.&nbsp;连接&quot;114&quot;在&quot;2020-09-05&nbsp;13:37:21&quot;被连接&quot;111&quot;和&quot;112&quot;阻塞了&quot;9&quot;秒
-2.&nbsp;连接&quot;112&quot;在&quot;2020-09-05&nbsp;13:37:20&quot;被连接&quot;111&quot;阻塞了&quot;10&quot;秒
+1.&nbsp;连接&quot;114&quot;在&quot;2020-09-05&nbsp;13:37:21&quot;被连接&quot;112&quot;阻塞了&quot;9&quot;秒
+2.&nbsp;连接&quot;112&quot;在&quot;2020-09-05&nbsp;13:37:10&quot;被连接&quot;110&quot;阻塞了&quot;8&quot;秒
+3.&nbsp;连接&quot;112&quot;在&quot;2020-09-05&nbsp;13:37:20&quot;被连接&quot;111&quot;阻塞了&quot;10&quot;秒
 Array(
 &nbsp;&nbsp;&nbsp;&nbsp;[requestId]&nbsp;=&gt;&nbsp;114
 &nbsp;&nbsp;&nbsp;&nbsp;[lockInfo]&nbsp;=&gt;&nbsp;Array(
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2020-09-05&nbsp;13:37:21@111]&nbsp;=&gt;&nbsp;Array(
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[rWait]&nbsp;=&gt;&nbsp;9
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2020-09-05&nbsp;13:37:21@112]&nbsp;=&gt;&nbsp;Array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[rWait]&nbsp;=&gt;&nbsp;9
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[bInfo]&nbsp;=&gt;&nbsp;Array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2020-09-05&nbsp;13:37:10@110]&nbsp;=&gt;&nbsp;Array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[rWait]&nbsp;=&gt;&nbsp;8
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2020-09-05&nbsp;13:37:20@111]&nbsp;=&gt;&nbsp;Array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[rWait]&nbsp;=&gt;&nbsp;10
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)

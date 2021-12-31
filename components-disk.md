@@ -13,13 +13,24 @@
         </li>
         <li>
             <div class="arguement bottomBorder">data<span>string, array, boolean, null</span></div>
-            文件数据,false(默认)=读取数据,true=会用unserialize转化,null=返回文件链接源,字符串=写入数据,数组=会用serialize转化
+            <pre class="block">
+数据流&nbsp;:&nbsp;null=返回文件链接源
+写入时&nbsp;:&nbsp;字符串=写入数据,&nbsp;数组=会用serialize转化
+读取时&nbsp;:&nbsp;false=读取数据,true=会用unserialize转化</pre>
         </li>
         <li>
             <div class="arguement bottomBorder">protected<span>boolean, null</span></div>
-            数据流 : true=写入锁,false=读取锁,null=尾部写入锁;<br> 
-            写入时 : true=向写入的字符串前追加&quot;&lt;?php exit; ?&gt; &quot;15个字符,false=不追加,null=尾部写入<br> 
-            读取时 : true=文件已写入&quot;&lt;?php exit; ?&gt; &quot;保护, false=文件没写入保护示
+            <pre class="block">
+数据流&nbsp;:&nbsp;true=写入锁,false=读取锁,null=尾部写入锁
+写入时&nbsp;:&nbsp;true=向写入的字符串前追加&quot;&lt;?php&nbsp;exit;&nbsp;?&gt;&nbsp;&quot;15个字符,false=不追加,null=尾部写入
+读取时&nbsp;:&nbsp;true=文件已写入&quot;&lt;?php&nbsp;exit;&nbsp;?&gt;&nbsp;&quot;保护,&nbsp;false=文件没写入保护</pre>
+        </li>
+        <li>
+            <div class="arguement bottomBorder">返回值</div>
+            <pre class="block">
+数据流&nbsp;:&nbsp;成功=资源,&nbsp;失败=false
+写入时&nbsp;:&nbsp;成功=true,&nbsp;失败=false
+读取时&nbsp;:&nbsp;成功=数据,&nbsp;失败=null,&nbsp;反序列失败=异常</pre>
         </li>
     </ul>
     <div class="block">

@@ -52,7 +52,7 @@ of::dispatch(&#039;demo_test&#039;,&nbsp;&#039;demo&#039;,&nbsp;false);</pre>
             </li>
             <li>
                 <div class="arguement bottomBorder">default</div>
-                默认值,没读到数据时,设置的值
+                默认值,没读到数据时,替换原值做为以后使用
             </li>
             <li>
                 <div class="arguement bottomBorder">action<span>string</span></div>
@@ -223,7 +223,7 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
             <div class="arguement bottomBorder">参数使用说明</div>
             <pre class="block">
 描述&nbsp;:&nbsp;管理工作流程,&nbsp;独立的&nbsp;时间&nbsp;队列&nbsp;错误及事务,&nbsp;让代码更简洁
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;工作可以嵌套,&nbsp;产生任何错误,&nbsp;事务都会回滚,&nbsp;<font color="red">每个工作都会占用独立数据库连接资源</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;工作可以嵌套,&nbsp;产生任何错误,&nbsp;事务都会回滚,&nbsp;<font color="red">避免无意的嵌套, 每个工作都会占用独立数据库连接资源</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以使用&nbsp;try&nbsp;catch&nbsp;或&nbsp;回调方式&nbsp;开始一个工作
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以获取&nbsp;当前工作开始时间&nbsp;与&nbsp;产生的错误
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;可以抛出&nbsp;工作异常&nbsp;并通过捕获简化代码逻辑
@@ -232,11 +232,12 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;监听数据库连接,&nbsp;产生问题会自动回滚,&nbsp;数组=[连接池,&nbsp;...],&nbsp;null=自动监听
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;功能参数
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int=增加数据监控,&nbsp;0为当前工作,&nbsp;1=父层工作...,&nbsp;指定工作不存在抛出异常
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;框架回调结构=回调模式创建工作,&nbsp;不需要&nbsp;try&nbsp;catch
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;回调返回&nbsp;false&nbsp;时,&nbsp;则回滚工作,&nbsp;接收参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;框架回调结构=回调模式创建工作,&nbsp;不需要&nbsp;try&nbsp;catch,&nbsp;回调接收(params)参数&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;&amp;标准结果集
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;:&nbsp;&amp;标准结果集中的data数据
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false&nbsp;时,&nbsp;回滚工作,&nbsp;等同&nbsp;of::work(200,&nbsp;&#039;Successful&#039;,&nbsp;params[&#039;data&#039;])
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;array&nbsp;时,&nbsp;赋值data,&nbsp;等同&nbsp;params[&#039;data&#039;]&nbsp;=&nbsp;array;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;null=启动集成工作,&nbsp;统一监听子孙工作事务,&nbsp;启动时自动设置自动监听
 
 &nbsp;&nbsp;&nbsp;&nbsp;#结束工作(布尔)
@@ -329,7 +330,7 @@ $result&nbsp;=&nbsp;of::work(array(&#039;default&#039;),&nbsp;function&nbsp;($pa
 &nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;data&#039;]&nbsp;=&nbsp;array(1,&nbsp;2,&nbsp;3);
 &nbsp;&nbsp;&nbsp;&nbsp;//抛出可捕捉异常
 &nbsp;&nbsp;&nbsp;&nbsp;of::work(401,&nbsp;&#039;工作异常不会抛错&#039;,&nbsp;array(4,&nbsp;5,&nbsp;6));
-&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;false&nbsp;强制回滚工作,&nbsp;<font color="red">不写产生错误时回滚</font>
+&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;false&nbsp;回滚工作,&nbsp;<font color="red">不写产生错误时回滚</font>,&nbsp;返回&nbsp;array&nbsp;等同赋值到&nbsp;$params[&#039;data&#039;]
 &nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;false;
 });
 

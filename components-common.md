@@ -31,8 +31,10 @@
 <font color="red">&lt;!-- img标签请求参数说明 <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/components/common_captcha.jpg" class="right">
 _GET[a]       : 获取验证码固定为captcha
 _GET[key]     : 指定验证的key,如 key=hh
-_GET[width]   : 指定宽度,如 width=60
-_GET[height]  : 指定高度,如 height=20
+_GET[noise]   : 干扰像素,默认 noise=0.0
+_GET[width]   : 指定宽度,默认 width=60
+_GET[height]  : 指定高度,默认 height=20
+_GET[length]  : 字符个数,默认 length=4
 _GET[bgColor] : 指定背景色,如 bgColor = FFFFFF 白色背景
 --&gt;</font>
 &lt;input&nbsp;id=&quot;captcha&quot;&nbsp;type=&quot;text&quot;&nbsp;/&gt;
