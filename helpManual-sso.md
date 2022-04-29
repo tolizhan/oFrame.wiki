@@ -35,16 +35,26 @@
         </ol>
         <pre>
 &lt;?php
-if(&nbsp;$temp&nbsp;=&nbsp;of_base_sso_tool::check(true)&nbsp;)&nbsp;{
+if&nbsp;($temp&nbsp;=&nbsp;of_base_sso_tool::check(true))&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;登录帐号:&nbsp;&#039;,&nbsp;$temp,&nbsp;&quot;&lt;br&gt;\n&quot;;
 &nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;拥有权限:&nbsp;&#039;,&nbsp;of_base_sso_tool::role(&#039;test&#039;)&nbsp;?&nbsp;&#039;有权&#039;&nbsp;:&nbsp;&#039;无权&#039;,&nbsp;&quot;&lt;br&gt;\n&quot;;
-&nbsp;&nbsp;&nbsp;&nbsp;//echo&nbsp;&#039;后台退出:&nbsp;&#039;,&nbsp;of_base_sso_tool::logout();
-}&nbsp;else&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//未登录
-&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;后台登录:&nbsp;&#039;,&nbsp;of_base_sso_tool::login(array(&#039;user&#039;&nbsp;=&gt;&nbsp;&#039;admin&#039;,&nbsp;&#039;pwd&#039;&nbsp;=&gt;&nbsp;&#039;123456&#039;));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//登录帐号
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;后台退出:&nbsp;&#039;,&nbsp;of_base_sso_tool::logout();
+//未登录
+}&nbsp;else&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;后台登录:&nbsp;&#039;;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;//登录帐号
+&nbsp;&nbsp;&nbsp;&nbsp;$temp&nbsp;=&nbsp;of_base_sso_tool::login(array(&#039;user&#039;&nbsp;=&gt;&nbsp;&#039;admin&#039;,&nbsp;&#039;pwd&#039;&nbsp;=&gt;&nbsp;&#039;123456&#039;));
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;($temp&nbsp;===&nbsp;true)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;成功&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;if&nbsp;($temp&nbsp;===&nbsp;false)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;失败&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;错误&#039;;&nbsp;print_r($temp);
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
 </pre>
     </div>
-    <h2 class="bottomBorder arguement">跳转对接</h2>
+    <h2 class="bottomBorder arguement">跳转对接(推荐)</h2>
     <div class="block">
         <ol>
             <li>&quot;跳转对接&quot; 方式安全快速,所有登录均在SSO系统中完成</li>
@@ -52,12 +62,14 @@ if(&nbsp;$temp&nbsp;=&nbsp;of_base_sso_tool::check(true)&nbsp;)&nbsp;{
         </ol>
         <pre>
 &lt;?php
-if(&nbsp;$temp&nbsp;=&nbsp;of_base_sso_tool::check(false)&nbsp;)&nbsp;{
+if&nbsp;($temp&nbsp;=&nbsp;of_base_sso_tool::check(false))&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;登录帐号:&nbsp;&#039;,&nbsp;$temp,&nbsp;&quot;&lt;br&gt;\n&quot;;
-&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;拥有权限:&nbsp;&#039;,&nbsp;of_base_sso_tool::role(&#039;test&#039;)&nbsp;?&nbsp;&#039;有权&#039;&nbsp;:&nbsp;&#039;无权&#039;,&nbsp;&quot;&lt;br&gt;\n&quot;;
-&nbsp;&nbsp;&nbsp;&nbsp;//echo&nbsp;&#039;后台退出:&nbsp;&#039;,&nbsp;of_base_sso_tool::logout();
-}&nbsp;else&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//未登录
-&nbsp;&nbsp;&nbsp;&nbsp;header(&#039;Location:&nbsp;&#039;&nbsp;.&nbsp;of_base_sso_tool::login());&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//跳转登录
+&nbsp;&nbsp;&nbsp;&nbsp;//echo&nbsp;&#039;拥有权限:&nbsp;&#039;,&nbsp;sso::role(&#039;demo&#039;)&nbsp;?&nbsp;&#039;有权&#039;&nbsp;:&nbsp;&#039;无权&#039;,&nbsp;&quot;&lt;br&gt;\n&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;后台退出:&nbsp;&#039;,&nbsp;of_base_sso_tool::logout();
+//未登录
+}&nbsp;else&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//跳转登录
+&nbsp;&nbsp;&nbsp;&nbsp;header(&#039;Location:&nbsp;&#039;&nbsp;.&nbsp;of_base_sso_tool::login());
 }
 </pre>
     </div>
@@ -66,19 +78,19 @@ if(&nbsp;$temp&nbsp;=&nbsp;of_base_sso_tool::check(false)&nbsp;)&nbsp;{
         <span class="fontSize"><a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/ssoSdk.zip" target="_blank">下载php单文件封装包</a></span>
     </h2>
     <div class="block">
-        <h4 class="arguement">of_base_sso_tool::check($isApi = true, $space = &#039;default&#039;)<span>检查登录状态</span></h4>
+        <h4 class="arguement">of_base_sso_tool::check($isApi = true, $space = &#039;&#039;)<span>检查登录状态</span></h4>
         <div class="box">
             <div class="arguement bottomBorder">isApi<span>bool</span></div>
             登录类型, false = 跳转登录, true = 接口登录
             <div class="arguement bottomBorder">space<span>string</span></div>
-            验证登录的空间,不同登录空间之间的登录信息互不干扰
+            验证的空间, 指定时会更改默认空间, 默认default
         </div>
         <pre>&lt;?php
 of_base_sso_tool::check();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已登录返回登录帐号&nbsp;未登录返回false
 </pre>
     </div>
     <div class="block">
-        <h4 class="arguement">of_base_sso_tool::login($args = &#039;&#039;, $space = &#039;default&#039;)<span>登录用户</span></h4>
+        <h4 class="arguement">of_base_sso_tool::login($args = &#039;&#039;, $space = &#039;&#039;)<span>登录用户</span></h4>
         <div class="box">
             <div class="arguement bottomBorder">args<span>null string true array</span></div>
             null   = 验证当前用户是否登录<br>
@@ -90,24 +102,24 @@ of_base_sso_tool::check();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已登录返回�
         </div>
         <div class="box">
             <div class="arguement bottomBorder">space<span>string</span></div>
-            验证登录的空间,不同登录空间之间的登录信息互不干扰
+            指定空间, 默认使用&quot;default&quot;或check设置的值
         </div>
         <pre>&lt;?php
 of_base_sso_tool::login();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//true=成功,false=失败,数组=出错{&quot;state&quot;&nbsp;:&nbsp;状态码,&nbsp;&quot;msg&quot;&nbsp;:&nbsp;错误信息}
 </pre>
     </div>
     <div class="block">
-        <h4 class="arguement">of_base_sso_tool::logout($space = &#039;default&#039;)<span>退出登录用户</span></h4>
+        <h4 class="arguement">of_base_sso_tool::logout($space = &#039;&#039;)<span>退出登录用户</span></h4>
         <div class="box">
             <div class="arguement bottomBorder">space<span>string</span></div>
-            验证登录的空间,不同登录空间之间的登录信息互不干扰
+            指定空间, 默认使用&quot;default&quot;或check设置的值
         </div>
         <pre>&lt;?php
 of_base_sso_tool::logout();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已登录&nbsp;true&nbsp;未登录&nbsp;false
 </pre>
     </div>
     <div class="block">
-        <h4 class="arguement">&amp;of_base_sso_tool::user($key = null, $space = &#039;default&#039;)<span>获取当前登录用户信息</span></h4>
+        <h4 class="arguement">&amp;of_base_sso_tool::user($key = null, $space = &#039;&#039;)<span>获取当前登录用户信息</span></h4>
         <div class="box">
             <div class="arguement bottomBorder">key<span>null string</span></div>
             null = 返回完整的用户信息<br>
@@ -115,7 +127,7 @@ of_base_sso_tool::logout();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已登录&nbsp;
         </div>
         <div class="box">
             <div class="arguement bottomBorder">space<span>string</span></div>
-            验证登录的空间,不同登录空间之间的登录信息互不干扰
+            指定空间, 默认使用&quot;default&quot;或check设置的值
         </div>
         <pre>&lt;?php
 /**
@@ -158,21 +170,21 @@ of_base_sso_tool::user();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//已登录&nbsp;�
 </pre>
     </div>
     <div class="block">
-        <h4 class="arguement">of_base_sso_tool::role($role, $space = &#039;default&#039;)<span>验证权限</span></h4>
+        <h4 class="arguement">of_base_sso_tool::role($role, $space = &#039;&#039;)<span>验证权限</span></h4>
         <div class="box">
             <div class="arguement bottomBorder">role<span>string</span></div>
             验证权限的键值 <font color="red">推进使用 类名::方法@定位 的方式</font>
         </div>
         <div class="box">
             <div class="arguement bottomBorder">space<span>string</span></div>
-            验证登录的空间,不同登录空间之间的登录信息互不干扰
+            指定空间, 默认使用&quot;default&quot;或check设置的值
         </div>
         <pre>&lt;?php
 of_base_sso_tool::role(&#039;testRole&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//有权true&nbsp;无权false
 </pre>
     </div>
     <div class="block">
-        <h4 class="arguement">of_base_sso_tool::func($func, $data = array())<span>集成功能 <font color="red">需要 &quot;接口对接&quot; 权限</font></span></h4>
+        <h4 class="arguement">of_base_sso_tool::func($func, $data = array(), $space = &#039;&#039;)<span>集成功能 <font color="red">需要 &quot;接口对接&quot; 权限</font></span></h4>
         <div class="box">
             <div class="arguement bottomBorder">func<span>string</span></div>
             功能名
@@ -180,6 +192,10 @@ of_base_sso_tool::role(&#039;testRole&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
         <div class="box">
             <div class="arguement bottomBorder">data<span>array</span></div>
             对应功能的数据参数
+        </div>
+        <div class="box">
+            <div class="arguement bottomBorder">space<span>string</span></div>
+            指定空间, 默认使用&quot;default&quot;或check设置的值
         </div>
         <pre>&lt;?php
 /**
@@ -199,6 +215,15 @@ of_base_sso_tool::role(&#039;testRole&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;question&quot;&nbsp;:&nbsp;问题
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;answer&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回答
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;addUser&quot;&nbsp;:&nbsp;添加用户数据时&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;要添加的用户
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pwd&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;密码
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nick&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;昵称
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;notes&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;用户备注
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;可用状态,0=冻结,1=启用
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;question&quot;&nbsp;:&nbsp;问题
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;answer&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回答
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;}
 &nbsp;*&nbsp;返回结构&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;getUser&quot;&nbsp;:&nbsp;获取用户数据&nbsp;{
@@ -209,6 +234,10 @@ of_base_sso_tool::role(&#039;testRole&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;question&quot;&nbsp;:&nbsp;问题
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;setUser&quot;&nbsp;:&nbsp;修改用户数据时&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;:&nbsp;200
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;msg&quot;&nbsp;&nbsp;&nbsp;:&nbsp;操作成功
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;addUser&quot;&nbsp;:&nbsp;添加用户数据时&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;:&nbsp;200
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;msg&quot;&nbsp;&nbsp;&nbsp;:&nbsp;操作成功
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}

@@ -14,6 +14,30 @@
     <ul class="block">
         <li>
             <span class="arguement"> 
+                session($type = true) 
+                <span>开关SESSION</span>
+            </span>
+            <div class="box">
+                <div class="arguement bottomBorder">type<span>bool</span></div>
+                true=开启, false=关闭
+            </div>
+        </li>
+        <li>
+            <span class="arguement">
+                &amp;getText($string, $params = null)
+                <span>获取翻译文本, <a href="gettingStarted-language#phpGetText">参看多语言包</a></span>
+            </span>
+            <div class="box">
+                <div class="arguement bottomBorder">string<span>string</span></div>
+                指定需要翻译的文本
+            </div>
+            <div class="box">
+                <div class="arguement bottomBorder">params<span>array</span></div>
+                相关复选参数
+            </div>
+        </li>
+        <li>
+            <span class="arguement"> 
                 work($code, $info = &#039;&#039;, $data = array()) 
                 <span>
                     工作流 of::work 映射方法 
@@ -275,12 +299,6 @@ switch(&nbsp;$name&nbsp;)&nbsp;{
             <span class="arguement">
                 fireHook($type, $params = null)
                 <span>触发公有钩子 <a href="extension-structure">参看扩展开发</a></span>
-            </span>
-        </li>
-        <li>
-            <span class="arguement">
-                &amp;getText($string, $params = null) 
-                <span>获取翻译文本, <a href="gettingStarted-language#phpGetText">参看多语言包</a></span>
             </span>
         </li>
         <li>

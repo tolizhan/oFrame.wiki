@@ -69,7 +69,7 @@ return&nbsp;array(
         全局配置
     </h2>
     <div class="block">
-        全局配置文件的路径有框架配置中的config指定, 在全局配置里自定义各种配置和修改框架配置
+        全局配置文件的路径由框架配置中的config指定, 在全局配置里自定义各种配置和修改框架配置
         <pre>
 &lt;?php
 <font color="red">//修改框架配置文件中的 config 指定的路径文件</font>
@@ -117,7 +117,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;rootUrl&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;null,
 &nbsp;&nbsp;&nbsp;&nbsp;//配置文件路径,&nbsp;数组=动态配置{动态键&nbsp;:&nbsp;配置路径},&nbsp;字符串=等同{&quot;0&quot;&nbsp;:&nbsp;全局配置}
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;config&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/demo/config/config.php&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;//节点名称,&nbsp;以此区别不同分布式节点,&nbsp;默认&nbsp;$_SERVER[&#039;SERVER_ADDR&#039;]+php_uname()
+&nbsp;&nbsp;&nbsp;&nbsp;//节点名称,&nbsp;区别分布式不同节点,&nbsp;&quot;&quot;=不执行计划及队列等后台任务(用来分流后台任务与用户访问)
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;nodeName&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;$_SERVER[&#039;SERVER_ADDR&#039;]&nbsp;.&nbsp;php_uname(),
 &nbsp;&nbsp;&nbsp;&nbsp;//系统时区,&nbsp;设置php支持的时区(如:&nbsp;Europe/London&nbsp;支持夏令时),&nbsp;读取格式为&nbsp;&plusmn;00:00
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;timezone&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;PRC&#039;,
@@ -340,18 +340,24 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;),
 &nbsp;&nbsp;&nbsp;&nbsp;//单点登录
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;sso&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//单点登录所使用的数据库
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;dbPool&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;default&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//用户密码有效期(天),&nbsp;0=不限制,&nbsp;期满必须修改
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;expiry&#039;&nbsp;&nbsp;=&gt;&nbsp;90,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//开放注册,单点登录系统使用
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;openReg&#039;&nbsp;=&gt;&nbsp;true,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//对接网址,工具包使用,默认本机接口
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;url&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;null,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//对接帐号,工具包使用
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;name&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;sso&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//对接密码,工具包使用
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;key&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;123456&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//键为以&quot;@&quot;开头的正则,&nbsp;空间使用首次匹配的配置
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;@.@&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#服务端配置(非服务端删掉)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//单点登录所使用的数据库
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;dbPool&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;default&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//用户密码有效期(天),&nbsp;0=不限制,&nbsp;期满必须修改
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;expiry&#039;&nbsp;&nbsp;=&gt;&nbsp;90,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//开放注册,单点登录系统使用
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;openReg&#039;&nbsp;=&gt;&nbsp;true,
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#客户端配置(非客户端删掉)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//对接网址,工具包使用,默认本机接口
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;url&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//对接帐号,工具包使用
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;name&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;sso&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//对接密码,工具包使用
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;key&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;123456&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;&nbsp;&nbsp;&nbsp;),
 &nbsp;&nbsp;&nbsp;&nbsp;//系统组件
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;com&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(

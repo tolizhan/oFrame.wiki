@@ -118,7 +118,7 @@ return&nbsp;array(
         <div class="box">
             <div class="arguement bottomBorder">data<span>null bool array</span></div>
             <pre class="block">
-读写数据,&nbsp;仅运行进程可修改清空自身数据
+读写数据,&nbsp;仅可操作自身或未运行进程数据
 &nbsp;&nbsp;&nbsp;&nbsp;null=不读数据,&nbsp;仅关注运行状态使用
 &nbsp;&nbsp;&nbsp;&nbsp;true=读取数据
 &nbsp;&nbsp;&nbsp;&nbsp;false=清空读取,&nbsp;读取数据后清空原始数据
