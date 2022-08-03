@@ -87,7 +87,7 @@ $str&nbsp;=&nbsp;&#039;bcd&#039;;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;1&lt;/li&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;2&lt;/li&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul&nbsp;abc=&quot;操作&nbsp;<font color="red">$__del</font>&nbsp;真假动态显隐标签&quot;&nbsp;__del=&quot;$__del=&#039;&#039;&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;ul&nbsp;abc=&quot;操作&nbsp;<font color="red">$_vis</font>&nbsp;真假动态显(true)隐(false)标签&quot;&nbsp;__del=&quot;$_vis=&#039;&#039;&quot;&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;1&lt;/li&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;2&lt;/li&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/ul&gt;

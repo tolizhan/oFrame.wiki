@@ -231,7 +231,7 @@ while(&nbsp;$status&nbsp;=&nbsp;&amp;eachSql($sql,&nbsp;$data)&nbsp;)&nbsp;{
                     <div class="arguement bottomBorder">$sort<span>array</span></div>
                     <pre class="block">
 排序规则参数
-type未空时,&nbsp;按照sort键在data定位的值排序&nbsp;{
+type为空时,&nbsp;按照sort键在data定位的值排序&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;定位属性值&#039;.&#039;为分层&#039;`&#039;为转义符&nbsp;:&nbsp;<font color="red">去SORT_的array_multisort排序常量</font>,&nbsp;默认&quot;ASC,REGULAR&quot;,
 &nbsp;&nbsp;&nbsp;&nbsp;...
 }

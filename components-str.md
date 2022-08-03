@@ -161,7 +161,7 @@ class&nbsp;demo_ofControllers&nbsp;extends&nbsp;L
 &nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
     </div>
-    <h2 class="bottomBorder arguement">
+    <h2 id="uniqid" class="bottomBorder arguement">
         of_base_com_str::uniqid($prefix = &#039;&#039;, $isShow = true, $minLen = 3)
         <span class="fontSize">获取更具唯一性的ID</span>
     </h2>

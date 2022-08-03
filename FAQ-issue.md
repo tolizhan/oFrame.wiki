@@ -20,7 +20,7 @@
     <div class="block">
         在网络正常的情况可能是IP6的问题, 在 /etc/resolv.conf 加上 options single-request-reopen 参数
     </div>
-    <h2 class="bottomBorder">
+    <h2 id="IO" class="bottomBorder">
         如何降低框架对网络磁盘的依赖
     </h2>
     <div class="block">
@@ -67,6 +67,6 @@ file_get_contents(URL,&nbsp;false,&nbsp;stream_context_create(array(
 //推荐&nbsp;<a href="components-net">of_base_com_net::request</a>&nbsp;默认default_socket_timeout超时设置
 of_base_com_net::request(URL);</pre>
         三, 上述无效时, 添加&quot;调试代码&quot;, 记录每个节点位置, 再分析排查
-        <pre>linux&nbsp;通过&nbsp;ps&nbsp;-ef&nbsp;|&nbsp;grep&nbsp;index.php&nbsp;查看异步进程</pre>
+        <pre>linux&nbsp;查看异步进程&nbsp;printf&nbsp;&#039;%b\n\n&#039;&nbsp;$(ps&nbsp;-ef&nbsp;|&nbsp;grep&nbsp;index.php&nbsp;|&nbsp;sed&nbsp;&#039;s/&nbsp;/%20/g;s/%/\\x/g&#039;)</pre>
     </div>
 </div>

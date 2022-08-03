@@ -37,6 +37,47 @@
             </div>
         </li>
         <li>
+            <span class="arguement">
+                &amp;json($data, $mode = 1)
+                <span>安全的json, <a href="components-data#json">详细</a></span>
+            </span>
+            <div class="box">
+                <div class="arguement bottomBorder">data<span>string, array</span></div>
+                编码或解码的数据
+            </div>
+            <div class="box">
+                <div class="arguement bottomBorder">mode<span>int</span></div>
+                <pre class="block">
+位运算操作选项
+0=解码
+&nbsp;&nbsp;&nbsp;&nbsp;2=解码前去掉反斜杠
+1=编码
+&nbsp;&nbsp;&nbsp;&nbsp;2=编码后添加反斜杠</pre>
+            </div>
+        </li>
+        <li>
+            <span class="arguement">
+                uniqid($prefix = &#039;&#039;, $isShow = true, $minLen = 3)
+                <span>获取更具唯一性的ID, <a href="components-str#uniqid">详细</a></span>
+            </span>
+            <div class="box">
+                <div class="arguement bottomBorder">prefix<span>string</span></div>
+                编码前缀, 不同前缀并发互不影响, &#039;&#039;=全局32位小写唯一编码, 其它=系统级可排序唯一短编码
+            </div>
+            <div class="box">
+                <div class="arguement bottomBorder">isShow<span>int, bool, string</span></div>
+                <pre class="block">
+功能操作
+数字&nbsp;&nbsp;&nbsp;=&nbsp;代替minLen参数,
+布尔&nbsp;&nbsp;&nbsp;=&nbsp;显示前缀,&nbsp;true=显示,&nbsp;false=隐藏
+字符串&nbsp;=&nbsp;时间结构,&nbsp;用&quot;\&quot;转义,&nbsp;默认&quot;ymdHis&quot;,&nbsp;如:&nbsp;&quot;\y\m\dymd-&quot;</pre>
+            </div>
+            <div class="box">
+                <div class="arguement bottomBorder">minLen<span>int</span></div>
+                自增值最小长度, prefix不为空时有效, 默认3
+            </div>
+        </li>
+        <li>
             <span class="arguement"> 
                 work($code, $info = &#039;&#039;, $data = array()) 
                 <span>

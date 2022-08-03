@@ -42,8 +42,8 @@ $fp&nbsp;=&nbsp;of_base_com_disk::file(ROOT_DIR&nbsp;.&nbsp;&#039;/test.txt&#039
 of_base_com_disk::file($fp,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//独享锁读取文本</pre>
     </div>
     <h2 id="lock" class="bottomBorder arguement">
-        of_base_com_disk::lock($name, $lock = LOCK_EX)
-        <span class="fontSize">为并发流程创建独占通道</span>
+        of_base_com_disk::lock($name, $lock = 2)
+        <span class="fontSize">为并发流程创建独占通道, 工作中的锁会随工作结束而解锁</span>
     </h2>
     <ul class="block">
         <li>
@@ -52,7 +52,7 @@ of_base_com_disk::file($fp,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
         </li>
         <li>
             <div class="arguement bottomBorder">lock<span>int</span></div>
-            文件加锁方式 LOCK_EX, LOCK_SH, LOCK_UN, LOCK_NB
+            文件加锁方式 1=共享锁, 2=独享锁, 3=解除锁, 4=非堵塞(LOCK_NB)
         </li>
     </ul>
     <div class="block">
