@@ -22,6 +22,7 @@
 #检查连接是否正常(文本)
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 &nbsp;pool&nbsp;:&nbsp;固定&quot;ping&quot;
+&nbsp;val&nbsp;&nbsp;:&nbsp;默认null=未初始化返回false,&nbsp;true=初始化连接
 
 #查询事务最终提交状态(文本),&nbsp;当SQL执行失败,&nbsp;状态自动改false
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称

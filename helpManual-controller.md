@@ -261,7 +261,7 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 
 &nbsp;&nbsp;&nbsp;&nbsp;#工作信息(文本)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;info&quot;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;获取指定&quot;info&quot;信息,&nbsp;默认=获取全部,&nbsp;字符串=全部项里的键名
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;获取指定&quot;info&quot;信息,&nbsp;默认=3(1&nbsp;|&nbsp;2),&nbsp;1=工作ID,&nbsp;2=监听数据库,&nbsp;4=注入回调信息
 
 &nbsp;&nbsp;&nbsp;&nbsp;#延迟回调(文本)&nbsp;<font color="red">在工作事务提交前按队列顺序执行</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;defer&quot;
@@ -311,8 +311,12 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 
 &nbsp;&nbsp;&nbsp;&nbsp;#工作信息(&quot;info&quot;)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;不在工作中返回&nbsp;null
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;指定项存在,&nbsp;返回项信息
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;否则返回全部项&nbsp;{&quot;wuid&quot;&nbsp;:&nbsp;工作ID,&nbsp;&quot;list&quot;&nbsp;:&nbsp;[监听连接池,&nbsp;...]}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;指定项存在,&nbsp;返回项信息,&nbsp;单项返回值,&nbsp;多项返回数组&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&quot;wuid&quot;&nbsp;&nbsp;:&nbsp;工作ID,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2&quot;list&quot;&nbsp;&nbsp;:&nbsp;[监听连接池,&nbsp;...],
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4&quot;defer&quot;&nbsp;:&amp;{回调ID&nbsp;:&nbsp;回调信息,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4&quot;done&quot;&nbsp;&nbsp;:&amp;{回调ID&nbsp;:&nbsp;回调信息,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
 &nbsp;&nbsp;&nbsp;&nbsp;#延迟回调(&quot;defer&quot;)
 &nbsp;&nbsp;&nbsp;&nbsp;#完成回调(&quot;done&quot;)

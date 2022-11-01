@@ -9,17 +9,19 @@
         <ol>
             <li>支持消息的增删改重试机制及键区分</li>
             <li>每条消息可同步复制多个队列</li>
+            <li>访问 框架路径/?c=of_base_com_mq 进入控制台监控或热重启操作</li>
+            <li>异常的消息会转储到磁盘并在自动恢复, 异常恢复前控制台可查看</li>
             <li>通过配置 _of.com.mq 来设置连接池</li>
             <li>通过配置 _of.com.mq.连接池.queues 来设置队列</li>
             <li>通过配置 _of.com.mq.连接池.adapter 来使用不同消息队列</li>
-            <li>访问 框架路径/?c=of_base_com_mq 进入控制台监控或热重启操作</li>
-        </ol>
-        <pre class="nocode">
+            <li>通过配置 _of.com.mq.连接池.moveMq 无缝切换消息队列</li>
+            <pre class="nocode">
 连接池配置结构(_of.com.mq)&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;消息队列池名&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;adapter&quot;&nbsp;:&nbsp;适配器,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;&nbsp;:&nbsp;调度参数&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;moveMq&quot;&nbsp;&nbsp;:o迁移队列时设置,&nbsp;原队列池名P改oP,&nbsp;配置新队列池P.moveMq&nbsp;=&nbsp;oP,&nbsp;直到oP清空时移除
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;bindDb&quot;&nbsp;&nbsp;:&nbsp;事务数据库连接池名,&nbsp;跟其提交或回滚,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;queues&quot;&nbsp;&nbsp;:&nbsp;生产消息时会同时发给队列,&nbsp;队列的磁盘配置文件路径
 &nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
@@ -70,10 +72,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 &nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
-        <ol start="6">
             <li>消费回调统一的回调参数与返回值</li>
-        </ol>
-        <pre class="nocode">
+            <pre class="nocode">
 回调参数(_of.com.mq.连接池.queues.队列名.keys.消息键.call)&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;指定消息队列池,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;queue&quot;&nbsp;:&nbsp;队列名称,
@@ -100,16 +100,115 @@
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=五年内秒数为xx后秒重试,&nbsp;其它为指定时间戳重试
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;其它=抛出错误稍后重试
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;<a href="helpManual-tool#check">接口响应结构</a>=&quot;code&quot;&nbsp;&lt;&nbsp;400为true,&nbsp;反之为false</pre>
-        <ol start="7">
+            <li>redis 方式的消息队列</li>
+            <pre class="nocode">
+redis&nbsp;配置结构(_of.com.mq)&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;消息队列池名&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;adapter&quot;&nbsp;:&nbsp;&quot;redis&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;&nbsp;:&nbsp;调度参数&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;vHost&quot;&nbsp;&nbsp;:&nbsp;虚拟主机,&nbsp;不同主机下的同名队列互不冲突,&nbsp;默认=&quot;&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;kvPool&quot;&nbsp;:&nbsp;_of.com.kv&nbsp;的redis连接池,&nbsp;建议使用混合型持久化
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mqSlot&quot;&nbsp;:&nbsp;包含两项&gt;0的一维数组,&nbsp;如[[0,&nbsp;1],&nbsp;[0,&nbsp;1,&nbsp;2]]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其作用是将消息均衡分布到各节点,&nbsp;每项对应一个分槽
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;选择合适的数字或字符串让每个节点有一个分槽就是最优的方式
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;第0项数组代表生产分槽,&nbsp;总个数代表总分槽数;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;第1项数组代表消费分槽,&nbsp;要覆盖生产分槽所有项,&nbsp;当生产分槽调整时,&nbsp;要包含调整前所有项,&nbsp;待分槽自动调整完后,&nbsp;改为生产分槽
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">注意: 真实节点变动时(含域名)不能使用此项, 必须须使用&quot;moveMq&quot;迁移队列, 用vHost或db防重, 否则会丢消息</font>
+&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+}
+
+/**
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;计算分片数字
+&nbsp;*&nbsp;参数&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;host&nbsp;:&nbsp;测试地址,&nbsp;格式&nbsp;[host:port,&nbsp;...]
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pwd&nbsp;&nbsp;:&nbsp;测试密码
+&nbsp;*&nbsp;打印&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;输出num个数的分片数字
+&nbsp;*&nbsp;作者&nbsp;:&nbsp;Edgar.lee
+&nbsp;*/
+function&nbsp;slotNum($host,&nbsp;$pwd)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;of_base_com_kv::pool($pool&nbsp;=&nbsp;uniqid(),&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;adapter&#039;&nbsp;=&gt;&nbsp;&#039;redis&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;type&#039;&nbsp;=&gt;&nbsp;&#039;distributed&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;host&#039;&nbsp;=&gt;&nbsp;$host,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;auth&#039;&nbsp;=&gt;&nbsp;$pwd,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;db&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;0,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;));
+
+&nbsp;&nbsp;&nbsp;&nbsp;$i&nbsp;=&nbsp;0;
+&nbsp;&nbsp;&nbsp;&nbsp;$num&nbsp;=&nbsp;count(array_unique($host));
+&nbsp;&nbsp;&nbsp;&nbsp;$redis&nbsp;=&nbsp;of_base_com_kv::link($pool);
+
+&nbsp;&nbsp;&nbsp;&nbsp;do&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$h&nbsp;=&nbsp;$redis-&gt;_target($i);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isset($list[$h])&nbsp;||&nbsp;$list[$h]&nbsp;=&nbsp;$i;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;++$i;
+&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(count($list)&nbsp;&lt;&nbsp;$num);
+
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;join(&#039;,&nbsp;&#039;,&nbsp;$list);
+}
+slotNum(array(&#039;xxx:6379&#039;,&nbsp;...),&nbsp;&#039;****&#039;);
+
+/**
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;获取redis消息队列运行信息
+&nbsp;*&nbsp;参数&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;params&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;match&quot;&nbsp;&nbsp;&nbsp;:o正则匹配队列标识,&nbsp;以@开头,&nbsp;默认false不过滤
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mqSlot&quot;&nbsp;&nbsp;:o过滤队列分槽列表,&nbsp;默认false=全部消息(消费分槽),&nbsp;true=升级中的(生产与消费分槽差集)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;total&quot;&nbsp;&nbsp;&nbsp;:o是否统计消息总数,&nbsp;默认false不统计,&nbsp;true=统计
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;overdue&quot;&nbsp;:o是否统计可消费数,&nbsp;默认false不统计,&nbsp;true=统计
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;failNo&quot;&nbsp;&nbsp;:o是否统计失败总数,&nbsp;默认false不统计,&nbsp;true=统计
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;failed&quot;&nbsp;&nbsp;:o读取最大失败消息,&nbsp;默认0不查询,&nbsp;&gt;0为最大长度
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;返回&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;队列标识,&nbsp;队列池.队列名.消息键&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mqName&quot;&nbsp;&nbsp;:&nbsp;消息名称,&nbsp;虚拟机.队列名.消息键
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mqSlot&quot;&nbsp;&nbsp;:&nbsp;队列槽列表&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;虚拟机.队列名.消息键.槽编码&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;total&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消息总数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;overdue&quot;&nbsp;:&nbsp;可消费数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;failNo&quot;&nbsp;&nbsp;:&nbsp;失败总数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;total&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消息总数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;overdue&quot;&nbsp;:&nbsp;可消费数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;failNo&quot;&nbsp;&nbsp;:&nbsp;失败总数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;failed&quot;&nbsp;&nbsp;:&nbsp;失败列表&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;消息ID&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;total&quot;&nbsp;&nbsp;&nbsp;:&nbsp;消息总数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;overdue&quot;&nbsp;:&nbsp;可消费数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;failNo&quot;&nbsp;&nbsp;:&nbsp;失败总数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgList&quot;&nbsp;:&nbsp;消息属性汇总列表&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;消息ID&nbsp;:&nbsp;消息属性&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;msgId&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;消息ID,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;消息数据,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;syncCount&quot;&nbsp;&nbsp;:o失败次数,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;syncLevel&quot;&nbsp;&nbsp;:&nbsp;同步等级(更新消息时重置),
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;planTime&quot;&nbsp;&nbsp;&nbsp;:o计划时间戳(不存在时为删除),
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;updateTime&quot;&nbsp;:&nbsp;更新时间戳,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lockTime&quot;&nbsp;&nbsp;&nbsp;:o锁定时间戳(在此范围内不执行),
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;lockMark&quot;&nbsp;&nbsp;&nbsp;:o锁定标记(防止执行超时被其它消费)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;作者&nbsp;:&nbsp;Edgar.lee
+&nbsp;*/
+of_accy_com_mq_redis::getMqInfo($params&nbsp;=&nbsp;array());</pre>
             <li>mysql 方式的消息队列</li>
-        </ol>
-        <pre class="nocode">
+            <pre class="nocode">
 mysql&nbsp;配置结构(_of.com.mq)&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;消息队列池名&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;adapter&quot;&nbsp;:&nbsp;&quot;mysql&quot;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;&nbsp;:&nbsp;调度参数&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;dbPool&quot;&nbsp;:&nbsp;_of.db&nbsp;的连接池
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;vHost&quot;&nbsp;&nbsp;:&nbsp;虚拟主机,&nbsp;不同主机下的同名队列互不冲突,&nbsp;默认=&quot;&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;dbPool&quot;&nbsp;:&nbsp;_of.db&nbsp;的连接池
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 }
@@ -130,12 +229,13 @@ CREATE&nbsp;TABLE&nbsp;`_of_com_mq`&nbsp;(
 &nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(`type`,`mark`)&nbsp;USING&nbsp;BTREE,
 &nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;`idx_consumer`&nbsp;(`lockTime`,`type`,`queue`)&nbsp;USING&nbsp;BTREE
 )&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8&nbsp;COMMENT=&#039;消息队列表&#039;
-/*!50100&nbsp;PARTITION&nbsp;BY&nbsp;KEY&nbsp;(`type`)&nbsp;PARTITIONS&nbsp;251&nbsp;*/;
+PARTITION&nbsp;BY&nbsp;KEY&nbsp;(`type`)&nbsp;PARTITIONS&nbsp;251;
 
 <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/mqMysqlUpdate.zip">下载 of &lt; 200228 mysql模式消息队列升级包: </a>两种升级方式选其一
 &nbsp;&nbsp;&nbsp;&nbsp;1.&nbsp;停机升级:&nbsp;<font color="red">停止WEB服务 -&gt; 执行升级前SQL -&gt; 执行升级后SQL -&gt; 升级框架 -&gt; 开启WEB服务</font>
 &nbsp;&nbsp;&nbsp;&nbsp;2.&nbsp;无缝升级:&nbsp;<font color="red">执行升级前SQL -&gt; 升级框架 -&gt; 重载队列 -&gt; 执行升级后SQL</font>
 </pre>
+        </ol>
     </div>
     <h2 class="bottomBorder arguement">
         of_base_com_mq::set($keys, $data = null, $pool = &#039;default&#039;, $bind = null)
@@ -278,7 +378,7 @@ public&nbsp;function&nbsp;mqTest($params&nbsp;=&nbsp;null)&nbsp;{
     <div class="block">
         <ol>
             <li>文件夹 /of/accy/com/mq 下存储着不同方式的对接文件</li>
-            <li>目前有已封装 mysql </li>
+            <li>目前有已封装 <font color="red">mysql redis</font></li>
             <li>可以通过配置文件 _of.com.mq 来使用不同方式, 支持多连接池</li>
             <li>开发更多的存储方式, 要继承 of_base_com_mq 类并实现以下方法</li>
         </ol>

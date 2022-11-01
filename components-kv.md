@@ -167,7 +167,7 @@ of_base_com_kv::get(&#039;test&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         <pre>
 &lt;?php
 /**
-&nbsp;*&nbsp;返回原始资源
+&nbsp;*&nbsp;返回原始资源,&nbsp;失败返回false
 &nbsp;*/
 of_base_com_kv::link();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//如:&nbsp;返回&nbsp;memcache&nbsp;或&nbsp;redis&nbsp;实例化对象,&nbsp;files&nbsp;返回存储路径
 </pre>

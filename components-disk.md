@@ -106,6 +106,21 @@ while&nbsp;(of_base_com_disk::each($path,&nbsp;$data,&nbsp;true))&nbsp;{&nbsp;&n
 }</pre>
     </div>
     <h2 class="bottomBorder arguement">
+        of_base_com_disk::none($path)
+        <span class="fontSize">判断文件夹是否为空</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">path<span>string</span></div>
+            磁盘目录
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+of_base_com_disk::none(&#039;C:/windows/temp&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//true=不存在或空文件夹,&nbsp;false=非空文件夹</pre>
+    </div>
+    <h2 class="bottomBorder arguement">
         of_base_com_disk::temp($isFile = true)
         <span class="fontSize">获取临时路径</span>
     </h2>
