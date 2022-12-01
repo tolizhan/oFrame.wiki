@@ -112,21 +112,12 @@ echo&nbsp;of_base_com_net::dechunk($str);&nbsp;&nbsp;&nbsp;&nbsp;//结果&nbsp;a
 }</pre>
         </li>
     </ul>
+    <h2 class="bottomBorder arguement">
+        of_base_com_net::isExec()
+        <span class="fontSize">是否支持执行php命令</span>
+    </h2>
     <div class="block">
-        <pre>
-/**
-&nbsp;*&nbsp;<font color="red">默认 of_base_com_net::request 会操作此方法, 无需手动操作</font>
-&nbsp;*/
-of_base_com_net::cookie(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置&nbsp;cookie
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;domain&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;www.baidu.com&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;path&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;name&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;name&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;value&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;value&#039;
-));
-of_base_com_net::cookie(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取&nbsp;cookie&nbsp;&quot;name=value&quot;
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;domain&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;www.baidu.com&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;path&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/&#039;
-));</pre>
+        <pre class="block">返回&nbsp;true=支持,&nbsp;false=不支持</pre>
     </div>
     <h2 id="netEvent" class="bottomBorder arguement">网络请求事件</h2>
     <div class="block">

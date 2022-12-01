@@ -17,7 +17,7 @@
         <span class="fontSize">在代码执行时动态调用</span>
     </h2>
     <div class="block">
-        <h4 class="arguement">of_base_com_timer::task($params)<span></span></h4>
+        <h4 class="arguement">of_base_com_timer::task($params, &amp;$taskObj = null)<span></span></h4>
         <div class="box">
             <div class="arguement bottomBorder">params<span>array</span></div>
             <pre class="block">任务参数&nbsp;&nbsp;{
@@ -26,6 +26,12 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大并发,&nbsp;[]=指定并发ID(最小值1)
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;try&#039;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;默认[],&nbsp;如:[100,&nbsp;100,&nbsp;...]
 }</pre>
+        </div>
+        <div class="box">
+            <div class="arguement bottomBorder">&amp;taskObj</div>
+            <pre class="block">任务对象,&nbsp;接受任务数据
+&nbsp;&nbsp;&nbsp;&nbsp;指定taskObj时:&nbsp;params.time&nbsp;和&nbsp;params.try&nbsp;失效
+&nbsp;&nbsp;&nbsp;&nbsp;指定params.cNum时:&nbsp;taskObj失效</pre>
         </div>
         <pre>
 &lt;?php
@@ -54,6 +60,29 @@ of_base_com_timer::task(array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;90&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//再失败90s重试
 &nbsp;&nbsp;&nbsp;&nbsp;)
 ));
+</pre>
+        <pre>
+&lt;?php
+/**
+&nbsp;*&nbsp;获取回调任务返回信息
+&nbsp;*/
+of_base_com_timer::task(array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;demo_index::index&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//回调方法,<font color="red">会回传返回值</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(&#039;自定义参数1&#039;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义参数,
+&nbsp;&nbsp;&nbsp;&nbsp;),
+),&nbsp;$taskObj);
+
+/**
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;获取任务结果
+&nbsp;*&nbsp;参数&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;:&nbsp;最大尝试时间(秒),&nbsp;默认86400(24小时),&nbsp;0=尝试一次
+&nbsp;*&nbsp;返回&nbsp;:
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;false=任务运行中,&nbsp;true=任务中途退出(exit&nbsp;throw&nbsp;kill),&nbsp;array=任务正常返回&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;任务返回的结果
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*/
+var_dump($taskObj&gt;result());
 </pre>
     </div>
     <h2 id="static" class="bottomBorder arguement">
