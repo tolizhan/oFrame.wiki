@@ -33,15 +33,29 @@
         如何禁止浏览器的内存(from memory cache)与磁盘(rom disk cache)缓存
     </h2>
     <div class="block">
-        设置响应头 Cache-Control 为 no-cache 便可, 如: apache 配置方法
+        apache 配置方法
         <pre>
 #开启&nbsp;mod_headers&nbsp;模块
 LoadModule&nbsp;headers_module&nbsp;modules/mod_headers.so
 
 #禁止css与js文件浏览器缓存
-&lt;FilesMatch&nbsp;&quot;\.(css|js)$&quot;&gt;
+&lt;FilesMatch&nbsp;&quot;\.(css|js)(.*)$&quot;&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;header&nbsp;set&nbsp;Cache-Control&nbsp;&quot;max-age=0,&nbsp;no-cache&quot;
 &lt;/FilesMatch&gt;</pre>
+        Nginx 配置方法
+        <pre>
+server&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;#其它配置
+&nbsp;&nbsp;&nbsp;&nbsp;...
+
+&nbsp;&nbsp;&nbsp;&nbsp;#禁止css与js文件浏览器缓存
+&nbsp;&nbsp;&nbsp;&nbsp;location&nbsp;~*&nbsp;\.(css|js)(.*)$&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#其它配置
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;root&nbsp;...
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add_header&nbsp;Cache-Control&nbsp;&quot;max-age=0,&nbsp;no-cache&quot;;
+&nbsp;&nbsp;&nbsp;&nbsp;}
+}</pre>
     </div>
     <h2 class="bottomBorder">
         如何排查异步代码卡死问题

@@ -76,8 +76,8 @@ alert(&#039;版本&nbsp;:&nbsp;&#039;&nbsp;+&nbsp;L.browser.version);
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;多个查询&nbsp;:&nbsp;[查询数据,&nbsp;...]
 &nbsp;*/
 L.cookie();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//返回完整cookie对象
-L.cookie(&#039;c[get]=`t;&nbsp;c[set]=k``k;&nbsp;c[del]=`f&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//查询`t,&nbsp;删除`f
-L.cookie({&#039;c&#039;&nbsp;:&nbsp;{&#039;get&#039;&nbsp;:&nbsp;true,&nbsp;&#039;set&#039;&nbsp;:&nbsp;&#039;k`k&#039;,&nbsp;&#039;del&#039;&nbsp;:&nbsp;false}});&nbsp;&nbsp;&nbsp;&nbsp;//查询true,&nbsp;删除false</pre>
+L.cookie(&#039;c[get]=&#096;t;&nbsp;c[set]=k&#096;&#096;k;&nbsp;c[del]=&#096;f&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//查询&#096;t,&nbsp;删除&#096;f
+L.cookie({&#039;c&#039;&nbsp;:&nbsp;{&#039;get&#039;&nbsp;:&nbsp;true,&nbsp;&#039;set&#039;&nbsp;:&nbsp;&#039;k&#096;k&#039;,&nbsp;&#039;del&#039;&nbsp;:&nbsp;false}});&nbsp;&nbsp;&nbsp;&nbsp;//查询true,&nbsp;删除false</pre>
     </div>
     <h2 class="bottomBorder arguement"> L.count(value, asNum = false) <span class="fontSize">获取数组或对象的实际长度</span> </h2>
     <ul class="block">

@@ -112,7 +112,7 @@ L.open(&#039;oDialogDiv&#039;)(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;//显示两个按
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;mouseDownFun&#039;&nbsp;:&nbsp;mouseDownFun,&nbsp;&nbsp;&nbsp;&nbsp;//鼠标按下触发事件
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;mouseClickFun&#039;&nbsp;:&nbsp;mouseClickFun,&nbsp;&nbsp;&nbsp;&nbsp;//鼠标点击触发事件
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;layoutFun&#039;&nbsp;:&nbsp;function(callBack,&nbsp;windowObj,&nbsp;callBackObj){&nbsp;&nbsp;&nbsp;&nbsp;//鼠标点击触发事件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;layoutFun&#039;&nbsp;:&nbsp;function(callBack,&nbsp;windowObj,&nbsp;callBackObj){&nbsp;&nbsp;&nbsp;&nbsp;//布局加载完成回调
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(&#039;加载完成,接收到的自定义参数为&#039;&nbsp;+&nbsp;callBackObj.customize)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},

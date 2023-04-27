@@ -104,7 +104,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//默认数据库
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;database&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;test&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//默认字符集
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;charset&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;utf8&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;charset&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;utf8mb4&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库时区,&nbsp;默认true=框架时区,&nbsp;false=数据库时区,&nbsp;&quot;&plusmn;00:00&quot;=指定时区
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;timezone&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;true,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置隔离级别,&nbsp;&quot;&quot;=跟随系统,&nbsp;&quot;READ&nbsp;UNCOMMITTED&quot;,&nbsp;&quot;READ&nbsp;COMMITTED&quot;,&nbsp;&quot;READ&nbsp;COMMITTED&quot;,&nbsp;&quot;SERIALIZABLE&quot;

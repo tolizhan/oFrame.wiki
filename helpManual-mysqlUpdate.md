@@ -34,7 +34,7 @@ config&nbsp;:&nbsp;配置参数&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;prefix&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;更新程序使用表的前缀,默认&#039;__&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;sqlSplit&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;sql语句分隔符,默认&#039;;&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;sqlMark&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;sql标记,将关键位置加上特殊注释,方便callAdjustSql调用时定位,&nbsp;true=加标记,默认false&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;/*`N:T&#039;*\/&quot;&nbsp;:&nbsp;标志前面是表名,T&nbsp;可以是[&#039;T&#039;(TABLE),&nbsp;&#039;V&#039;(VIEW),&nbsp;&#039;P&#039;(PROCEDURE),&nbsp;&#039;F&#039;(FUNCTION)]之一
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;/*&#096;N:T&#039;*\/&quot;&nbsp;:&nbsp;标志前面是表名,T&nbsp;可以是[&#039;T&#039;(TABLE),&nbsp;&#039;V&#039;(VIEW),&nbsp;&#039;P&#039;(PROCEDURE),&nbsp;&#039;F&#039;(FUNCTION)]之一
 &nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;checkRole&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;检查角色所有权限,&nbsp;数字(默认)=检查,&nbsp;false=不检查
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;matches&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;备份不同匹配数据类型的更新项,默认全匹配&nbsp;{

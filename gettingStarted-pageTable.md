@@ -27,8 +27,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;_attr&quot;&nbsp;:&nbsp;列属性,&nbsp;默认=null&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;attr&quot;&nbsp;:&nbsp;页头属性,&nbsp;默认=&quot;&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;body&quot;&nbsp;:&nbsp;列体信息,&nbsp;默认=&quot;&quot;,&nbsp;字符串=同&nbsp;&quot;html&quot;&nbsp;属性,&nbsp;对象={
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;attr&quot;&nbsp;:&nbsp;列体属性,&nbsp;默认=&quot;&quot;,&nbsp;<font color="red">使用{`命名空间:字段名`}显示字段内容,&quot;_&quot;开头的字段名不会被转成html编码, `{`转义`}</font>,&nbsp;如&nbsp;:&nbsp;&#039;id=&quot;id_{`id`}&quot;&#039;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;html&quot;&nbsp;:&nbsp;列体内容,&nbsp;默认=&quot;&quot;,&nbsp;<font color="red">使用{`命名空间:字段名`}显示字段内容,&quot;_&quot;开头的字段名不会被转成html编码, `{`转义`}</font>,&nbsp;如&nbsp;:&nbsp;&#039;{`value`}&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;attr&quot;&nbsp;:&nbsp;列体属性,&nbsp;默认=&quot;&quot;,&nbsp;<font color="red">使用{`命名空间:字段名`}显示字段内容,&quot;_&quot;开头的字段名不会被转成html编码, `{`转义`}</font>,&nbsp;如&nbsp;:&nbsp;&#039;id=&quot;id_{&#096;id&#096;}&quot;&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;html&quot;&nbsp;:&nbsp;列体内容,&nbsp;默认=&quot;&quot;,&nbsp;<font color="red">使用{`命名空间:字段名`}显示字段内容,&quot;_&quot;开头的字段名不会被转成html编码, `{`转义`}</font>,&nbsp;如&nbsp;:&nbsp;&#039;{&#096;value&#096;}&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;html&quot;&nbsp;:&nbsp;页头内容,&nbsp;默认=&quot;&quot;,&nbsp;字符串=同&nbsp;&quot;0&quot;&nbsp;属性,&nbsp;数组=[页头前html,&nbsp;页头后html]
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sort&quot;&nbsp;:&nbsp;排序字段,&nbsp;默认=不排序,&nbsp;可以用&quot;,&quot;分割排序多个
@@ -47,11 +47,11 @@
                 &quot;params&quot; : 共享参数数组
             }
         })</font>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;:&nbsp;获取数据,&nbsp;默认=[],&nbsp;字符串=sql语句{`LIMIT`}可以自定义limt的位置,&nbsp;数组=单页二维数据(<a href="#pagingArrData">参考 数据交互结构</a>)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;:&nbsp;获取数据,&nbsp;默认=[],&nbsp;字符串=sql语句{&#096;LIMIT&#096;}可以自定义limt的位置,&nbsp;数组=单页二维数据(<a href="#pagingArrData">参考 数据交互结构</a>)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;dbPool&quot;&nbsp;:&nbsp;数据库连接池,&nbsp;默认=default
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;items&quot;&nbsp;&nbsp;:&nbsp;数据长度,&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;数字&nbsp;=&nbsp;总数据长度,&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql&nbsp;&nbsp;=&nbsp;以`c`字段做为长度,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql&nbsp;&nbsp;=&nbsp;以&#096;c&#096;字段做为长度,&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-1&nbsp;&nbsp;&nbsp;=&nbsp;不计算页数,&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;默认&nbsp;=&nbsp;data是数组时为-1,&nbsp;sql时查询总长
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&nbsp;终端与服务的共享数据,&nbsp;默认={},&nbsp;<font color="red">此处为防注入数据(即:&quot;&#039;&quot; =&gt; &quot;\&#039;&quot;), 操作时请注意这一点</font>
@@ -168,11 +168,11 @@ class&nbsp;demo_ofControllers&nbsp;{<img src="https://raw.githubusercontent.com/
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$config&nbsp;=&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;id&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_attr&#039;&nbsp;=&gt;&nbsp;array(
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;body&#039;&nbsp;=&gt;&nbsp;&#039;排序的id&nbsp;:&nbsp;{`id`}&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;body&#039;&nbsp;=&gt;&nbsp;&#039;排序的id&nbsp;:&nbsp;{&#096;id&#096;}&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;sort&#039;&nbsp;=&gt;&nbsp;&#039;id&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;name&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;&lt;font&nbsp;color=red&gt;`{`type`}显示的数据&lt;/font&gt;&nbsp;:&nbsp;{`type`}&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;name&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;&lt;font&nbsp;color=red&gt;&#096;{&#096;type&#096;}显示的数据&lt;/font&gt;&nbsp;:&nbsp;{&#096;type&#096;}&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_attr&#039;&nbsp;=&gt;&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;data&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&amp;$sql,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;&amp;$params,
@@ -194,8 +194,8 @@ class&nbsp;demo_ofControllers&nbsp;{<img src="https://raw.githubusercontent.com/
 &nbsp;*&nbsp;<font color="red">pagingBlock 添加 style=&quot;visibility: hidden;&quot; 样式会获得更好的初始加载效果</font>
 &nbsp;*/
 模版元素&nbsp;:&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;分页结构&nbsp;:&nbsp;name=&quot;pagingBlock&quot;&nbsp;method=&quot;请求方法&quot;&nbsp;<font color="red">style=&quot;visibility: hidden;&quot;</font>&nbsp;items=&quot;总条数,空为自动查询&quot;&nbsp;size=&quot;每页显示数&quot;&nbsp;page=&quot;当期页数&quot;&nbsp;params=&quot;json共享数据&quot;&nbsp;event=&quot;事件回调脚本&quot;&nbsp;save=&quot;保存状态&quot;
-&nbsp;&nbsp;&nbsp;&nbsp;单条数据&nbsp;:&nbsp;name=&quot;pagingItem&quot;&nbsp;使用{`字段名`}替换数据,&quot;`&quot;做为转义字符
+&nbsp;&nbsp;&nbsp;&nbsp;分页结构&nbsp;:&nbsp;name=&quot;pagingBlock&quot;&nbsp;method=&quot;请求方法&quot;&nbsp;<font color="red">style=&quot;visibility: hidden;&quot;</font>&nbsp;items=&quot;总条数,空为自动查询&quot;&nbsp;size=&quot;每页显示数&quot;&nbsp;page=&quot;当前页数&quot;&nbsp;params=&quot;json共享数据&quot;&nbsp;event=&quot;事件回调脚本&quot;&nbsp;save=&quot;保存状态&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;单条数据&nbsp;:&nbsp;name=&quot;pagingItem&quot;&nbsp;使用{&#096;字段名&#096;}替换数据,&quot;&#096;&quot;做为转义字符
 &nbsp;&nbsp;&nbsp;&nbsp;空无展示&nbsp;:&nbsp;name=&quot;pagingEmpty&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;请求提示&nbsp;:&nbsp;name=&quot;pagingWait&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;排序按钮&nbsp;:&nbsp;name=&quot;pagingSort&quot;&nbsp;sort=&quot;以&#039;,&#039;分隔的字段名&quot;
@@ -205,7 +205,7 @@ class&nbsp;demo_ofControllers&nbsp;{<img src="https://raw.githubusercontent.com/
 &nbsp;&nbsp;&nbsp;&nbsp;尾页按钮&nbsp;:&nbsp;name=&quot;pagingLast&quot;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;数据总数&nbsp;:&nbsp;name=&quot;pagingCount&quot;&nbsp;须拥有innerHTML属性
 &nbsp;&nbsp;&nbsp;&nbsp;当期位置&nbsp;:&nbsp;name=&quot;pagingPage&quot;&nbsp;须拥有innerHTML属性
-&nbsp;&nbsp;&nbsp;&nbsp;跳转位置&nbsp;:&nbsp;name=&quot;pagingJump&quot;&nbsp;如果拥有nth=&quot;第{`p+1`}页&quot;属性,则点击跳转(其中p=当前页,m=最大页,无效的分页会被隐藏),否则可以使用input[type=text]回车跳转
+&nbsp;&nbsp;&nbsp;&nbsp;跳转位置&nbsp;:&nbsp;name=&quot;pagingJump&quot;&nbsp;如果拥有nth=&quot;第{&#096;p+1&#096;}页&quot;属性,则点击跳转(其中p=当前页,m=最大页,无效的分页会被隐藏),否则可以使用input[type=text]回车跳转
 &nbsp;&nbsp;&nbsp;&nbsp;数据条数&nbsp;:&nbsp;name=&quot;pagingSize&quot;&nbsp;input[type=text]
 &nbsp;&nbsp;&nbsp;&nbsp;额外工具&nbsp;:&nbsp;name=&quot;pagingFbar&quot;&nbsp;默认分页使用
 }
@@ -214,13 +214,13 @@ class&nbsp;demo_ofControllers&nbsp;{<img src="https://raw.githubusercontent.com/
 &nbsp;&nbsp;&nbsp;&nbsp;当我们需要分页中嵌套另一个或多个分页时,可以使用命名空间来区分不同分页数据
 &nbsp;&nbsp;&nbsp;&nbsp;将&nbsp;pagingBlock&nbsp;块加前缀&quot;命名:&quot;,&nbsp;如:&nbsp;<font color="red">name=&quot;demo:pagingBlock&quot; 这样便启用了命名空间</font>
 &nbsp;&nbsp;&nbsp;&nbsp;接着这个分页下的其它name值前缀为&quot;demo:&quot;的均归作为这个分页的元素
-&nbsp;&nbsp;&nbsp;&nbsp;然后将{`字段名`}改为{`命名:字段名`},&nbsp;如:&nbsp;{`demo:test`}&nbsp;就会接收这个分页数据
+&nbsp;&nbsp;&nbsp;&nbsp;然后将{&#096;字段名&#096;}改为{&#096;命名:字段名&#096;},&nbsp;如:&nbsp;{&#096;demo:test&#096;}&nbsp;就会接收这个分页数据
 &nbsp;&nbsp;&nbsp;&nbsp;没有修改或为其它命名的将作为其对应父类分页的元素或接收对应父类分页的数据
 
 模版示例&nbsp;:
 &lt;div&nbsp;name=&#039;pagingBlock&#039;&nbsp;method=&#039;demo_index::paging&#039;&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;name=&#039;pagingItem&#039;&nbsp;id={`id`}&gt;交替显示一{`value`}&lt;/span&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;name=&#039;pagingItem&#039;&nbsp;id={`id`}&gt;交替显示二{`value`}&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;name=&#039;pagingItem&#039;&nbsp;id={&#096;id&#096;}&gt;交替显示一{&#096;value&#096;}&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;name=&#039;pagingItem&#039;&nbsp;id={&#096;id&#096;}&gt;交替显示二{&#096;value&#096;}&lt;/span&gt;
 &lt;/div&gt;
 
 <hr>
@@ -231,7 +231,7 @@ class&nbsp;demo_ofControllers&nbsp;{<img src="https://raw.githubusercontent.com/
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;method&#039;&nbsp;:&nbsp;请求方法&nbsp;类名::方法名
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;items&#039;&nbsp;&nbsp;:&nbsp;总数据条目数,&nbsp;&#039;&#039;=重新查询
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;size&#039;&nbsp;&nbsp;&nbsp;:&nbsp;每页显示数
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;page&#039;&nbsp;&nbsp;&nbsp;:&nbsp;当期页数
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;page&#039;&nbsp;&nbsp;&nbsp;:&nbsp;当前页数
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;sort&#039;&nbsp;&nbsp;&nbsp;:&nbsp;排序字段
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;:&nbsp;共享参数
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;data&#039;&nbsp;&nbsp;&nbsp;:&nbsp;响应的二维数据

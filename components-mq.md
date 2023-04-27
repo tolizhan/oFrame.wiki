@@ -109,7 +109,7 @@ redis&nbsp;配置结构(_of.com.mq)&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;vHost&quot;&nbsp;&nbsp;:&nbsp;虚拟主机,&nbsp;不同主机下的同名队列互不冲突,&nbsp;默认=&quot;&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;kvPool&quot;&nbsp;:&nbsp;_of.com.kv&nbsp;的redis连接池,&nbsp;建议使用混合型持久化
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mqSlot&quot;&nbsp;:&nbsp;包含两项&gt;0的一维数组,&nbsp;如[[0,&nbsp;1],&nbsp;[0,&nbsp;1,&nbsp;2]]
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;其作用是将消息均衡分布到各节点,&nbsp;每项对应一个分槽
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">其作用是将消息均衡分布到各节点</font>,&nbsp;每项对应一个分槽
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;选择合适的数字或字符串让每个节点有一个分槽就是最优的方式
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;第0项数组代表生产分槽,&nbsp;总个数代表总分槽数;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;第1项数组代表消费分槽,&nbsp;要覆盖生产分槽所有项,&nbsp;当生产分槽调整时,&nbsp;要包含调整前所有项,&nbsp;待分槽自动调整完后,&nbsp;改为生产分槽
@@ -118,12 +118,12 @@ redis&nbsp;配置结构(_of.com.mq)&nbsp;:&nbsp;{
 }
 
 /**
-&nbsp;*&nbsp;描述&nbsp;:&nbsp;计算分片数字
+&nbsp;*&nbsp;描述&nbsp;:&nbsp;计算分槽数字
 &nbsp;*&nbsp;参数&nbsp;:
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;host&nbsp;:&nbsp;测试地址,&nbsp;格式&nbsp;[host:port,&nbsp;...]
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pwd&nbsp;&nbsp;:&nbsp;测试密码
 &nbsp;*&nbsp;打印&nbsp;:
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;输出num个数的分片数字
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;输出num个数的分槽数字
 &nbsp;*&nbsp;作者&nbsp;:&nbsp;Edgar.lee
 &nbsp;*/
 function&nbsp;slotNum($host,&nbsp;$pwd)&nbsp;{
@@ -213,23 +213,23 @@ mysql&nbsp;配置结构(_of.com.mq)&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 }
 
-CREATE&nbsp;TABLE&nbsp;`_of_com_mq`&nbsp;(
-&nbsp;&nbsp;&nbsp;&nbsp;`mark`&nbsp;char(35)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息唯一ID(虚拟主机+队列名称+消息类型+消息ID)&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`vHost`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;虚拟主机&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`queue`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;队列名称&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`type`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息类型&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`msgId`&nbsp;char(100)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息ID&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`data`&nbsp;mediumtext&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;队列数据&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`syncCount`&nbsp;int(11)&nbsp;UNSIGNED&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;已同步次数&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`createTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;生成时间&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`updateTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;消费时间,&nbsp;2001为删除&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`syncLevel`&nbsp;int(11)&nbsp;UNSIGNED&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;同步等级,&nbsp;数值越大优先级越低&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`lockTime`&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;锁定时间,&nbsp;每&nbsp;syncLevel&nbsp;*&nbsp;5&nbsp;分钟重试&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;`lockMark`&nbsp;char(32)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;锁定时生成的唯一ID&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(`type`,`mark`)&nbsp;USING&nbsp;BTREE,
-&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;`idx_consumer`&nbsp;(`lockTime`,`type`,`queue`)&nbsp;USING&nbsp;BTREE
-)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8&nbsp;COMMENT=&#039;消息队列表&#039;
-PARTITION&nbsp;BY&nbsp;KEY&nbsp;(`type`)&nbsp;PARTITIONS&nbsp;251;
+CREATE&nbsp;TABLE&nbsp;&#096;_of_com_mq&#096;&nbsp;(
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;mark&#096;&nbsp;char(35)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息唯一ID(虚拟主机+队列名称+消息类型+消息ID)&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;vHost&#096;&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;虚拟主机&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;queue&#096;&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;队列名称&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;type&#096;&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息类型&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;msgId&#096;&nbsp;char(100)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;消息ID&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;data&#096;&nbsp;mediumtext&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;队列数据&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;syncCount&#096;&nbsp;int(11)&nbsp;UNSIGNED&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;已同步次数&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;createTime&#096;&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;生成时间&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;updateTime&#096;&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;消费时间,&nbsp;2001为删除&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;syncLevel&#096;&nbsp;int(11)&nbsp;UNSIGNED&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;同步等级,&nbsp;数值越大优先级越低&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;lockTime&#096;&nbsp;timestamp&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;2000-01-01&nbsp;00:00:00&#039;&nbsp;COMMENT&nbsp;&#039;锁定时间,&nbsp;每&nbsp;syncLevel&nbsp;*&nbsp;5&nbsp;分钟重试&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;lockMark&#096;&nbsp;char(32)&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;锁定时生成的唯一ID&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(&#096;type&#096;,&#096;mark&#096;)&nbsp;USING&nbsp;BTREE,
+&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;&#096;idx_consumer&#096;&nbsp;(&#096;lockTime&#096;,&#096;type&#096;,&#096;queue&#096;)&nbsp;USING&nbsp;BTREE
+)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8mb4&nbsp;COMMENT=&#039;消息队列表&#039;
+PARTITION&nbsp;BY&nbsp;KEY&nbsp;(&#096;type&#096;)&nbsp;PARTITIONS&nbsp;251;
 
 <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/mqMysqlUpdate.zip">下载 of &lt; 200228 mysql模式消息队列升级包: </a>两种升级方式选其一
 &nbsp;&nbsp;&nbsp;&nbsp;1.&nbsp;停机升级:&nbsp;<font color="red">停止WEB服务 -&gt; 执行升级前SQL -&gt; 执行升级后SQL -&gt; 升级框架 -&gt; 开启WEB服务</font>
@@ -255,7 +255,6 @@ PARTITION&nbsp;BY&nbsp;KEY&nbsp;(`type`)&nbsp;PARTITIONS&nbsp;251;
 &nbsp;&nbsp;&nbsp;&nbsp;bind&nbsp;:&nbsp;&quot;&quot;=绑定到内部事务,&nbsp;字符串=绑定数据池同步事务
 生产消息,&nbsp;批量模式&nbsp;:
 &nbsp;&nbsp;&nbsp;&nbsp;keys&nbsp;:&nbsp;批量消息,&nbsp;[{&quot;keys&quot;&nbsp;:&nbsp;单条模式keys结构,&nbsp;&quot;data&quot;&nbsp;:&nbsp;单条模式data结构},&nbsp;...]
-&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;指定消息队列池
 &nbsp;&nbsp;&nbsp;&nbsp;pool&nbsp;:&nbsp;指定数据库连接池</pre>
         </li>
         <pre>

@@ -343,6 +343,8 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;htmlTpl&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//编译模版存储路径
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;path&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/data/_of/of_base_htmlTpl_engine&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自动更新变动模板,&nbsp;true=检查模板修改时间自动更新,&nbsp;false=通过控制台手动更新
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;dynamic&#039;&nbsp;=&gt;&nbsp;true,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//注释脚本标识&nbsp;&lt;!--标识[0]&nbsp;php代码&nbsp;标识[1]--&gt;,&nbsp;[2]脚本匹配正则如&#039;(?:\&lt;\?|_)(.*?)(?:\?\&gt;|)&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;tagKey&#039;&nbsp;&nbsp;=&gt;&nbsp;array(&#039;&lt;?&#039;,&nbsp;&#039;<font>?&gt;</font>&#039;),
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//属性的前缀&nbsp;_value&nbsp;相当于&nbsp;value

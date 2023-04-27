@@ -32,6 +32,10 @@
 &nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...]
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;timeout&quot;&nbsp;:&nbsp;超时时间(10s),&nbsp;数字=连接超时,&nbsp;数组=[连接超时(10),&nbsp;响应超时(default_socket_timeout)],
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;context&quot;&nbsp;:&nbsp;配置上下文,&nbsp;默认={
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;proxy&quot;&nbsp;:&nbsp;代理配置&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;addr&quot;&nbsp;:&nbsp;代理地址,&nbsp;tcp://xxx:port
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;user&quot;&nbsp;:&nbsp;用户密码,&nbsp;user:password
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;ssl&quot;&nbsp;:&nbsp;关闭&nbsp;ssl&nbsp;证书验证&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;verify_peer_name&quot;&nbsp;:&nbsp;false
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}

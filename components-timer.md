@@ -40,12 +40,12 @@
 &nbsp;*&nbsp;<font color="red">可以在常用页面使用of_base_com_timer::timer()手动运行</font>
 &nbsp;*&nbsp;_of.com.timer&nbsp;为计划任务的配置
 &nbsp;*&nbsp;<font color="red">如果 _of.com.timer.task.adapter 为 mysql, 需要下面的语句创建表, 也可以在 time 上做分区</font>
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CREATE&nbsp;TABLE&nbsp;`_of_com_timer`&nbsp;(
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`hash`&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;&#039;&nbsp;COMMENT&nbsp;&#039;唯一标识符(十六进制时间戳+回调序列化的md5)&#039;,
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`time`&nbsp;int(11)&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;0&#039;&nbsp;COMMENT&nbsp;&#039;执行时间戳&#039;,
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`task`&nbsp;mediumtext&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;存储调用数据{&quot;call&quot;:回调结构,&quot;try&quot;:尝试次数}&#039;,
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(`hash`),
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;`根据时间查询执行范围`&nbsp;(`time`)&nbsp;USING&nbsp;BTREE
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CREATE&nbsp;TABLE&nbsp;&#096;_of_com_timer&#096;&nbsp;(
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#096;hash&#096;&nbsp;char(50)&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;&#039;&nbsp;COMMENT&nbsp;&#039;唯一标识符(十六进制时间戳+回调序列化的md5)&#039;,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#096;time&#096;&nbsp;int(11)&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;0&#039;&nbsp;COMMENT&nbsp;&#039;执行时间戳&#039;,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#096;task&#096;&nbsp;mediumtext&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;存储调用数据{&quot;call&quot;:回调结构,&quot;try&quot;:尝试次数}&#039;,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(&#096;hash&#096;),
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;&#096;根据时间查询执行范围&#096;&nbsp;(&#096;time&#096;)&nbsp;USING&nbsp;BTREE
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8mb4&nbsp;COMMENT=&#039;框架计划任务存储列表&#039;;
 &nbsp;*/
 of_base_com_timer::task(array(

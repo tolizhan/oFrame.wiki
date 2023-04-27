@@ -77,7 +77,7 @@ class&nbsp;of_base_sqlQuery_builder&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;&amp;select($limit&nbsp;=&nbsp;null)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$index&nbsp;=&nbsp;&amp;$this-&gt;params;
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$sql&nbsp;=&nbsp;&#039;SELECT&nbsp;`&#039;&nbsp;.&nbsp;join(&#039;`,&nbsp;`&#039;,&nbsp;$index[&#039;data&#039;])&nbsp;.&nbsp;&#039;`&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$sql&nbsp;=&nbsp;&#039;SELECT&nbsp;&#096;&#039;&nbsp;.&nbsp;join(&#039;&#096;,&nbsp;&#096;&#039;,&nbsp;$index[&#039;data&#039;])&nbsp;.&nbsp;&#039;&#096;&#039;;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$sql&nbsp;.=&nbsp;&#039;&nbsp;FROM&nbsp;&#039;&nbsp;.&nbsp;$index[&#039;table&#039;];
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;empty($index[&#039;where&#039;])&nbsp;||&nbsp;$sql&nbsp;.=&nbsp;&#039;&nbsp;WHERE&nbsp;&#039;&nbsp;.&nbsp;$index[&#039;where&#039;];
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$limit&nbsp;===&nbsp;null&nbsp;||&nbsp;$sql&nbsp;.=&nbsp;&#039;&nbsp;LIMIT&nbsp;&#039;&nbsp;.&nbsp;$limit;

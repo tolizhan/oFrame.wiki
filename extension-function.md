@@ -154,7 +154,7 @@ print_r($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
             </div><pre>
 //执行sql演示
 $ePrefix&nbsp;=&nbsp;$this-&gt;_getConst(&#039;eDbPre&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//当前扩展的数据库前缀
-print_r($this-&gt;_sql(&quot;SELECT&nbsp;*&nbsp;FROM&nbsp;`{<font color="#FF0000">$ePrefix</font>}cc`&quot;));&nbsp;&nbsp;&nbsp;&nbsp;//使用扩展数据库
+print_r($this-&gt;_sql(&quot;SELECT&nbsp;*&nbsp;FROM&nbsp;&#096;{<font color="#FF0000">$ePrefix</font>}cc&#096;&quot;));&nbsp;&nbsp;&nbsp;&nbsp;//使用扩展数据库
 print_r($this-&gt;_sql(&#039;SELECT&nbsp;&quot;sql演示&quot;&nbsp;test&#039;));&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//使用常规数据库</pre>
         </li>
     </ul>

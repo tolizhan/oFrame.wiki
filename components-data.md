@@ -70,7 +70,7 @@ of_base_com_data::digest(array(&#039;b&#039;&nbsp;=&gt;&nbsp;2,&nbsp;&#039;a&#03
             校验规则
             <pre class="block">
 {
-&nbsp;&nbsp;&nbsp;&nbsp;节点键,&nbsp;&quot;.&quot;与&quot;*&quot;为关键词,&nbsp;&quot;`&quot;为转义字符的分割键名&nbsp;:&nbsp;参数结构如下,&nbsp;字符串代表数组的type&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;节点键,&nbsp;&quot;.&quot;与&quot;*&quot;为关键词,&nbsp;&quot;&#096;&quot;为转义字符的分割键名&nbsp;:&nbsp;参数结构如下,&nbsp;字符串代表数组的type&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;值的类型&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;数组=验证子节点键{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;子节点键&nbsp;:&nbsp;同&quot;值的类型&quot;,

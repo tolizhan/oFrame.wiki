@@ -208,9 +208,9 @@ echo&nbsp;cache(&#039;demo_ofControllers::cache&#039;,&nbsp;array(&#039;key&#039
             <pre>
 &lt;?php
 $sql&nbsp;=&nbsp;&#039;SELECT
-&nbsp;&nbsp;&nbsp;&nbsp;`id`
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;id&#096;
 FROM
-&nbsp;&nbsp;&nbsp;&nbsp;`user`&#039;;
+&nbsp;&nbsp;&nbsp;&nbsp;&#096;user&#096;&#039;;
 &nbsp;&nbsp;&nbsp;&nbsp;
 while(&nbsp;$status&nbsp;=&nbsp;&amp;eachSql($sql,&nbsp;$data)&nbsp;)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;print_r($data);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//[{&#039;id&#039;&nbsp;:&nbsp;user.id},&nbsp;...],&nbsp;每组&nbsp;50&nbsp;条
@@ -232,7 +232,7 @@ while(&nbsp;$status&nbsp;=&nbsp;&amp;eachSql($sql,&nbsp;$data)&nbsp;)&nbsp;{
                     <pre class="block">
 排序规则参数
 type为空时,&nbsp;按照sort键在data定位的值排序&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;定位属性值&#039;.&#039;为分层&#039;`&#039;为转义符&nbsp;:&nbsp;<font color="red">去SORT_的array_multisort排序常量</font>,&nbsp;默认&quot;ASC,REGULAR&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;定位属性值&#039;.&#039;为分层&#039;&#096;&#039;为转义符&nbsp;:&nbsp;<font color="red">去SORT_的array_multisort排序常量</font>,&nbsp;默认&quot;ASC,REGULAR&quot;,
 &nbsp;&nbsp;&nbsp;&nbsp;...
 }
 type不为时,&nbsp;按照data键对应sort键的值排序&nbsp;{
