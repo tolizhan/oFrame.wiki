@@ -67,10 +67,11 @@ try&nbsp;{
 &nbsp;*&nbsp;}
 &nbsp;*/
 of::event(&#039;of::error&#039;,&nbsp;true,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;memo&#039;&nbsp;=&gt;&nbsp;&#039;__DEBUG__&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;code&#039;&nbsp;=&gt;&nbsp;E_USER_WARNING,
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;info&#039;&nbsp;=&gt;&nbsp;&#039;Demo&nbsp;error&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;file&#039;&nbsp;=&gt;&nbsp;&#039;/var/www/errorFile.php&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;line&#039;&nbsp;=&gt;&nbsp;12
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;info&#039;&nbsp;=&gt;&nbsp;&#039;Debug&nbsp;error&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;file&#039;&nbsp;=&gt;&nbsp;__FILE__,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;line&#039;&nbsp;=&gt;&nbsp;__LINE__
 ));
 </pre>
         </li>

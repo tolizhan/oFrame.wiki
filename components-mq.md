@@ -102,8 +102,16 @@
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;<a href="helpManual-tool#check">接口响应结构</a>=&quot;code&quot;&nbsp;&lt;&nbsp;400为true,&nbsp;反之为false</pre>
             <li>redis 方式的消息队列</li>
             <pre class="nocode">
+<font color="red">切换redis步骤
+1. 搭建redis分布式节点(不建议集群)
+2. 通过slotNum方法计算节点分槽(使消息可以分配均匀)
+3. 修改mq配置中mqSlot为计算的分槽结果
+4. 迁移消息队列需要配置 moveMq
+</font>
+
 redis&nbsp;配置结构(_of.com.mq)&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;消息队列池名&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">//配置Redis时建议配置 maxmemory, 内存满时只会拒绝服务不会导致服务崩溃</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;adapter&quot;&nbsp;:&nbsp;&quot;redis&quot;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;&nbsp;:&nbsp;调度参数&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;vHost&quot;&nbsp;&nbsp;:&nbsp;虚拟主机,&nbsp;不同主机下的同名队列互不冲突,&nbsp;默认=&quot;&quot;

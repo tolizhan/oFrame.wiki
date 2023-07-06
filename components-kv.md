@@ -33,7 +33,7 @@ abstract&nbsp;protected&nbsp;function&nbsp;_close();&nbsp;&nbsp;&nbsp;&nbsp;&nbs
             <pre class="block">指定操作的键名,&nbsp;可为数组&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;:&nbsp;指定键名
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;value&quot;&nbsp;:&nbsp;默认值,&nbsp;默认false
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;&nbsp;:&nbsp;过期时间秒,&nbsp;默认86400
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;&nbsp;:&nbsp;过期时间秒,&nbsp;默认86400,&nbsp;0为永久有效
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;连接池,&nbsp;默认&#039;default&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;json&quot;&nbsp;&nbsp;:&nbsp;数据是否为json,&nbsp;默认true,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;retry&quot;&nbsp;:&nbsp;尝试重试到成功,&nbsp;0=不尝试
@@ -98,7 +98,7 @@ of_base_com_kv::del(&#039;test&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             <pre class="block">指定操作的键名,&nbsp;可为数组&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;:&nbsp;指定键名
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;value&quot;&nbsp;:&nbsp;默认值,&nbsp;默认false
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;&nbsp;:&nbsp;过期时间秒,&nbsp;默认86400
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;&nbsp;:&nbsp;过期时间秒,&nbsp;默认86400,&nbsp;0为永久有效
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;:&nbsp;连接池,&nbsp;默认&#039;default&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;json&quot;&nbsp;&nbsp;:&nbsp;数据是否为json,&nbsp;默认true
 }</pre>

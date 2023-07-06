@@ -11,16 +11,16 @@
                 <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/preface_download.png" style="margin-bottom: -5px;">
                 orange-framework
             </a>
-            是模块化易迁移易扩展的轻量级php框架, 简称 OF,
+            是模块化轻量级php框架, 简称 OF,
             <a target="_blank" href="https://github.com/tolizhan/oFrame/blob/master/changelog.txt">变更日志</a>
             <br>
             <ul class="block">
                 <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/thought.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.2.x</a></li>
                 <li>它基于MVCS, 同时<a href="FAQ-architect">支持多种架构模式</a></li>
-                <li>它拥有简洁的<a href="helpManual-controller#work">开发方式</a>, 巧思的<a href="helpManual-htmlTpl">模板引擎</a></li>
-                <li>它支持原生的<a href="components-timer">并发操作</a>, 分布式<a href="components-mq">消息队列</a></li>
+                <li>它拥有简洁的<a href="helpManual-controller#work">开发方式</a>, 简单的<a href="helpManual-htmlTpl">模板引擎</a></li>
+                <li>它支持原生的<a href="components-timer">异步操作</a>, 分布式<a href="components-mq">消息队列</a></li>
                 <li>它包含完整的<a href="helpManual-error">错误日志</a>, 丰富的<a href="FAQ-baseExtends">扩展接口</a></li>
-                <li>它的思想是易部署, 易扩展, 易迁移</li>
+                <li>它的理念是易部署, 易扩展, <a href="FAQ-issue#scaling">易伸缩</a></li>
             </ul>
         </li>
     </ul>

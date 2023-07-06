@@ -56,6 +56,70 @@ of_base_com_data::digest(array(&#039;a&#039;&nbsp;=&gt;&nbsp;1,&nbsp;&#039;b&#03
 of_base_com_data::digest(array(&#039;b&#039;&nbsp;=&gt;&nbsp;2,&nbsp;&#039;a&#039;&nbsp;=&gt;&nbsp;1));&nbsp;&nbsp;&nbsp;&nbsp;//ef8ba71070086c47bd785b4271d1fb54
 </pre>
     </div>
+    <h2 id="lock" class="bottomBorder arguement">
+        of_base_com_data::lock($name, $lock = 2, $argv = array())
+        <span class="fontSize">为并发流程创建独占通道, 工作中的锁会随工作结束而解锁</span>
+    </h2>
+    <ul class="block">
+        <li>
+            <div class="arguement bottomBorder">name<span>string</span></div>
+            锁通道标识
+        </li>
+        <li>
+            <div class="arguement bottomBorder">lock<span>int</span></div>
+            文件加锁方式 1=共享锁, 2=独享锁, 3=解除锁, 4=非堵塞(LOCK_NB)
+        </li>
+        <li>
+            <div class="arguement bottomBorder">argv<span>array</span></div>
+            操作参数 {&quot;space&quot; : 命名空间, 默认&quot;&quot;, 空间之间同名锁冲突}
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+/**
+&nbsp;*&nbsp;成功返回true,&nbsp;失败返回false
+&nbsp;*&nbsp;使用&quot;2&nbsp;|&nbsp;4&quot;方式尝试加独享锁
+&nbsp;*&nbsp;<font color="red">配置_of.com.data.lock调整分布式锁属性</font>
+&nbsp;*/
+of_base_com_data::lock(&#039;group::demo&#039;,&nbsp;2);&nbsp;&nbsp;&nbsp;//打开demo标识独享锁
+of_base_com_data::lock(&#039;group::demo&#039;,&nbsp;3);&nbsp;&nbsp;&nbsp;//关闭demo标识独享锁</pre>
+        <!-- <pre>
+        &lt;?php
+        /**
+         * 通过配置_of.com.data.lock切换磁盘锁模式
+         * 默认files文件模式, 配置mysql模式的例子如下
+         * 在支持"READ UNCOMMITTED"的数据库中创建表结构
+         * 框架会克隆dbPool连接, 自动修改隔离级别
+         */
+        CREATE TABLE `_of_com_data_lock_mysql` (
+            `nMd5` char(32) NOT NULL COMMENT '加锁名的md5',
+            `uuid` char(28) NOT NULL COMMENT '唯一排序, UUID方法生成, 锁操作使用',
+            `type` tinyint(1) NOT NULL COMMENT '加锁类型, 1=读锁, 2=写锁',
+            `mark` char(32) NOT NULL COMMENT '加锁代码生成的唯一标识, 代码定位',
+            `info` char(255) NOT NULL COMMENT '加锁名的前255备注信息',
+            PRIMARY KEY (`nMd5`,`uuid`) USING BTREE,
+            KEY `idx_markSearch` (`mark`,`nMd5`) USING BTREE,
+            KEY `idx_typeSearch` (`nMd5`,`type`,`uuid`) USING BTREE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='协同加锁表';
+        
+        //框架配置文件
+        _of.com.data.lock => array(
+            //适配文件 of_accy_com_data_lock_xxx
+            'adapter' => 'mysql',
+            //对应的配置
+            'params'  => array(
+                //多个_of.db连接池可分布, 类mysql数据库需支持"READ UNCOMMITTED"隔离级别
+                'dbPool' => array('default'),
+                //是否使用变量方式, true=是(性能更高), false=否(类mysql不兼容时设置)
+                "useVar" => true
+            )
+        )
+        
+        //监控锁信息, 首先要修改RU隔离级别, 然后通过SQL查询
+        SET SESSION TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+        SELECT * FROM `_of_com_data_lock_mysql`;</pre> -->
+    </div>
     <h2 id="rule" class="bottomBorder arguement">
         of_base_com_data::rule(&amp;$data, $rule)
         <span class="fontSize">数据格式校验</span>

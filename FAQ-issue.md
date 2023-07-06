@@ -20,14 +20,20 @@
     <div class="block">
         在网络正常的情况可能是IP6的问题, 在 /etc/resolv.conf 加上 options single-request-reopen 参数
     </div>
-    <h2 id="IO" class="bottomBorder">
-        如何降低框架对网络磁盘的依赖
+    <h2 id="scaling" class="bottomBorder">
+        如何提升系统性能
     </h2>
     <div class="block">
-        <div>一, 将所有 <a href="components-kv">kv 配置成非files模式</a>, 如redis模式, 注意 default 和 _ofSelf 有默认配置</div>
-        <div>二, 减少不必要 SESSION 生成, 如serv层的API, 可以<a href="helpManual-session">通过 _of.session.autoStart 配置</a></div>
-        <div>三, SESSION切到非files模式, 如kv<a href="components-disk#lock">(轻度依赖磁盘)</a>或db(不依赖磁盘), 最好用cookie绑定将files分布式独立存储</div>
-        <div>四, 动态计划任何切换到db模式, <a href="components-timer">_of.com.timer.task</a></div>
+        <ol>
+            <li>配置多个系统副本, OF_DATA目录共享, <a href="gettingStarted-config#ofConfig">配置 &quot;_of.nodeName&quot; 区分不同副本</a></li>
+            <li>将所有 <a href="components-kv">kv 配置成非files模式</a>, 如redis分布式模式, 注意 default 和 _ofSelf 有默认配置</li>
+            <li>切换数据锁, 如<a href="components-data#lock">配置_of.com.data.lock 挂载多个磁盘</a></li>
+            <li>使用分布式数据库, 如<a href="gettingStarted-deploy#db">TIDB</a></li>
+            <li>消息队列使用非MySQL方式, 如<a href="components-mq">redis方式</a></li>
+            <li>减少不必要 SESSION 生成, 如serv层的API, 可以<a href="helpManual-session">通过 _of.session.autoStart 配置</a></li>
+            <li>SESSION切到非files模式, 如kv<a href="components-data#lock">(依赖数据锁)</a>或db(不依赖磁盘), 最好用cookie绑定将files分布式独立存储</li>
+            <li>动态计划任何切换到db模式, <a href="components-timer">配置_of.com.timer.task</a></li>
+        </ol>
     </div>
     <h2 class="bottomBorder">
         如何禁止浏览器的内存(from memory cache)与磁盘(rom disk cache)缓存
@@ -56,6 +62,17 @@ server&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;add_header&nbsp;Cache-Control&nbsp;&quot;max-age=0,&nbsp;no-cache&quot;;
 &nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
+    </div>
+    <h2 class="bottomBorder">
+        如何解决异步起不来或很快停止的问题
+    </h2>
+    <div class="block">
+        一, 生产环境建议: 配置php环境变量且启用popen方法, 注意版本号对应
+        <pre>of_base_com_net::isExec();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;true&nbsp;则设置成功</pre>
+        二, Apache开发环境建议: httpd.conf配置足够长的超时时间
+        <pre>
+FcgidIOTimeout&nbsp;864000
+FcgidBusyTimeout&nbsp;864000</pre>
     </div>
     <h2 class="bottomBorder">
         如何排查异步代码卡死问题

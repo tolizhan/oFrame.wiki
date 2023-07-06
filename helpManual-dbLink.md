@@ -199,7 +199,7 @@ Array(
     <div class="block">
         <h4 class="arguement">abstract protected function _connect();<span>连接到数据库</span></h4>
         <h4 class="arguement">abstract protected function _close();<span>关闭连接源</span></h4>
-        <h4 class="arguement">abstract protected function _ping();<span>检查连接是否正常, true=已连接, false=未连接</span></h4>
+        <h4 class="arguement">abstract protected function _ping($mode);<span>检查连接是否正常, false=判断并延长时效, true=非事务尝试重连</span></h4>
         <h4 class="arguement">abstract protected function _error();<span>
             读取当前错误,返回 {&quot;code&quot; : 错误编码, &quot;info&quot; : 错误信息, &quot;note&quot; : 详细日志);<br>
             <font color="red">在死锁时, 可使用 PROCESS 权限, 将死锁日志记录到&quot;详细日志&quot;中</font>

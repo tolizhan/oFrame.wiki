@@ -25,7 +25,7 @@
         <ol>
             <li>在debug模式或默认语言为base时, 使用L::getText或L.getText生成默认语言包到base文件夹</li>
             <li>将default设置成语言包文件夹名,或改变COOKIE[of_base_language][name]值来<font color="red">切换不同语言</font></li>
-            <li>翻译文本中第一个&quot;: &quot;之后默认不进行翻译, 参数const控制此特性</li>
+            <li>翻译文本中第一个&quot;: &quot;两半角字符之后默认不进行翻译, 参数const控制此特性, <font color="red">of::work(int, str)的str尤其注意</font></li>
             <li>
                 访问 <font color="red">框架目录/index.php?c=of_base_language_tool</font> 制作不同语言包
                 <br>

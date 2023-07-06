@@ -21,17 +21,23 @@
         <div class="box">
             <div class="arguement bottomBorder">params<span>array</span></div>
             <pre class="block">任务参数&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;time&#039;&nbsp;:&nbsp;执行时间,&nbsp;五年内的秒数=xx后秒执行,&nbsp;其它=指定时间戳或时间格式
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;:&nbsp;框架标准的回调&nbsp;<font color="red">接收 &quot;自身&quot; 数组做系统参数,可以修改其变量,如try,达到定时执行效果 </font>
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大并发,&nbsp;[]=指定并发ID(最小值1)
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;try&#039;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;默认[],&nbsp;如:[100,&nbsp;100,&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;#定时模式,&nbsp;未指定taskObj参数
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;:&nbsp;执行时间,&nbsp;五年内秒数=xx后秒执行,&nbsp;其它=指定时间
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;框架标准的回调&nbsp;<font color="red">接收 &quot;自身&quot; 数组做系统参数,可以修改其变量,如try,达到定时执行效果 </font>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大值,&nbsp;[]=指定并发ID(最小值1)
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;try&quot;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;默认[],&nbsp;如:[60,&nbsp;100,&nbsp;...]
+
+&nbsp;&nbsp;&nbsp;&nbsp;#单例任务,&nbsp;taskObj返回任务对象
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;框架标准的回调
+
+&nbsp;&nbsp;&nbsp;&nbsp;#批量任务,&nbsp;taskObj返回&nbsp;{任务标识&nbsp;:&nbsp;任务对象,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;list&quot;&nbsp;:&nbsp;任务列表&nbsp;{任务标识&nbsp;:&nbsp;框架回调结构,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;最大并行任务数量
 }</pre>
         </div>
         <div class="box">
             <div class="arguement bottomBorder">&amp;taskObj</div>
-            <pre class="block">任务对象,&nbsp;接受任务数据
-&nbsp;&nbsp;&nbsp;&nbsp;指定taskObj时:&nbsp;params.time&nbsp;和&nbsp;params.try&nbsp;失效
-&nbsp;&nbsp;&nbsp;&nbsp;指定params.cNum时:&nbsp;taskObj失效</pre>
+            <pre class="block">任务对象,&nbsp;指定时为任务模式</pre>
         </div>
         <pre>
 &lt;?php
@@ -82,7 +88,33 @@ of_base_com_timer::task(array(
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;任务返回的结果
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*/
-var_dump($taskObj&gt;result());
+var_dump($taskObj-&gt;result());
+</pre>
+        <pre>
+&lt;?php
+/**
+&nbsp;*&nbsp;获取回调任务返回信息
+&nbsp;*/
+of_base_com_timer::task(array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;list&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;a&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;demo_index::index&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(&#039;自定义参数1&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;b&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;demo_index::index&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(&#039;自定义参数1&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;=&gt;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最大同时执行list中的一个任务
+),&nbsp;$list);
+
+print_r($list);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//{&quot;a&quot;&nbsp;:&nbsp;obj,&nbsp;&quot;b&quot;&nbsp;:&nbsp;obj}
+echo&nbsp;time(),&nbsp;&quot;\n&quot;;
+foreach&nbsp;($list&nbsp;as&nbsp;$k&nbsp;=&gt;&nbsp;&amp;$v)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;var_dump($v-&gt;result());
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;time(),&nbsp;&quot;\n&quot;;
+}
 </pre>
     </div>
     <h2 id="static" class="bottomBorder arguement">
