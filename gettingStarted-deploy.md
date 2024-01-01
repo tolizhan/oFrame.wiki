@@ -8,7 +8,7 @@
     <div class="block">
         <h4 class="arguement">测试部署</h4>
         <ol>
-            <li>部署一个php &gt;= 5.2的网络环境</li>
+            <li>部署一个php &gt;= 5.2的网络环境 <a href="helpManual-swoole">Swoole环境部署</a></li>
             <li>下载框架代码 <a href="https://github.com/tolizhan/oFrame/">https://github.com/tolizhan/oFrame/</a> 或 <a href="https://gitee.com/tolizhan/oFrame/">https://gitee.com/tolizhan/oFrame/</a></li>
             <li>解压到任意可访问的路径 <font color="red">Linux下 创建 /data 文件, 给 -R 可读写权限</font></li>
             <li>访问框架根目录, 显示界面并且没有红色报错便部署成功</li>

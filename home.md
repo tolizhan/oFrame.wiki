@@ -87,7 +87,7 @@
             <div class="arguement">
                 OF_DEBUG
             </div>
-            是否处于调试状态, true=开发环境, null=测试环境, false=生产环境
+            是否处于调试状态, true=开发模式, null=测试模式, false=生产模式
         </li>
         <li>
             <div class="arguement">

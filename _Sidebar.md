@@ -78,6 +78,7 @@
             <li><a href="helpManual-sso"><span>单点登录</span><br><span>集用户和权限管理的用户中心</span></a></li>
             <li><a href="helpManual-tool"><span>工具封装</span><br><span>提供测试探针等方法</span></a></li>
             <li><a href="helpManual-htmlTpl"><span>模板引擎</span><br><span>以html规范开发的编译引擎</span></a></li>
+            <li><a href="helpManual-swoole"><span>Swoole</span><br><span>协程化系统</span></a></li>
             <li><a href="helpManual-error"><span>错误日志</span><br><span>记录php,js,sql详细的错误信息</span></a></li>
             <li><a href="helpManual-session"><span>框架会话</span><br><span>重写系统的session</span></a></li>
             <li><a href="helpManual-mysqlUpdate"><span>数据库升级</span><br><span>提供mysql数据和结构的备份恢复</span></a></li>

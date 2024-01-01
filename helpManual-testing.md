@@ -7,7 +7,7 @@
     </h2>
     <div class="block">
         <ol>
-            <li>执行用例后会回滚数据库, 测试脚本负责创建测试环境及断言判断</li>
+            <li>执行用例后会回滚数据库, 测试脚本负责创建测试模式及断言判断</li>
             <li>在cPath指定的文件夹下配置测试用例文件, 支持多级文件夹</li>
             <li>访问 框架路径/?c=of_base_test_tool 进入控制台</li>
             <li>在控制台中的&quot;case&quot;的选项卡中管理用例自动, 单次或暂停运行</li>
@@ -79,7 +79,7 @@ class&nbsp;test_cases_demo&nbsp;{
         </div>
         <h4 class="arguement">调用 of_base_test_case::debug 方法进行单列测试</h4>
         <div class="box">
-            <div class="arguement bottomBorder">拷贝上图定位文本框的信息在开发环境调试</div>
+            <div class="arguement bottomBorder">拷贝上图定位文本框的信息在开发模式调试</div>
             <pre>
 #test.php
 &lt;?php

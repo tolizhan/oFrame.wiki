@@ -32,7 +32,7 @@
             <li>消息队列使用非MySQL方式, 如<a href="components-mq">redis方式</a></li>
             <li>减少不必要 SESSION 生成, 如serv层的API, 可以<a href="helpManual-session">通过 _of.session.autoStart 配置</a></li>
             <li>SESSION切到非files模式, 如kv<a href="components-data#lock">(依赖数据锁)</a>或db(不依赖磁盘), 最好用cookie绑定将files分布式独立存储</li>
-            <li>动态计划任何切换到db模式, <a href="components-timer">配置_of.com.timer.task</a></li>
+            <li>动态计划任务切换到db模式, <a href="components-timer">配置_of.com.timer.task</a></li>
         </ol>
     </div>
     <h2 class="bottomBorder">
@@ -68,7 +68,7 @@ server&nbsp;{
     </h2>
     <div class="block">
         一, 生产环境建议: 配置php环境变量且启用popen方法, 注意版本号对应
-        <pre>of_base_com_net::isExec();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;true&nbsp;则设置成功</pre>
+        <pre>of_base_com_net::isCli();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;true&nbsp;则设置成功</pre>
         二, Apache开发环境建议: httpd.conf配置足够长的超时时间
         <pre>
 FcgidIOTimeout&nbsp;864000
@@ -98,6 +98,6 @@ file_get_contents(URL,&nbsp;false,&nbsp;stream_context_create(array(
 //推荐&nbsp;<a href="components-net">of_base_com_net::request</a>&nbsp;默认default_socket_timeout超时设置
 of_base_com_net::request(URL);</pre>
         三, 上述无效时, 添加&quot;调试代码&quot;, 记录每个节点位置, 再分析排查
-        <pre>linux&nbsp;查看异步进程&nbsp;printf&nbsp;&#039;%b\n\n&#039;&nbsp;$(ps&nbsp;-ef&nbsp;|&nbsp;grep&nbsp;index.php&nbsp;|&nbsp;sed&nbsp;&#039;s/&nbsp;/%20/g;s/%/\\x/g&#039;)</pre>
+        <pre>linux&nbsp;查看异步进程&nbsp;printf&nbsp;&#039;%b\n\n&#039;&nbsp;$(ps&nbsp;aux&nbsp;--sort&nbsp;-rss&nbsp;|&nbsp;grep&nbsp;\\.php&nbsp;|&nbsp;sed&nbsp;&#039;s/&nbsp;/%20/g;s/%/\\x/g&#039;)</pre>
     </div>
 </div>

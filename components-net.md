@@ -117,7 +117,7 @@ echo&nbsp;of_base_com_net::dechunk($str);&nbsp;&nbsp;&nbsp;&nbsp;//结果&nbsp;a
         </li>
     </ul>
     <h2 class="bottomBorder arguement">
-        of_base_com_net::isExec()
+        of_base_com_net::isCli()
         <span class="fontSize">是否支持执行php命令</span>
     </h2>
     <div class="block">
