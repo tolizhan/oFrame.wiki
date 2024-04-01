@@ -5,15 +5,25 @@
     <h2 class="bottomBorder arguement">环境部署</h2>
     <div class="block">
         <ol>
-            <li>版本要求 php &gt;= 7.1 swoole &gt;= 4.4 <font color="red">尽量使用高版本</font></li>
+            <li>版本要求 php &gt;= 7.1 swoole &gt;= 4.4 <font color="red">尽量使用高版本</font> <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/swoole.pps">实现方式</a></li>
             <li>除sockets与swoole必须的扩展外, 尽量减少扩展降低可能的冲突, 并留意扩展是否可协程化</li>
             <li>建议通过<a href="https://wiki.swoole.com/#/http_server?id=httpserver">代理方式</a>, ngnix转发php到swoole</li>
-            <li>启动命令&quot;[sudo -u 用户名] php swoole.php [conf:启动配置绝对路径]&quot;, []项可选</li>
             <li>通过修改框架配置文件, 来保持程序始终运行在Swoole环境中</li>
+            <li>启动命令&quot;[sudo -u 用户名] php swoole.php [conf:启动配置绝对路径]&quot;, []项可选</li>
+            <li><a href="https://wiki.swoole.com/#/server/methods?id=reload">安全停止和重启命令</a> &quot;kill -[15|10] pid&quot;</li>
         </ol>
     </div>
     <h2 class="bottomBorder arguement">配置文件</h2>
     <div class="block">
+        <div class="arguement bottomBorder">框架配置</div>
+        <pre>
+//强制使用网络方式
+_of.com.net.isCli&nbsp;=&nbsp;false;
+//异步请求网络,&nbsp;<font color="red">注意端口正确</font>
+_of.com.net.async&nbsp;=&nbsp;&#039;http://127.0.0.1:8888/&#039;;
+//swoole异步任务方式
+_of.com.timer.fork.adapter&nbsp;=&nbsp;&#039;swoole&#039;;
+</pre>
         <div class="arguement bottomBorder">启动配置<span>如&quot;conf:/var/www/xxx.php&quot;</span></div>
         <pre>
 &lt;?php
@@ -27,12 +37,17 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;memory&#039;&nbsp;=&gt;&nbsp;0,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//工作进程超过该时间会安全重启,&nbsp;单位秒,&nbsp;默认0不限制
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cycle&#039;&nbsp;=&gt;&nbsp;0,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//系统根路径,&nbsp;默认为swoole.php所在的目录
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;sysDir&#039;&nbsp;=&gt;&nbsp;__DIR__,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//健康检查网址,&nbsp;可用于初始化,&nbsp;约10s一次(如:&nbsp;http://127.0.0.1:8888/include/of/index.php),&nbsp;默认&quot;&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;health&#039;&nbsp;=&gt;&nbsp;&#039;&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义初始化列表,&nbsp;每个协程会在of::dispatch()调度时执行,&nbsp;[框架回调结构,&nbsp;...]
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;reinit&#039;&nbsp;=&gt;&nbsp;array()
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;reinit&#039;&nbsp;=&gt;&nbsp;array(),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义常量
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;define&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//系统根路径,&nbsp;默认为swoole.php所在的目录
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;ROOT_DIR&#039;&nbsp;=&gt;&nbsp;__DIR__,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//框架根路径
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;OF_DIR&#039;&nbsp;=&gt;&nbsp;__DIR__&nbsp;.&nbsp;&#039;/include/of&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;&nbsp;&nbsp;&nbsp;),
 &nbsp;&nbsp;&nbsp;&nbsp;//服务配置
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;server&#039;&nbsp;=&gt;&nbsp;array(
@@ -44,6 +59,10 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;hook_flags&#039;&nbsp;=&gt;&nbsp;SWOOLE_HOOK_ALL&nbsp;|&nbsp;SWOOLE_HOOK_CURL,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//服务启动进程数,&nbsp;默认CPU核数,&nbsp;框架限制每个进程同时处理100个请求
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;worker_num&#039;&nbsp;=&gt;&nbsp;swoole_cpu_num(),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//请求分发策略,&nbsp;1=单请求过高推荐(占内存高,&nbsp;可配合max_request平衡内存),&nbsp;2=各请求均匀推荐(占内存低)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;dispatch_mode&#039;&nbsp;=&gt;&nbsp;1,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最大任务数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;max_request&#039;&nbsp;=&gt;&nbsp;1000,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//协程抢占式调度,&nbsp;默认false关闭,&nbsp;若为true对密集运算的协程更友好(需更多CPU资源)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;enable_preemptive_scheduler&#039;&nbsp;=&gt;&nbsp;false,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//更多参考<a href="https://wiki.swoole.com/#/server/setting">TCP/UDP</a>与<a href="https://wiki.swoole.com/#/http_server?id=%e9%85%8d%e7%bd%ae%e9%80%89%e9%a1%b9">HTTP</a>配置
@@ -58,15 +77,6 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;)
 );
 </pre>
-        <div class="arguement bottomBorder">框架配置</div>
-        <pre>
-//强制使用网络方式
-_of.com.net.isCli&nbsp;=&nbsp;false;
-//异步请求网络,&nbsp;<font color="red">注意端口正确</font>
-_of.com.net.async&nbsp;=&nbsp;&#039;http://127.0.0.1:8888/&#039;;
-//swoole异步任务方式
-_of.com.timer.fork.adapter&nbsp;=&nbsp;&#039;swoole&#039;;
-</pre>
     </div>
     <h2 class="bottomBorder arguement">解释说明</h2>
     <div class="block">
@@ -74,13 +84,7 @@ _of.com.timer.fork.adapter&nbsp;=&nbsp;&#039;swoole&#039;;
         <pre class="box">
 单个请求的效率提升基本无感知,&nbsp;甚至可能因为过多协程的调度导致执行速度更慢
 每个Swoole进程可同时响应多个请求(框架限制为100),&nbsp;Ngnix与其相比需要启动更多php进程
-Swoole带来的并发任务处理是切实改变开发思维的壮举,&nbsp;当然这些也需要资源的加持
-</pre>
-        <div class="arguement bottomBorder">自动加载类有极低概率出现&quot;类不存在&quot;的错误</div>
-        <pre class="box">
-spl_autoload_register有机制,&nbsp;在触发回调中加载相同类时会抛出&quot;类不存在&quot;错误
-在&quot;同时,&nbsp;同类,&nbsp;未加载&quot;的情况出现时,&nbsp;恰巧swoole触发了协程调度,&nbsp;会触发这个机制,&nbsp;导致这个问题
-可以关闭swoole的抢占式调度解决这个问题&nbsp;enable_preemptive_scheduler&nbsp;=&nbsp;false
+Swoole支持的传输协议与并发任务是切实改变开发思维的壮举,&nbsp;当然这些也需要资源的加持
 </pre>
         <div class="arguement bottomBorder">脚本超时的设置值为实际时间, 包含数据库, 网络等操作时间, 可能需部分优化</div>
         <pre class="box">
@@ -119,6 +123,24 @@ pcntl_signal(15,&nbsp;SIG_DFL);
 //检查信号
 pcntl_signal_dispatch();
 </pre>
+        <div class="arguement bottomBorder">&amp;swoole::data($name, $data = array()) 进程内共享数据</div>
+        <ul class="box">
+            <li>
+                <div class="arguement bottomBorder">name<span>string</span></div>
+                数据名称
+            </li>
+            <li>
+                <div class="arguement bottomBorder">data<span>array</span></div>
+                初始数据, 默认空数组
+            </li>
+        </ul>
+        <pre>
+&lt;?php
+//引用返回,&nbsp;多协程初始化数据
+$data&nbsp;=&nbsp;&amp;swoole::data(&#039;test&#039;,&nbsp;array(&#039;init&#039;&nbsp;=&gt;&nbsp;0));
+//多协程初始化动作(无锁方式实现)
+++$data[&#039;init&#039;]&nbsp;===&nbsp;1&nbsp;?&nbsp;初始化动作&nbsp;:&nbsp;$data[&#039;init&#039;]&nbsp;=&nbsp;1;
+</pre>
         <div class="arguement bottomBorder">swoole::fork($call, $mode = 1) 创建一个&quot;加载框架且不超时&quot;的协程回调<span>建议应用层使用<a href="components-timer#normal">任务方式</a>编程保持兼容性</span></div>
         <ul class="box">
             <li>
@@ -127,7 +149,10 @@ pcntl_signal_dispatch();
             </li>
             <li>
                 <div class="arguement bottomBorder">mode<span>int</span></div>
-                协程模式, 1=工作协程(可以共享变量), 2=独立进程(长时间运行更稳定)
+                <pre class="block">协程模式
+&nbsp;&nbsp;&nbsp;&nbsp;1=工作协程,&nbsp;启动快,&nbsp;可共享变量,&nbsp;过多影响调度速度,&nbsp;适合跨协程操作的任务
+&nbsp;&nbsp;&nbsp;&nbsp;2=独立进程,&nbsp;启动慢,&nbsp;支持更多&quot;工作协程&quot;,&nbsp;适合运行长时间的任务
+&nbsp;&nbsp;&nbsp;&nbsp;4=共享进程,&nbsp;启动快,&nbsp;支持少量&quot;工作协程&quot;,&nbsp;适合运行短时间的任务</pre>
             </li>
         </ul>
         <pre>

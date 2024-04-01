@@ -78,7 +78,7 @@
         <pre>&lt;?php&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//下面两种方法都可以调用语言包
 echo&nbsp;L::getText(&#039;加载默认语言中的该字符串&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">推荐</font>
 echo&nbsp;L::getText(&#039;加载默认语言中的该字符串&#039;,&nbsp;array(&#039;key&#039;&nbsp;=&gt;&nbsp;&#039;这一个关键字&#039;));
-echo&nbsp;L::getText(&#039;被翻译的部分:&nbsp;不翻译部分&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//默认第一个&quot;:&nbsp;&quot;后的内容不被翻译</pre>
+echo&nbsp;L::getText(&#039;被翻译的部分:&nbsp;不翻译部分&#039;,&nbsp;array(&#039;mode&#039;&nbsp;=&gt;&nbsp;1));&nbsp;&nbsp;&nbsp;&nbsp;//默认第一个&quot;:&nbsp;&quot;后的内容不被翻译</pre>
     </div>
     <h2 id="jsGetText" class="arguement bottomBorder">
         Javascript多语言的使用

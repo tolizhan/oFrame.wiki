@@ -20,21 +20,6 @@
     <div class="block">
         在网络正常的情况可能是IP6的问题, 在 /etc/resolv.conf 加上 options single-request-reopen 参数
     </div>
-    <h2 id="scaling" class="bottomBorder">
-        如何提升系统性能
-    </h2>
-    <div class="block">
-        <ol>
-            <li>配置多个系统副本, OF_DATA目录共享, <a href="gettingStarted-config#ofConfig">配置 &quot;_of.nodeName&quot; 区分不同副本</a></li>
-            <li>将所有 <a href="components-kv">kv 配置成非files模式</a>, 如redis分布式模式, 注意 default 和 _ofSelf 有默认配置</li>
-            <li>切换数据锁, 如<a href="components-data#lock">配置_of.com.data.lock 挂载多个磁盘</a></li>
-            <li>使用分布式数据库, 如<a href="gettingStarted-deploy#db">TIDB</a></li>
-            <li>消息队列使用非MySQL方式, 如<a href="components-mq">redis方式</a></li>
-            <li>减少不必要 SESSION 生成, 如serv层的API, 可以<a href="helpManual-session">通过 _of.session.autoStart 配置</a></li>
-            <li>SESSION切到非files模式, 如kv<a href="components-data#lock">(依赖数据锁)</a>或db(不依赖磁盘), 最好用cookie绑定将files分布式独立存储</li>
-            <li>动态计划任务切换到db模式, <a href="components-timer">配置_of.com.timer.task</a></li>
-        </ol>
-    </div>
     <h2 class="bottomBorder">
         如何禁止浏览器的内存(from memory cache)与磁盘(rom disk cache)缓存
     </h2>
@@ -99,5 +84,59 @@ file_get_contents(URL,&nbsp;false,&nbsp;stream_context_create(array(
 of_base_com_net::request(URL);</pre>
         三, 上述无效时, 添加&quot;调试代码&quot;, 记录每个节点位置, 再分析排查
         <pre>linux&nbsp;查看异步进程&nbsp;printf&nbsp;&#039;%b\n\n&#039;&nbsp;$(ps&nbsp;aux&nbsp;--sort&nbsp;-rss&nbsp;|&nbsp;grep&nbsp;\\.php&nbsp;|&nbsp;sed&nbsp;&#039;s/&nbsp;/%20/g;s/%/\\x/g&#039;)</pre>
+    </div>
+    <h2 id="scaling" class="bottomBorder">
+        如何提升系统性能
+    </h2>
+    <div class="block">
+        <ol>
+            <li>配置多个系统副本, OF_DATA目录共享, <a href="gettingStarted-config#ofConfig">配置 &quot;_of.nodeName&quot; 区分不同副本</a></li>
+            <li>将所有 <a href="components-kv">kv 配置成非files模式</a>, 如redis分布式模式, 注意 default 和 _ofSelf 有默认配置</li>
+            <li>切换数据锁, 如<a href="components-data#lock">切到swooleRedis 配置_of.com.data.lock 挂载多个磁盘</a></li>
+            <li>使用分布式数据库, 如<a href="gettingStarted-deploy#db">TIDB</a></li>
+            <li>消息队列使用非MySQL方式, 如<a href="components-mq">redis方式</a></li>
+            <li>减少不必要 SESSION 生成, 如serv层的API, 可以<a href="helpManual-session">通过 _of.session.autoStart 配置</a></li>
+            <li>SESSION切到非files模式, 如kv<a href="components-data#lock">(依赖数据锁)</a>或db(不依赖磁盘), 最好用cookie绑定将files分布式独立存储</li>
+            <li>动态计划任务切换到db模式, <a href="components-timer">配置_of.com.timer.task</a></li>
+        </ol>
+        <pre class="box">
+40000
+lock&nbsp;single&nbsp;local:&nbsp;0.4s
+lock&nbsp;single&nbsp;minio-goofys:&nbsp;20.91s
+lock&nbsp;single&nbsp;cephfs:&nbsp;17.74s
+lock&nbsp;single&nbsp;nfs-memory:&nbsp;25.87s
+lock&nbsp;single&nbsp;nfs-disk:&nbsp;22.35s
+lock&nbsp;single&nbsp;redis-RDB+AOF:&nbsp;16.44s
+lock&nbsp;single&nbsp;redis-none:&nbsp;16.29s
+
+40000
+lock&nbsp;rand&nbsp;local:&nbsp;5.09s
+lock&nbsp;rand&nbsp;minio-goofys:&nbsp;345.47s
+lock&nbsp;rand&nbsp;cephfs:&nbsp;37.57s
+lock&nbsp;rand&nbsp;nfs-memory:&nbsp;167.46s
+lock&nbsp;rand&nbsp;nfs-disk:&nbsp;27.59s
+lock&nbsp;rand&nbsp;redis-RDB+AOF:&nbsp;40.48s
+lock&nbsp;rand&nbsp;redis-none:&nbsp;8.15s
+
+10000
+write&nbsp;single&nbsp;local:&nbsp;0.79s
+write&nbsp;single&nbsp;minio-goofys:&nbsp;93.62s
+write&nbsp;single&nbsp;cephfs:&nbsp;46.25s
+write&nbsp;single&nbsp;nfs-memory:&nbsp;27.63s
+write&nbsp;single&nbsp;nfs-disk:&nbsp;8.85s
+
+100000
+read&nbsp;single&nbsp;local:&nbsp;0.87s
+read&nbsp;single&nbsp;minio-goofys:&nbsp;38.35s
+read&nbsp;single&nbsp;cephfs:&nbsp;1.16s
+read&nbsp;single&nbsp;nfs-memory:&nbsp;3.27s
+read&nbsp;single&nbsp;nfs-disk:&nbsp;2.89s
+
+40000
+delete&nbsp;batch&nbsp;local:&nbsp;0.43s
+delete&nbsp;batch&nbsp;minio-goofys:&nbsp;60.02s
+delete&nbsp;batch&nbsp;cephfs:&nbsp;25.51s
+delete&nbsp;batch&nbsp;nfs-memory:&nbsp;14.73s
+delete&nbsp;batch&nbsp;nfs-disk:&nbsp;13.4s</pre>
     </div>
 </div>

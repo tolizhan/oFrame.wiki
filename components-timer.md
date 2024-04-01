@@ -22,16 +22,16 @@
         <div class="box">
             <div class="arguement bottomBorder">params<span>array</span></div>
             <pre class="block">任务参数&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;#定时模式,&nbsp;未指定taskObj参数
+&nbsp;&nbsp;&nbsp;&nbsp;#动态任务,&nbsp;未指定taskObj参数
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;:&nbsp;执行时间,&nbsp;五年内秒数=xx后秒执行,&nbsp;其它=指定时间
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;框架标准的回调&nbsp;<font color="red">接收 &quot;自身&quot; 数组做系统参数,可以修改其变量,如try,达到定时执行效果 </font>
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大值,&nbsp;[]=指定并发ID(最小值1)
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;try&quot;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;默认[],&nbsp;如:[60,&nbsp;100,&nbsp;...]
 
-&nbsp;&nbsp;&nbsp;&nbsp;#单例任务,&nbsp;taskObj返回任务对象
+&nbsp;&nbsp;&nbsp;&nbsp;#协程任务,&nbsp;taskObj返回任务对象
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;框架标准的回调
 
-&nbsp;&nbsp;&nbsp;&nbsp;#批量任务,&nbsp;taskObj返回&nbsp;{任务标识&nbsp;:&nbsp;任务对象,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;#批量协程,&nbsp;taskObj返回&nbsp;{任务标识&nbsp;:&nbsp;任务对象,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;list&quot;&nbsp;:&nbsp;任务列表&nbsp;{任务标识&nbsp;:&nbsp;框架回调结构,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;最大并行任务数量
 }</pre>
@@ -166,8 +166,10 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大并发
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;try&quot;&nbsp;&nbsp;:&nbsp;尝试相隔秒数
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;this&quot;&nbsp;:&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:&nbsp;回调唯一值
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:&nbsp;并发ID,&nbsp;从1-n
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:o回调唯一值,&nbsp;并发时存在
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:o并发ID,&nbsp;从1开始,&nbsp;并发时存在
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:o数据回传标识,&nbsp;存在时标识回传,&nbsp;协程任务存在
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;任务类型,&nbsp;1=定时器,&nbsp;2=静态,&nbsp;4=动态,&nbsp;8=协程
 &nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </div>
@@ -234,7 +236,7 @@ print_r(of_base_com_timer::data(null,&nbsp;true,&nbsp;&#039;/&#039;&nbsp;.&nbsp;
         <div class="box">
             <div class="arguement bottomBorder">type<span>int</span></div>
             <div class="block">
-                读取类型(可叠加), 1=并发的任务, 2=分布定时器
+                读取类型(可叠加), 1=并发的任务, 2=分布定时器, 4=当前任务
             </div>
             <pre>
 &lt;?php
@@ -320,6 +322,7 @@ print_r(of_base_com_timer::info(7));
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[cMd5]&nbsp;=&gt;&nbsp;305e58827000c31d7249a297790aa22f
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[cCid]&nbsp;=&gt;&nbsp;1
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[type]&nbsp;=&gt;&nbsp;2
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;*&nbsp;)

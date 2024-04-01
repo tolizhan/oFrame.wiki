@@ -15,7 +15,7 @@
             <a target="_blank" href="https://github.com/tolizhan/oFrame/blob/master/changelog.txt">变更日志</a>
             <br>
             <ul class="block">
-                <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/thought.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.2.x</a></li>
+                <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/thought.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.3.x</a></li>
                 <li>它基于MVCS, 同时<a href="FAQ-architect">支持多种架构模式</a></li>
                 <li>它拥有简洁的<a href="helpManual-controller#work">开发方式</a>, 简单的<a href="helpManual-htmlTpl">模板引擎</a></li>
                 <li>它支持原生的<a href="components-timer">异步操作</a>, 分布式<a href="components-mq">消息队列</a></li>
@@ -107,7 +107,7 @@
     </h2>
     <div class="block">
 The MIT License (MIT)<br>
-Copyright (c) 2015 - 2023, orange-framework (http://phpof.net/)<br><br>
+Copyright (c) 2015 - 2024, orange-framework (http://phpof.net/)<br><br>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br><br>
 
@@ -118,7 +118,7 @@ THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRES
 以下为中文译文：<br>
 MIT 开源许可协议<br><br>
 
-版权所有 (c) 2015 - 2023, orange-framework (http://phpof.net/)<br><br>
+版权所有 (c) 2015 - 2024, orange-framework (http://phpof.net/)<br><br>
 
 特此向任何得到本软件副本或相关文档的人授权：被授权人有权使用、复制、修改、合并、出版、发布、散布、再授权和/或贩售软件及软件的副本，及授予被供应人同等权利，只需服从以下义务：<br><br>
 
