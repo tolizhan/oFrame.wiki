@@ -119,7 +119,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;config&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/demo/config/config.php&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;//节点名称,&nbsp;区别分布式不同节点,&nbsp;&quot;&quot;=不执行计划及队列等后台任务(用来分流后台任务与用户访问)
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;nodeName&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;$_SERVER[&#039;SERVER_ADDR&#039;]&nbsp;.&nbsp;php_uname(),
-&nbsp;&nbsp;&nbsp;&nbsp;//系统时区,&nbsp;设置php支持的时区(如:&nbsp;Europe/London&nbsp;支持夏令时),&nbsp;读取格式为&nbsp;&plusmn;00:00
+&nbsp;&nbsp;&nbsp;&nbsp;//系统时区,&nbsp;设置php支持的时区(如:&nbsp;Europe/London&nbsp;支持夏令时)
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;timezone&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;PRC&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;//统一调试模式,&nbsp;true=开发模式,&nbsp;null=测试模式,&nbsp;false=生产模式,&nbsp;字符串=切换开发模式密码
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;debug&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;true,
@@ -153,7 +153,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;database&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;test&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//mysql&nbsp;&gt;=&nbsp;5.5.3&nbsp;可配置utf8mb4存储emoji表情
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;charset&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;utf8mb4&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库时区,&nbsp;默认true=框架时区,&nbsp;false=数据库时区,&nbsp;&quot;&plusmn;00:00&quot;=指定时区
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//数据库时区,&nbsp;配合timestamp类型实现跨时区同步,&nbsp;默认true=框架时区,&nbsp;false=数据库时区,&nbsp;&quot;&plusmn;00:00&quot;=指定时区
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;timezone&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;true,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置隔离级别,&nbsp;&quot;&quot;=跟随系统,&nbsp;&quot;READ&nbsp;UNCOMMITTED&quot;,&nbsp;&quot;READ&nbsp;COMMITTED&quot;,&nbsp;&quot;REPEATABLE&nbsp;READ&quot;,&nbsp;&quot;SERIALIZABLE&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;isolation&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;READ&nbsp;COMMITTED&#039;,
@@ -259,7 +259,9 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//php日志路径,&nbsp;false=关闭
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;phpLog&#039;&nbsp;=&gt;&nbsp;&#039;/data/error/phpLog&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//js日志路径,&nbsp;false=关闭
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;jsLog&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;/data/error/jsLog&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;jsLog&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;/data/error/jsLog&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//日志时区,&nbsp;默认系统时区
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&#039;logTz&#039;&nbsp;&nbsp;=&gt;&nbsp;_of.timezone
 &nbsp;&nbsp;&nbsp;&nbsp;),
 &nbsp;&nbsp;&nbsp;&nbsp;//会话封装
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;session&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
@@ -326,7 +328,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;//多语言包
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;language&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//语言包路径
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;path&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/data/language/Edgar&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;path&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;/data/_of/of_base_language_packs&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//局部翻译匹配规则,&nbsp;注意需兼容js,&nbsp;第一个不为空的子组作为翻译文本,&nbsp;匹配失败时,&nbsp;开发模式报错,&nbsp;其它模式备注
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;match&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;@^(?&lt;a&gt;[\w&nbsp;&quot;\&#039;-,]+)$|^(?&lt;b&gt;\W+)$|^(?&lt;c&gt;.+?)(?::&nbsp;|[.!?]+$)@&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//默认语言
@@ -409,6 +411,10 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//k-v&nbsp;redis连接池,&nbsp;建议关闭持久化
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;kvPool&#039;&nbsp;=&gt;&nbsp;&#039;default&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自动解锁时间(s),&nbsp;报错时可适当调大,&nbsp;谨慎强杀Swoole进程,&nbsp;可能导致锁无法及时释放
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;unlock&#039;&nbsp;=&gt;&nbsp;15,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//续签锁间隔时间(s),&nbsp;须小于&quot;unlock&quot;,&nbsp;更大可以支持更多的锁
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;renew&#039;&nbsp;=&gt;&nbsp;5
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;*/
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
@@ -416,7 +422,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//网络请求
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;net&#039;&nbsp;=&gt;&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//异步回调方式,&nbsp;null=自动判断,&nbsp;true=命令方式,&nbsp;false=网络方式
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;isCli&#039;&nbsp;=&gt;&nbsp;null
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;isCli&#039;&nbsp;=&gt;&nbsp;null,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//网络异步方式的网址,&nbsp;&quot;&quot;=当前网址,&nbsp;url=带端口的网址,&nbsp;如:&nbsp;&#039;http://127.0.0.1:80/&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;async&#039;&nbsp;&nbsp;=&gt;&nbsp;&#039;&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),

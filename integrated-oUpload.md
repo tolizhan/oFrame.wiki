@@ -61,7 +61,7 @@
                     folder
                     <span class="fontSize">string</span>
                 </div>
-                (&quot;/upload&quot;)上传的文件夹
+                (&quot;/upload&quot;)上传的文件夹, 相对OF_DATA文件夹的路径
             </li>
             <li>
                 <div class="bottomBorder arguement">
@@ -96,7 +96,7 @@
                     script
                     <span class="fontSize">string</span>
                 </div>
-                (&quot;/oUpload.php&quot;)接收上传文件的脚步路径
+                (集成环境地址 + &quot;/oUpload.php&quot;)接收上传文件的脚步路径, 可指定(ROOT_URL + &quot;/xx.php?xxx&quot; 或 http://xxx)
             </li>
             <li>
                 <div class="bottomBorder arguement">

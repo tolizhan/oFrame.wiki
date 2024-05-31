@@ -9,7 +9,7 @@
             <li>除sockets与swoole必须的扩展外, 尽量减少扩展降低可能的冲突, 并留意扩展是否可协程化</li>
             <li>建议通过<a href="https://wiki.swoole.com/#/http_server?id=httpserver">代理方式</a>, ngnix转发php到swoole</li>
             <li>通过修改框架配置文件, 来保持程序始终运行在Swoole环境中</li>
-            <li>启动命令&quot;[sudo -u 用户名] php swoole.php [conf:启动配置绝对路径]&quot;, []项可选</li>
+            <li>启动命令&quot;[sudo -u 用户名 [空格分隔的&quot;key=val&quot;环境变量]] php swoole.php [conf:启动配置绝对路径]&quot;, []项可选</li>
             <li><a href="https://wiki.swoole.com/#/server/methods?id=reload">安全停止和重启命令</a> &quot;kill -[15|10] pid&quot;</li>
         </ol>
     </div>
@@ -39,7 +39,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cycle&#039;&nbsp;=&gt;&nbsp;0,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//健康检查网址,&nbsp;可用于初始化,&nbsp;约10s一次(如:&nbsp;http://127.0.0.1:8888/include/of/index.php),&nbsp;默认&quot;&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;health&#039;&nbsp;=&gt;&nbsp;&#039;&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义初始化列表,&nbsp;每个协程会在of::dispatch()调度时执行,&nbsp;[框架回调结构,&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义初始化列表,&nbsp;会在每个协程加载框架完成时执行,&nbsp;[框架回调结构,&nbsp;...]
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;reinit&#039;&nbsp;=&gt;&nbsp;array(),
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义常量
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;define&#039;&nbsp;=&gt;&nbsp;array(
@@ -65,6 +65,8 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;max_request&#039;&nbsp;=&gt;&nbsp;1000,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//协程抢占式调度,&nbsp;默认false关闭,&nbsp;若为true对密集运算的协程更友好(需更多CPU资源)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;enable_preemptive_scheduler&#039;&nbsp;=&gt;&nbsp;false,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最大数据包
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;package_max_length&#039;&nbsp;=&gt;&nbsp;ini_get(&#039;post_max_size&#039;)的字节数,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//更多参考<a href="https://wiki.swoole.com/#/server/setting">TCP/UDP</a>与<a href="https://wiki.swoole.com/#/http_server?id=%e9%85%8d%e7%bd%ae%e9%80%89%e9%a1%b9">HTTP</a>配置
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
 &nbsp;&nbsp;&nbsp;&nbsp;),
@@ -73,14 +75,16 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//请求响应超时时间,&nbsp;默认30s,&nbsp;等同set_time_limit(30),&nbsp;<font color="red">此值为包含网络等操作的实际执行时间</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;max_execution_time&#039;&nbsp;=&gt;&nbsp;30,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//协程静态变量最大内存空间
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;memory_limit&#039;&nbsp;=&gt;&nbsp;ini_get(&#039;memory_limit&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;memory_limit&#039;&nbsp;=&gt;&nbsp;ini_get(&#039;memory_limit&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//日期时间函数使用的默认时区
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;date.timezone&#039;&nbsp;=&gt;&nbsp;date_default_timezone_get()
 &nbsp;&nbsp;&nbsp;&nbsp;)
 );
 </pre>
     </div>
     <h2 class="bottomBorder arguement">解释说明</h2>
     <div class="block">
-        <div class="arguement bottomBorder">Swoole的优势不在于单个请求而在于吞吐量与并发任务</div>
+        <div class="arguement bottomBorder">Swoole的优势不在于单个请求而在于传输协议与并发任务</div>
         <pre class="box">
 单个请求的效率提升基本无感知,&nbsp;甚至可能因为过多协程的调度导致执行速度更慢
 每个Swoole进程可同时响应多个请求(框架限制为100),&nbsp;Ngnix与其相比需要启动更多php进程
@@ -104,12 +108,12 @@ set_time_limit()函数和配置指令max_execution_time只影响脚本本身执�
 class::init();
 //全局的,&nbsp;无参数&nbsp;=&gt;&nbsp;正常运行
 class::__init_();
-//全局的,&nbsp;无参数&nbsp;=&gt;&nbsp;正常运行,&nbsp;<font color="red">但不正确, 每次请求都不会判断而执行init, 应把条件放在init中</font>
-if&nbsp;(true)&nbsp;{class::init();}
-//全局的,&nbsp;有参数&nbsp;=&gt;&nbsp;运行报错
-if&nbsp;(true)&nbsp;{class::init(1);}
 //非全局(在方法或类中),&nbsp;有参数&nbsp;=&gt;&nbsp;正常运行
 function&nbsp;()&nbsp;{class::init(1);}
+//全局的,&nbsp;有参数&nbsp;=&gt;&nbsp;运行报错
+class::init(1);
+//全局的,&nbsp;无参数&nbsp;=&gt;&nbsp;正常运行,&nbsp;<font color="red">但不正确, 每次请求都不会判断而执行init, 应把条件放在init中</font>
+if&nbsp;(true)&nbsp;{class::init();}
 //同时也意味着其它初始化作用的方法名无效&nbsp;=&gt;&nbsp;<font color="red">无法每次运行</font>,&nbsp;这类情况可配置reinit参数
 class::abcd();
 </pre>
@@ -141,7 +145,7 @@ $data&nbsp;=&nbsp;&amp;swoole::data(&#039;test&#039;,&nbsp;array(&#039;init&#039
 //多协程初始化动作(无锁方式实现)
 ++$data[&#039;init&#039;]&nbsp;===&nbsp;1&nbsp;?&nbsp;初始化动作&nbsp;:&nbsp;$data[&#039;init&#039;]&nbsp;=&nbsp;1;
 </pre>
-        <div class="arguement bottomBorder">swoole::fork($call, $mode = 1) 创建一个&quot;加载框架且不超时&quot;的协程回调<span>建议应用层使用<a href="components-timer#normal">任务方式</a>编程保持兼容性</span></div>
+        <div class="arguement bottomBorder">swoole::fork($call, $mode = 1) 创建一个&quot;加载框架且不超时&quot;的协程回调<span><font color="red">建议应用层使用<a href="components-timer#normal">任务方式</a>编程保持兼容性</font></span></div>
         <ul class="box">
             <li>
                 <div class="arguement bottomBorder">call<span>callback</span></div>

@@ -253,7 +253,7 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 
 &nbsp;&nbsp;&nbsp;&nbsp;#获取时间(文本)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;time&quot;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;返回时间格式,&nbsp;默认2=格式化时间,&nbsp;1=时间戳,&nbsp;3=[时间戳,&nbsp;格式化]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;返回时间格式,&nbsp;默认2=格式化时间,&nbsp;1=时间戳,&nbsp;3=[时间戳,&nbsp;格式化,&nbsp;时区标识,&nbsp;格林时差]
 
 &nbsp;&nbsp;&nbsp;&nbsp;#操作错误(文本)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;code&nbsp;:&nbsp;固定&quot;error&quot;

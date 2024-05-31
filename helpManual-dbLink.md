@@ -8,68 +8,78 @@
         <div class="box">
             <div class="arguement bottomBorder">参数使用</div>
             <pre class="block">
-#创建连接池(数组)
+#读取运行连接信息(key为null)
+&nbsp;key&nbsp;&nbsp;:&nbsp;固定null
+
+#创建连接池(pool为数组)
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 &nbsp;pool&nbsp;:&nbsp;连接参数,&nbsp;若key已创建过,&nbsp;便不起作用,&nbsp;与_of.db&nbsp;配置结构相同
 
-#读取连接池(null)
+#读取连接池(pool为null)
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 
-#查询事务层次(文本),&nbsp;每开启事务会加一,&nbsp;完结事务会减一
+#查询事务层次(pool为&quot;level&quot;),&nbsp;每开启事务会加一,&nbsp;完结事务会减一
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 &nbsp;pool&nbsp;:&nbsp;固定&quot;level&quot;
 
-#检查连接是否正常(文本)
-&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
-&nbsp;pool&nbsp;:&nbsp;固定&quot;ping&quot;
-&nbsp;val&nbsp;&nbsp;:&nbsp;默认null=未初始化返回false,&nbsp;true=初始化连接
-
-#查询事务最终提交状态(文本),&nbsp;当SQL执行失败,&nbsp;状态自动改false
+#查询事务最终提交状态(pool为&quot;state&quot;),&nbsp;当SQL执行失败,&nbsp;状态自动改false
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 &nbsp;pool&nbsp;:&nbsp;固定&quot;state&quot;
 &nbsp;val&nbsp;&nbsp;:&nbsp;默认null=读取状态,&nbsp;false=强制最终回滚
 
-#重命名指定连接池(文本)
+#查询连接信息(pool为&quot;info&quot;)
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
+&nbsp;pool&nbsp;:&nbsp;固定&quot;info&quot;
+
+#检查连接是否正常(pool为&quot;ping&quot;)
+&nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
+&nbsp;pool&nbsp;:&nbsp;固定&quot;ping&quot;
+&nbsp;val&nbsp;&nbsp;:&nbsp;默认null=未连接返回false,&nbsp;true=初始化连接
+
+#重命名指定连接池(pool为&quot;rename&quot;)
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 &nbsp;pool&nbsp;:&nbsp;固定&quot;rename&quot;
 &nbsp;val&nbsp;&nbsp;:&nbsp;新连接池名,&nbsp;若新名已存在,&nbsp;则会替换
 
-#克隆连接池(文本)
+#克隆连接池(pool为&quot;clone&quot;)
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 &nbsp;pool&nbsp;:&nbsp;固定&quot;clone&quot;
 &nbsp;val&nbsp;&nbsp;:&nbsp;新连接池名,&nbsp;若名称已存在,&nbsp;会将原连接改名唯一值
 
-#关闭并删除指定连接池(文本)
+#关闭并删除指定连接池(pool为&quot;clean&quot;)
 &nbsp;key&nbsp;&nbsp;:&nbsp;连接池名称
 &nbsp;pool&nbsp;:&nbsp;固定&quot;clean&quot;
-&nbsp;val&nbsp;&nbsp;:&nbsp;清理方式,&nbsp;默认null=全部清理,&nbsp;1=仅清理事务
-
-#读取运行连接信息
-&nbsp;key&nbsp;&nbsp;:&nbsp;固定null</pre>
+&nbsp;val&nbsp;&nbsp;:&nbsp;清理方式,&nbsp;默认null=销毁连接池,&nbsp;1=仅关闭连接</pre>
             <div class="arguement bottomBorder">对应返回</div>
             <pre class="block">
-#创建连接池(数组)
-#读取连接池(null)
-&nbsp;返回连接池结构,&nbsp;如果失败则报错并结束脚本
+#读取运行连接信息(key为null时)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;连接名称&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;level&quot;&nbsp;:&nbsp;嵌套的层次,&nbsp;数据库未连接为&nbsp;0
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;:&nbsp;嵌套未回滚,&nbsp;数据库未连接为&nbsp;null
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tzId&quot;&nbsp;&nbsp;:&nbsp;时区标识符,&nbsp;数据库未连接为&nbsp;&#039;&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+&nbsp;}
 
-#查询事务层次(&quot;level&quot;)
+#创建连接池(pool为数组)
+&nbsp;$instList.连接池名.pool&nbsp;结构
+
+#读取连接池(pool为null)
+&nbsp;key有效返回$instList.连接池名.pool&nbsp;结构,&nbsp;否则报错
+
+#查询事务层次(pool为&quot;level&quot;)
 &nbsp;不在事务中返回0,&nbsp;一层事务返回1,&nbsp;...
 
-#检查连接是否正常(&quot;ping&quot;)
+#查询事务最终提交状态(pool为&quot;state&quot;)
+&nbsp;不在事务中null,&nbsp;最终提交事务true,&nbsp;反之false
+
+#查询连接信息(pool为&quot;info&quot;)
+&nbsp;数据库未连接为&nbsp;null,&nbsp;已连接返回&nbsp;key为null&nbsp;结构
+
+#检查连接是否正常(pool为&quot;ping&quot;)
 &nbsp;连接正常返回true,&nbsp;反之false
 
-#查询事务最终提交状态(&quot;state&quot;)
-&nbsp;最终提交事务true,&nbsp;反之false
-
-#克隆连接池(&quot;clone&quot;)
-&nbsp;若克隆名已存在,&nbsp;返回原连接改名的唯一值
-
-#读取运行连接信息(key为null时)&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;连接名称&nbsp;:&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;level&quot;&nbsp;:&nbsp;同查询事务层次(&quot;level&quot;),
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;state&quot;&nbsp;:&nbsp;同查询事务最终提交状态(&quot;state&quot;)
-&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
-}</pre>
+#克隆连接池(pool为&quot;clone&quot;)
+&nbsp;若克隆名($val)已存在,&nbsp;返回原连接改名的唯一值,&nbsp;否则为null</pre>
         </div>
     </div>
     <ul id="sql" class="block">

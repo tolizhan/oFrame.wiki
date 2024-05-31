@@ -169,7 +169,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:o回调唯一值,&nbsp;并发时存在
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:o并发ID,&nbsp;从1开始,&nbsp;并发时存在
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:o数据回传标识,&nbsp;存在时标识回传,&nbsp;协程任务存在
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;任务类型,&nbsp;1=定时器,&nbsp;2=静态,&nbsp;4=动态,&nbsp;8=协程
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;任务类型,&nbsp;1=定时器,&nbsp;2=静态任务,&nbsp;4=动态任务,&nbsp;8=子任务
 &nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </div>
