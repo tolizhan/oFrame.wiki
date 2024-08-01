@@ -136,6 +136,7 @@ foreach&nbsp;($list&nbsp;as&nbsp;$k&nbsp;=&gt;&nbsp;&amp;$v)&nbsp;{
 &nbsp;*&nbsp;&quot;3,15&nbsp;8-11&nbsp;*&nbsp;*&nbsp;1&quot;&nbsp;每个星期一的上午8点到11点的第3和第15分钟执行
 &nbsp;*&nbsp;&quot;30&nbsp;21&nbsp;*&nbsp;*&nbsp;*&quot;&nbsp;每晚的21:30执行
 &nbsp;*&nbsp;&quot;45&nbsp;4&nbsp;1,10,22&nbsp;*&nbsp;*&quot;&nbsp;每月1、10、22日的4:45执行
+&nbsp;*&nbsp;&quot;45&nbsp;4&nbsp;-1&nbsp;*&nbsp;*&quot;&nbsp;<font color="red">负数为倒数, 每月最后一天的4:45执行</font>
 &nbsp;*&nbsp;&quot;0&nbsp;2&nbsp;*&nbsp;*&nbsp;6,0&quot;&nbsp;每周六、周日的2:00执行
 &nbsp;*&nbsp;&quot;*&nbsp;2&nbsp;*&nbsp;*&nbsp;6,0&quot;&nbsp;<font color="red">每周六、周日的2:00-2:59每分钟执行一次</font>
 &nbsp;*&nbsp;&quot;0&nbsp;20-7/2&nbsp;*&nbsp;*&nbsp;*&quot;&nbsp;晚上8点到早上7点之间,&nbsp;每隔2小时执行

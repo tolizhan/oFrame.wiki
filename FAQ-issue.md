@@ -52,7 +52,7 @@ server&nbsp;{
         如何解决异步起不来或很快停止的问题
     </h2>
     <div class="block">
-        一, 生产环境建议: 配置php环境变量且启用popen方法, 注意版本号对应
+        一, 生产环境建议: 配置php环境变量关闭安全模式且启用popen方法, 注意版本号对应
         <pre>of_base_com_net::isCli();&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//返回&nbsp;true&nbsp;则设置成功</pre>
         二, Apache开发环境建议: httpd.conf配置足够长的超时时间
         <pre>

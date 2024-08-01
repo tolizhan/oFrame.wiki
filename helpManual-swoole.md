@@ -5,11 +5,11 @@
     <h2 class="bottomBorder arguement">环境部署</h2>
     <div class="block">
         <ol>
-            <li>版本要求 php &gt;= 7.1 swoole &gt;= 4.4 <font color="red">尽量使用高版本</font> <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/swoole.pps">实现方式</a></li>
+            <li>版本要求 php &gt;= 7.1 swoole &gt;= 4.4 <font color="red">尽量使用高版本 系统代码不用调整</font> <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/swoole.pps">实现方式</a></li>
             <li>除sockets与swoole必须的扩展外, 尽量减少扩展降低可能的冲突, 并留意扩展是否可协程化</li>
             <li>建议通过<a href="https://wiki.swoole.com/#/http_server?id=httpserver">代理方式</a>, ngnix转发php到swoole</li>
             <li>通过修改框架配置文件, 来保持程序始终运行在Swoole环境中</li>
-            <li>启动命令&quot;[sudo -u 用户名 [空格分隔的&quot;key=val&quot;环境变量]] php swoole.php [conf:启动配置绝对路径]&quot;, []项可选</li>
+            <li>启动命令&quot;[sudo -u 用户名 [空格分隔的&quot;key=val&quot;环境变量]] php swoole.php [open:指定服务<font color="red">(优于conf.system.open)</font>] [conf:启动配置绝对路径]&quot;, []项可选</li>
             <li><a href="https://wiki.swoole.com/#/server/methods?id=reload">安全停止和重启命令</a> &quot;kill -[15|10] pid&quot;</li>
         </ol>
     </div>
@@ -31,14 +31,18 @@ _of.com.timer.fork.adapter&nbsp;=&nbsp;&#039;swoole&#039;;
 return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;//系统配置
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;system&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//开启服务,&nbsp;默认支持http的WebSocket协议服务,&nbsp;绝对路径则为自定义服务(如:&nbsp;/var/www/html/test.php&nbsp;参考下方demo)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;open&#039;&nbsp;=&gt;&nbsp;&#039;WebSocket&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//监听端口,&nbsp;默认8888
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;port&#039;&nbsp;=&gt;&nbsp;8888,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//工作进程超过该内存会安全重启,&nbsp;支持K&nbsp;M&nbsp;G单位(如:&nbsp;1G),&nbsp;默认0不限制
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;memory&#039;&nbsp;=&gt;&nbsp;0,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//工作进程超过该时间会安全重启,&nbsp;单位秒,&nbsp;默认0不限制
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cycle&#039;&nbsp;=&gt;&nbsp;0,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//工作进程超过该内存会安全重启,&nbsp;支持K&nbsp;M&nbsp;G单位(如:&nbsp;1G),&nbsp;默认0不限制
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;memory&#039;&nbsp;=&gt;&nbsp;0,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//健康检查网址,&nbsp;可用于初始化,&nbsp;约10s一次(如:&nbsp;http://127.0.0.1:8888/include/of/index.php),&nbsp;默认&quot;&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;health&#039;&nbsp;=&gt;&nbsp;&#039;&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//路由规则,&nbsp;提取脚本文件路径,&nbsp;参考preg_replace前两参数,&nbsp;如:&nbsp;{&quot;@^(/[^/]+)/.*$@&quot;&nbsp;:&nbsp;&quot;$1.php&quot;,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;routes&#039;&nbsp;=&gt;&nbsp;array(),
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义初始化列表,&nbsp;会在每个协程加载框架完成时执行,&nbsp;[框架回调结构,&nbsp;...]
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;reinit&#039;&nbsp;=&gt;&nbsp;array(),
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义常量
@@ -57,12 +61,8 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;max_wait_time&#039;&nbsp;=&gt;&nbsp;86400,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//协程函数范围,&nbsp;默认全覆盖,&nbsp;<a href="https://wiki.swoole.com/#/runtime?id=%e9%80%89%e9%a1%b9">选项参考</a>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;hook_flags&#039;&nbsp;=&gt;&nbsp;SWOOLE_HOOK_ALL&nbsp;|&nbsp;SWOOLE_HOOK_CURL,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//服务启动进程数,&nbsp;默认CPU核数,&nbsp;框架限制每个进程同时处理100个请求
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//服务启动进程数,&nbsp;默认CPU核数,&nbsp;框架限制每个进程同时处理1000个请求
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;worker_num&#039;&nbsp;=&gt;&nbsp;swoole_cpu_num(),
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//请求分发策略,&nbsp;1=单请求过高推荐(占内存高,&nbsp;可配合max_request平衡内存),&nbsp;2=各请求均匀推荐(占内存低)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;dispatch_mode&#039;&nbsp;=&gt;&nbsp;1,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最大任务数
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;max_request&#039;&nbsp;=&gt;&nbsp;1000,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//协程抢占式调度,&nbsp;默认false关闭,&nbsp;若为true对密集运算的协程更友好(需更多CPU资源)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;enable_preemptive_scheduler&#039;&nbsp;=&gt;&nbsp;false,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最大数据包
@@ -87,7 +87,7 @@ return&nbsp;array(
         <div class="arguement bottomBorder">Swoole的优势不在于单个请求而在于传输协议与并发任务</div>
         <pre class="box">
 单个请求的效率提升基本无感知,&nbsp;甚至可能因为过多协程的调度导致执行速度更慢
-每个Swoole进程可同时响应多个请求(框架限制为100),&nbsp;Ngnix与其相比需要启动更多php进程
+每个Swoole进程可同时响应多个请求(框架限制为1000),&nbsp;Ngnix与其相比需要启动更多php进程
 Swoole支持的传输协议与并发任务是切实改变开发思维的壮举,&nbsp;当然这些也需要资源的加持
 </pre>
         <div class="arguement bottomBorder">脚本超时的设置值为实际时间, 包含数据库, 网络等操作时间, 可能需部分优化</div>
@@ -145,11 +145,11 @@ $data&nbsp;=&nbsp;&amp;swoole::data(&#039;test&#039;,&nbsp;array(&#039;init&#039
 //多协程初始化动作(无锁方式实现)
 ++$data[&#039;init&#039;]&nbsp;===&nbsp;1&nbsp;?&nbsp;初始化动作&nbsp;:&nbsp;$data[&#039;init&#039;]&nbsp;=&nbsp;1;
 </pre>
-        <div class="arguement bottomBorder">swoole::fork($call, $mode = 1) 创建一个&quot;加载框架且不超时&quot;的协程回调<span><font color="red">建议应用层使用<a href="components-timer#normal">任务方式</a>编程保持兼容性</font></span></div>
+        <div class="arguement bottomBorder">swoole::fork($call, $mode = 1, $data = array()) 创建一个&quot;加载框架且不超时&quot;的协程回调<span><font color="red">建议应用层使用<a href="components-timer#normal">任务方式</a>编程保持兼容性</font></span></div>
         <ul class="box">
             <li>
                 <div class="arguement bottomBorder">call<span>callback</span></div>
-                符合callback结构的回调, 包含协程逻辑, 可以是匿名函数
+                符合框架回调结构, 包含协程逻辑, 可以是匿名函数
             </li>
             <li>
                 <div class="arguement bottomBorder">mode<span>int</span></div>
@@ -157,6 +157,14 @@ $data&nbsp;=&nbsp;&amp;swoole::data(&#039;test&#039;,&nbsp;array(&#039;init&#039
 &nbsp;&nbsp;&nbsp;&nbsp;1=工作协程,&nbsp;启动快,&nbsp;可共享变量,&nbsp;过多影响调度速度,&nbsp;适合跨协程操作的任务
 &nbsp;&nbsp;&nbsp;&nbsp;2=独立进程,&nbsp;启动慢,&nbsp;支持更多&quot;工作协程&quot;,&nbsp;适合运行长时间的任务
 &nbsp;&nbsp;&nbsp;&nbsp;4=共享进程,&nbsp;启动快,&nbsp;支持少量&quot;工作协程&quot;,&nbsp;适合运行短时间的任务</pre>
+            </li>
+            <li>
+                <div class="arguement bottomBorder">data<span>array</span></div>
+                <pre class="block">mode为1时生效&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;space&quot;&nbsp;:&amp;当协程运行时被设置为协程ID,&nbsp;引用传值,&nbsp;默认无引用
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;requ&quot;&nbsp;&nbsp;:&nbsp;指定请求信息,&nbsp;符合<a href="https://wiki.swoole.com/zh-cn/#/http_server?id=swoolehttprequest">Swoole\Http\Request</a>属性的对象,&nbsp;默认父协程的请求信息
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;argv&quot;&nbsp;&nbsp;:&nbsp;指定call的触发参数,&nbsp;参考of::callFunc,&nbsp;默认无参数
+}</pre>
             </li>
         </ul>
         <pre>
@@ -171,6 +179,126 @@ swoole::fork(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//符合框架的回调结构
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;$call,
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array($data)
 ));
+
+//模拟一个含两个必要属性的requ对象,&nbsp;还可以添加get&nbsp;post等参数
+$requ&nbsp;=&nbsp;new&nbsp;stdClass;
+$requ-&gt;server&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;path_info&#039;&nbsp;=&gt;&nbsp;&#039;/index.php&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;remote_addr&#039;&nbsp;=&gt;&nbsp;$serv-&gt;getClientInfo($fd)[&#039;remote_ip&#039;]
+);
+//指定请求信息回调演示
+swoole::fork($call,&nbsp;1,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;requ&#039;&nbsp;=&gt;&nbsp;$requ
+));
+</pre>
+        <div class="arguement bottomBorder">WebSocket应用开发</div>
+        <pre class="box">
+1.&nbsp;WebSocket连接时先加载入口文件,&nbsp;需返回至少包含&quot;info&quot;的回调数组,&nbsp;{&quot;init&quot;&nbsp;:&nbsp;初始回调,&nbsp;&quot;info&quot;&nbsp;:&nbsp;信息回调,&nbsp;&quot;done&quot;&nbsp;:&nbsp;结束回调}
+2.&nbsp;回调符合框架回调结构,&nbsp;每个回调触发时接受一个数组参数,&nbsp;结构如下
+&nbsp;&nbsp;&nbsp;&nbsp;init({&quot;link&quot;&nbsp;:&nbsp;连接ID,&nbsp;&quot;resp&quot;&nbsp;:&nbsp;响应对象})
+&nbsp;&nbsp;&nbsp;&nbsp;info({&quot;link&quot;&nbsp;:&nbsp;连接ID,&nbsp;&quot;resp&quot;&nbsp;:&nbsp;响应对象,&nbsp;&quot;info&quot;&nbsp;:&nbsp;<a href="https://wiki.swoole.com/zh-cn/#/websocket_server?id=websocket%e6%95%b0%e6%8d%ae%e5%b8%a7%e5%b8%a7%e7%b1%bb">信息对象</a>})
+&nbsp;&nbsp;&nbsp;&nbsp;done({&quot;link&quot;&nbsp;:&nbsp;连接ID})
+3.&nbsp;响应对象包含两个方法
+&nbsp;&nbsp;&nbsp;&nbsp;push(string&nbsp;|&nbsp;array&nbsp;|&nbsp;信息对象&nbsp;$data)&nbsp;推送信息,&nbsp;数组参数转会为json,&nbsp;成功返回true,&nbsp;失败返回false
+&nbsp;&nbsp;&nbsp;&nbsp;clase()&nbsp;发送关闭帧并关闭连接,&nbsp;成功返回true,&nbsp;失败返回false
+4.&nbsp;支持文本ping&nbsp;pong帧处理,&nbsp;受open_websocket_ping_frame或open_websocket_pong_frame参数影响,&nbsp;自动响应数据
+&nbsp;&nbsp;&nbsp;&nbsp;{&quot;ping&quot;&nbsp;:&nbsp;&quot;pong&quot;,&nbsp;&quot;Ping&quot;&nbsp;:&nbsp;&quot;Pong&quot;,&nbsp;&quot;PING&quot;&nbsp;:&nbsp;&quot;PONG&quot;}
+</pre>
+        <pre>
+&lt;?php
+/**
+&nbsp;*&nbsp;info是必须的,&nbsp;否则会直接关闭连接,&nbsp;init和done是可选的
+&nbsp;*&nbsp;假设文件路径&nbsp;/test.php,&nbsp;先进行登录验证等操作
+&nbsp;*/
+&nbsp;return&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;//连接成功回调
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;init&#039;&nbsp;=&gt;&nbsp;function&nbsp;($params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;resp&#039;]-&gt;push(print_r($params,&nbsp;true));
+&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;//接受信息回调
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;info&#039;&nbsp;=&gt;&nbsp;function&nbsp;($params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//发送信息
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;resp&#039;]-&gt;push(print_r($params,&nbsp;true));
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//关闭连接
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;resp&#039;]-&gt;close();
+&nbsp;&nbsp;&nbsp;&nbsp;}
+);
+?&gt;
+
+&lt;script&gt;
+//创建连接,&nbsp;注意端口
+var&nbsp;websocket&nbsp;=&nbsp;new&nbsp;WebSocket(&#039;ws://127.0.0.1:8888/test.php&#039;);
+//连接成功回调
+websocket.onopen&nbsp;=&nbsp;function&nbsp;(evt)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;console.log(&quot;Connected&nbsp;to&nbsp;WebSocket&nbsp;server.&quot;);
+&nbsp;&nbsp;&nbsp;&nbsp;//连接成功后发送信息
+&nbsp;&nbsp;&nbsp;&nbsp;websocket.send(&#039;hello&#039;);
+};
+//接受信息回调
+websocket.onmessage&nbsp;=&nbsp;function&nbsp;(evt)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;console.log(&#039;Retrieved&nbsp;data&nbsp;from&nbsp;server:&nbsp;&#039;&nbsp;+&nbsp;evt.data);
+};
+//关闭连接回调
+websocket.onclose&nbsp;=&nbsp;function&nbsp;(evt)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;console.log(&quot;Disconnected&quot;);
+};
+//出现错误回调
+websocket.onerror&nbsp;=&nbsp;function&nbsp;(evt,&nbsp;e)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;console.log(&#039;Error&nbsp;occured:&nbsp;&#039;&nbsp;+&nbsp;evt.data);
+};
+&lt;/script&gt;
+</pre>
+        <div class="arguement bottomBorder">自定义服务</div>
+        <pre class="box">
+1.&nbsp;自定义服务完整的Swoole服务代码写在独立的文件中<font color="red">并返回服务对象</font>,&nbsp;如:&nbsp;/var/www/html/demo.php
+2.&nbsp;服务代码中调用$GLOBALS中的&quot;system&nbsp;server&nbsp;phpIni&quot;分别对应配置文件中的数据,&nbsp;键名可扩展
+3.&nbsp;可以调用swoole类的私有方法和属性,&nbsp;如:&nbsp;self::request($requ,&nbsp;null);
+4.&nbsp;参考swoole.php中&quot;webSocket&quot;方法的代码能更容易实现大部分自定义服务的逻辑
+5.&nbsp;通过命令行启动自定义服务,&nbsp;如:&nbsp;php&nbsp;swoole.php&nbsp;&quot;open:/var/www/html/demo.php&quot;
+</pre>
+        <pre>
+&lt;?php
+/**
+&nbsp;*&nbsp;演示http服务
+&nbsp;*&nbsp;假设文件路径&nbsp;/var/www/html/demo.php
+&nbsp;*/
+$serv&nbsp;=&nbsp;new&nbsp;Swoole\Http\Server(&#039;0.0.0.0&#039;,&nbsp;$GLOBALS[&#039;system&#039;][&#039;port&#039;],&nbsp;SWOOLE_PROCESS);
+//请求回调
+$serv-&gt;on(&#039;request&#039;,&nbsp;function&nbsp;($requ,&nbsp;$resp)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;//调用私有方法,&nbsp;处理请求信息
+&nbsp;&nbsp;&nbsp;&nbsp;self::request($requ,&nbsp;$resp);
+});
+<font color="red">//返回服务</font>
+return&nbsp;$serv;
+
+##############################################################################################################
+########服务开发的具体实现思路总体分五步,&nbsp;客户端连接执行前三步,&nbsp;接到消息执行第四步,&nbsp;关闭连接执行第五步########
+##############################################################################################################
+//第一步拼接一个<a href="https://wiki.swoole.com/zh-cn/#/http_server?id=swoolehttprequest">requ请求对象</a>,&nbsp;如:
+$requ&nbsp;=&nbsp;new&nbsp;stdClass;
+$requ-&gt;server&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;//入口文件
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;path_info&#039;&nbsp;=&gt;&nbsp;&#039;/index.php&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;//客户端IP
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;remote_addr&#039;&nbsp;=&gt;&nbsp;$serv-&gt;getClientInfo($fd)[&#039;remote_ip&#039;]
+);
+
+//第二步调用swoole::request加载入口文件并保存入口文件返回的回调函数,&nbsp;如:
+$call&nbsp;=&nbsp;self::request($requ,&nbsp;null);
+
+//第三步封装一个响应对象,&nbsp;为应用层提供交互功能,&nbsp;并把上述数据保存到静态变量中,&nbsp;如:
+$resp&nbsp;=&nbsp;new&nbsp;stdClass;
+
+//第四步在接到客户端消息时,&nbsp;通过指定请求信息和触发参数的方式创建协程回调,&nbsp;如:
+self::fork($call,&nbsp;1,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;//指定请求头
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;requ&#039;&nbsp;=&gt;&nbsp;$requ,
+&nbsp;&nbsp;&nbsp;&nbsp;//触发参数,&nbsp;内容自定义,&nbsp;如:&nbsp;{&quot;link&quot;&nbsp;:&nbsp;连接标识,&nbsp;&quot;resp&quot;&nbsp;:&nbsp;响应对象,&nbsp;&quot;info&quot;&nbsp;:&nbsp;客户消息}
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;argv&#039;&nbsp;=&gt;&nbsp;array(&#039;link&#039;&nbsp;=&gt;&nbsp;$frame-&gt;fd,&nbsp;&#039;resp&#039;&nbsp;=&gt;&nbsp;$resp,&nbsp;&#039;info&#039;&nbsp;=&gt;&nbsp;$frame)
+));
+
+//第五步在关闭连接时清理连接标识对应的数据,&nbsp;如:
+unset($requ,&nbsp;$call,&nbsp;$resp)
 </pre>
     </div>
 </div>
