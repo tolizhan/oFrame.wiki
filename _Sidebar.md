@@ -2,12 +2,14 @@
     <li>
         <span>入门指引</span>
         <ul>
-            <li><a href="gettingStarted-preface"><span>序言</span><br><span>轻量级核心开发框架</span></a></li>
+            <li><a href="gettingStarted-preface"><span>了解框架</span><br><span>轻量级核心开发框架</span></a></li>
             <li><a href="gettingStarted-deploy"><span>部署说明</span><br><span>框架部署及简单介绍</span></a></li>
-            <li><a href="gettingStarted-introduction"><span>入门演示</span><br><span>正式部署后的演示实例</span></a></li>
             <li><a href="gettingStarted-config"><span>配置文件</span><br><span>配置参数的写法和定义规则</span></a></li>
+            <li><a href="gettingStarted-introduction"><span>入门演示</span><br><span>正式部署后的演示实例</span></a></li>
+            <li><a href="gettingStarted-error"><span>错误日志</span><br><span>记录php,js,sql详细的错误信息</span></a></li>
             <li><a href="gettingStarted-Lphp"><span>php L类</span><br><span>是框架辅助类</span></a></li>
             <li><a href="gettingStarted-L.js"><span>js L对象</span><br><span>是js端封装包</span></a></li>
+            <li><a href="gettingStarted-htmlTpl"><span>模板引擎</span><br><span>以html规范开发的编译引擎</span></a></li>
             <li><a href="gettingStarted-pageTable"><span>分页列表</span><br><span>服务端常用方法之一</span></a></li>
             <li><a href="gettingStarted-language"><span>多语言包</span><br><span>通过对接加载不同语言</span></a></li>
             <li><a href="gettingStarted-demo"><span>综合演示</span><br><span>了解程序开发流程</span></a></li>
@@ -73,18 +75,16 @@
         <span>开发手册</span>
         <ul>
             <li><a href="helpManual-firewall"><span>访问限制</span><br><span>限制IP访问指定页面</span></a></li>
-            <li><a href="helpManual-testing"><span>回归测试</span><br><span>简版测试管理, 可结合第三方工具</span></a></li>
             <li><a href="helpManual-xssFilter"><span>XSS 防御</span><br><span>关于 XSS 安全说明</span></a></li>
-            <li><a href="helpManual-sso"><span>单点登录</span><br><span>集用户和权限管理的用户中心</span></a></li>
             <li><a href="helpManual-tool"><span>工具封装</span><br><span>提供测试探针等方法</span></a></li>
-            <li><a href="helpManual-htmlTpl"><span>模板引擎</span><br><span>以html规范开发的编译引擎</span></a></li>
+            <li><a href="helpManual-sso"><span>单点登录</span><br><span>集用户和权限管理的用户中心</span></a></li>
             <li><a href="helpManual-swoole"><span>Swoole</span><br><span>协程化系统</span></a></li>
-            <li><a href="helpManual-error"><span>错误日志</span><br><span>记录php,js,sql详细的错误信息</span></a></li>
             <li><a href="helpManual-session"><span>框架会话</span><br><span>重写系统的session</span></a></li>
-            <li><a href="helpManual-mysqlUpdate"><span>数据库升级</span><br><span>提供mysql数据和结构的备份恢复</span></a></li>
             <li><a href="helpManual-controller"><span>控制层核心</span><br><span>框架核心之一</span></a></li>
             <li><a href="helpManual-views"><span>视图层核心</span><br><span>框架核心之一</span></a></li>
             <li><a href="helpManual-dbLink"><span>数据库连接</span><br><span>提供数据库访问接口</span></a></li>
+            <li><a href="helpManual-mysqlUpdate"><span>数据库升级</span><br><span>提供mysql数据和结构的备份恢复</span></a></li>
+            <li><a href="helpManual-testing"><span>回归测试</span><br><span>简版测试管理, 可结合第三方工具</span></a></li>
         </ul>
     </li>
 </ul>

@@ -10,6 +10,11 @@
             <li>按<a href="gettingStarted-deploy">正式部署</a>完成操作后, 根目录仅有include, index.php 和 license.txt</li>
             <li>在index.php同级分别创建 model view ctrl 文件夹, 形成一个MVC架构模式</li>
             <li>当然也可以使用<a href="FAQ-architect">其它模式</a></li>
+            <li>
+                访问时, 控制层类名不是&quot;serv&quot;和&quot;of&quot;开头的, 默认会开启session,
+                详见 <a href="gettingStarted-config#ofConfig">框架配置_of.session.autoStart</a>
+                与 <a href="helpManual-session">框架会话</a>
+            </li>
         </ol>
     </div>
     <h2 class="bottomBorder arguement">
@@ -86,7 +91,7 @@ class&nbsp;ctrl_test&nbsp;extends&nbsp;<font color="red">L</font>&nbsp;{&nbsp;&n
 &lt;html&gt;
 &lt;head&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;meta&nbsp;charset=&quot;UTF-8&quot;&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;使用<a href="helpManual-htmlTpl">模板引擎</a>作为试图&lt;/title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;使用<a href="gettingStarted-htmlTpl">模板引擎</a>作为试图&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;_value=&quot;$this-&gt;argA&quot;&nbsp;value=&quot;编译前&quot;&gt;
@@ -172,7 +177,7 @@ return&nbsp;true;</pre>
 &lt;html&gt;
 &lt;head&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;meta&nbsp;charset=&quot;UTF-8&quot;&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;使用<a href="helpManual-htmlTpl">模板引擎</a>作为试图&lt;/title&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;使用<a href="gettingStarted-htmlTpl">模板引擎</a>作为试图&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;input&nbsp;_value=&quot;$this-&gt;argA&quot;&nbsp;value=&quot;编译前&quot;&gt;

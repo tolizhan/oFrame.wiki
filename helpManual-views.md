@@ -55,4 +55,29 @@ of_view::path(true)&nbsp;===&nbsp;ROOT_URL&nbsp;.&nbsp;&#039;/views&#039;;</pre>
             <pre class="block">
 一个打印的相关信息,如果=false则打印HTML尾信息,&nbsp;array=打印HTML头信息{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;title&quot;&nbsp;&nbsp;:&nbsp;网页的标题
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;js&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;在网页</pre></li></ul></div>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;js&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;在网页&lt;/body&gt;前加载js路径,&nbsp;以/view/js为根目录
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;=&nbsp;相当&nbsp;[string]
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;array&nbsp;=&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;指定防重判断键,&nbsp;不指定用值做判断&nbsp;:&nbsp;js路径,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;css&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;在网页&lt;head&gt;中加载css路径,&nbsp;以/view/css为根目录,&nbsp;同&quot;js&quot;结构
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;head&quot;&nbsp;&nbsp;&nbsp;:&nbsp;在网页&lt;head&gt;中写入文本,&nbsp;&quot;_/&quot;开头通过include加载,&nbsp;同&quot;js&quot;结构
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;body&quot;&nbsp;&nbsp;&nbsp;:&nbsp;在网页&lt;body&gt;中写入属性,&nbsp;同&quot;js&quot;结构
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;before&quot;&nbsp;:&nbsp;在网页&lt;body&gt;后写入文本,&nbsp;同&quot;js&quot;结构
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;after&quot;&nbsp;&nbsp;:&nbsp;在网页&lt;/body&gt;前写入文本,&nbsp;同&quot;js&quot;结构
+}</pre>
+        </li>
+        <li>
+            <div class="arguement bottomBorder">data<span>string, array</span></div>
+            当 params 为数组键时(title, js, ...), 单独添加对应类型数据结构
+        </li>
+    </ul>
+    <div class="block">
+        <pre>
+&lt;?php
+of_view::head(&#039;js&#039;,&nbsp;&#039;/demo.js&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//在php文件中使用,加载&nbsp;of_view::path(true)&nbsp;.&nbsp;&#039;/js/demo.js&#039;&nbsp;文件
+of_view::head(array(&#039;title&#039;&nbsp;=&gt;&nbsp;&#039;演示标题&#039;));&nbsp;&nbsp;&nbsp;&nbsp;//在模板文件中使用,<font color="red">会输出html头</font>
+</pre>
+    </div>
+</div>

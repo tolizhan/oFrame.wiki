@@ -100,64 +100,66 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;line&quot;&nbsp;:&nbsp;错误行数,&nbsp;默认&nbsp;代码触发行数
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;of::dispatch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;调度信息变化时调用
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;class&quot;&nbsp;&nbsp;:&nbsp;&amp;调度类名
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;action&quot;&nbsp;:&nbsp;&amp;调度方法
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;check&quot;&nbsp;&nbsp;:&nbsp;&amp;校验参数
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;*&nbsp;of::loadClass&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载新类前调用
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定参数&nbsp;:&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;classPre&quot;&nbsp;:&nbsp;类前缀
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mapping&quot;&nbsp;&nbsp;:&nbsp;映射前缀,字符串=指定的前缀替换该字符串
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;asCall&quot;&nbsp;&nbsp;&nbsp;:&nbsp;函数回调,不能与mapping共存
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;&nbsp;&nbsp;:&nbsp;回调参数,用[_]键指定系统参数位置
+&nbsp;*&nbsp;of::loadClass&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载新类前调用&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="FAQ-architect#route">应用演示</a>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;注册参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;filter&quot;&nbsp;:*匹配的类前缀触发回调
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;router&quot;&nbsp;:&nbsp;映射前缀,字符串=类前缀替换该字符串(第一个字符不为&quot;/&quot;时会把&quot;_&quot;替换为&quot;/&quot;做为寻类路径)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;函数回调,不能与router共存
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&nbsp;回调参数,用[_]键指定触发参数位置
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;className&quot;&nbsp;:&nbsp;待加载的类名
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;:&nbsp;类名
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&amp;代码,&nbsp;更改执行的代码,&nbsp;null=不更改
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&amp;路径,&nbsp;更改代码的路径,&nbsp;null=不更改
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;of_view::display&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载视图模板前触发
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tplDir&quot;&nbsp;&nbsp;:&nbsp;&amp;加载的模板路径
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;viewObj&quot;&nbsp;:&nbsp;of_view对象
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;of_db::rename&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;重命名指定连接池
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;oName&quot;&nbsp;:&nbsp;旧名称
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nName&quot;&nbsp;:&nbsp;新名称
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;of_db::before&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql语句执行前触发
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sql&quot;&nbsp;&nbsp;:&nbsp;&amp;sql语句
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;:&nbsp;连接池键
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;of_db::after&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql语句执行后触发
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sql&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&amp;sql语句
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;&nbsp;&nbsp;:&nbsp;连接池键
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&nbsp;&amp;执行的结果集
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;of_db::error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sql出现错误时回调
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;错误编码
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误信息
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;note&quot;&nbsp;:&nbsp;详细日志
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sql&quot;&nbsp;&nbsp;:&nbsp;&amp;sql语句
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;pool&quot;&nbsp;:&nbsp;连接池键
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;*&nbsp;of_base_htmlTpl_engine::compile&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="helpManual-htmlTpl">编译模版引擎前触发</a>
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;of_base_htmlTpl_engine::compile&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="gettingStarted-htmlTpl">编译模版引擎前触发</a>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tplObj&quot;&nbsp;:&nbsp;&amp;模板的hParse对象
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tplDir&quot;&nbsp;:&nbsp;模版的磁盘路径
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;*&nbsp;of_base_error_writeLog::error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="helpManual-error">发生错误时触发</a>
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;of_base_error_writeLog::error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="gettingStarted-error">发生错误时触发</a>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;错误来源,&nbsp;其中一个(js,&nbsp;php,&nbsp;mysql)
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;:&nbsp;错误信息
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;回调返回&nbsp;:
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;true=接替日志记录,&nbsp;框架不记录日志
 &nbsp;*&nbsp;of_base_com_net::before&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="components-net#netEvent">请求开始前触发</a>
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&amp;请求参数&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;交互类型(大写字符串)可以是&nbsp;OPTIONS,GET,HEAD,POST,PUT,DELETE,TRACE
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;报文主体数据(字符串)
@@ -171,7 +173,7 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;of_base_com_net::after&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="components-net#netEvent">请求结束后触发</a>
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;系统参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&amp;请求参数,&nbsp;同&quot;of_base_com_net::before事件&quot;结构
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;result&quot;&nbsp;:&amp;请求结果,&nbsp;同&quot;of_base_com_net::request&quot;响应结构
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
@@ -541,7 +543,7 @@ of::callFunc(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
         </ul>
     </div>
     <h2 class="bottomBorder arguement">
-        &amp;of::syntax($code, $exec = false, $tips = false)
+        &amp;of::syntax($code, $exec = false, $tips = false, &amp;$data = null)
         <span class="fontSize">校验php语法</span>
     </h2>
     <div class="block">
@@ -552,11 +554,15 @@ of::callFunc(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
             </li>
             <li>
                 <div class="arguement bottomBorder">exec<span>bool</span></div>
-                是否执行 false=不执行, true=执行
+                是否执行 false=不执行, true=执行, 字符串=执行且指定文件路径
             </li>
             <li>
                 <div class="arguement bottomBorder">tips<span>bool string</span></div>
-                是否显示行号源码 false=不显示, true=显示, 字符串=显示指定的代码
+                是否显示行号源码 false=不显示, true=显示
+            </li>
+            <li>
+                <div class="arguement bottomBorder">data<span>mixed</span></div>
+                执行时返回的数据
             </li>
         </ul>
         <pre>
@@ -569,8 +575,8 @@ of::callFunc(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;tips&quot;&nbsp;:&nbsp;按&nbsp;tips&nbsp;参数显示的代码
 &nbsp;*&nbsp;}
 &nbsp;*/
-$code&nbsp;=&nbsp;&#039;if&#039;;
-of::syntax($code);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;{&quot;info&quot;:&quot;syntax&nbsp;error,&nbsp;unexpected&nbsp;$end,&nbsp;expecting&nbsp;&#039;(&#039;&quot;,&quot;line&quot;:1}
+of::syntax(&#039;if&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;{&quot;info&quot;:&quot;syntax&nbsp;error,&nbsp;unexpected&nbsp;$end,&nbsp;expecting&nbsp;&#039;(&#039;&quot;,&quot;line&quot;:1}
+of::syntax(&#039;echo&nbsp;__FILE__;&#039;,&nbsp;&#039;file.php&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;file.php
 </pre>
     </div>
 </div>

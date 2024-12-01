@@ -7,10 +7,10 @@
         <ol>
             <li>版本要求 php &gt;= 7.1 swoole &gt;= 4.4 <font color="red">尽量使用高版本 系统代码不用调整</font> <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/swoole.pps">实现方式</a></li>
             <li>除sockets与swoole必须的扩展外, 尽量减少扩展降低可能的冲突, 并留意扩展是否可协程化</li>
-            <li>建议通过<a href="https://wiki.swoole.com/#/http_server?id=httpserver">代理方式</a>, ngnix转发php到swoole</li>
+            <li>若使用HTTP协议, 建议通过<a href="https://wiki.swoole.com/zh-cn/#/http_server?id=httpserver">代理方式</a>, 用Ngnix转发php到Swoole</li>
             <li>通过修改框架配置文件, 来保持程序始终运行在Swoole环境中</li>
             <li>启动命令&quot;[sudo -u 用户名 [空格分隔的&quot;key=val&quot;环境变量]] php swoole.php [open:指定服务<font color="red">(优于conf.system.open)</font>] [conf:启动配置绝对路径]&quot;, []项可选</li>
-            <li><a href="https://wiki.swoole.com/#/server/methods?id=reload">安全停止和重启命令</a> &quot;kill -[15|10] pid&quot;</li>
+            <li><a href="https://wiki.swoole.com/zh-cn/#/server/methods?id=reload">安全停止和重启命令</a> &quot;kill -[15|10] pid&quot;</li>
         </ol>
     </div>
     <h2 class="bottomBorder arguement">配置文件</h2>
@@ -41,7 +41,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;memory&#039;&nbsp;=&gt;&nbsp;0,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//健康检查网址,&nbsp;可用于初始化,&nbsp;约10s一次(如:&nbsp;http://127.0.0.1:8888/include/of/index.php),&nbsp;默认&quot;&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;health&#039;&nbsp;=&gt;&nbsp;&#039;&#039;,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//路由规则,&nbsp;提取脚本文件路径,&nbsp;参考preg_replace前两参数,&nbsp;如:&nbsp;{&quot;@^(/[^/]+)/.*$@&quot;&nbsp;:&nbsp;&quot;$1.php&quot;,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//路由规则,&nbsp;格式不含GET的路径后再与GET合并,&nbsp;参考preg_replace前两参数,&nbsp;如:&nbsp;{&quot;@^(/[^/]+)/.*$@&quot;&nbsp;:&nbsp;&quot;$1.php?a=1&quot;,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;routes&#039;&nbsp;=&gt;&nbsp;array(),
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义初始化列表,&nbsp;会在每个协程加载框架完成时执行,&nbsp;[框架回调结构,&nbsp;...]
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;reinit&#039;&nbsp;=&gt;&nbsp;array(),
@@ -59,15 +59,17 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;enable_coroutine&#039;&nbsp;=&gt;&nbsp;true,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//安全重启最大等待时间(s),&nbsp;超时强杀
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;max_wait_time&#039;&nbsp;=&gt;&nbsp;86400,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//协程函数范围,&nbsp;默认全覆盖,&nbsp;<a href="https://wiki.swoole.com/#/runtime?id=%e9%80%89%e9%a1%b9">选项参考</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//协程函数范围,&nbsp;默认全覆盖,&nbsp;<a href="https://wiki.swoole.com/zh-cn/#/runtime?id=%e9%80%89%e9%a1%b9">选项参考</a>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;hook_flags&#039;&nbsp;=&gt;&nbsp;SWOOLE_HOOK_ALL&nbsp;|&nbsp;SWOOLE_HOOK_CURL,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//服务启动进程数,&nbsp;默认CPU核数,&nbsp;框架限制每个进程同时处理1000个请求
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;worker_num&#039;&nbsp;=&gt;&nbsp;swoole_cpu_num(),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//错误日志记录等级
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;log_level&#039;&nbsp;=&gt;&nbsp;SWOOLE_LOG_WARNING,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//协程抢占式调度,&nbsp;默认false关闭,&nbsp;若为true对密集运算的协程更友好(需更多CPU资源)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;enable_preemptive_scheduler&#039;&nbsp;=&gt;&nbsp;false,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最大数据包
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;package_max_length&#039;&nbsp;=&gt;&nbsp;ini_get(&#039;post_max_size&#039;)的字节数,
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//更多参考<a href="https://wiki.swoole.com/#/server/setting">TCP/UDP</a>与<a href="https://wiki.swoole.com/#/http_server?id=%e9%85%8d%e7%bd%ae%e9%80%89%e9%a1%b9">HTTP</a>配置
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//更多参考<a href="https://wiki.swoole.com/zh-cn/#/server/setting">TCP/UDP</a>与<a href="https://wiki.swoole.com/zh-cn/#/http_server?id=%e9%85%8d%e7%bd%ae%e9%80%89%e9%a1%b9">HTTP</a>配置
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
 &nbsp;&nbsp;&nbsp;&nbsp;),
 &nbsp;&nbsp;&nbsp;&nbsp;//替代PHP配置,&nbsp;如max_execution_time在cli模式下永远是0,&nbsp;因此设置到这里
@@ -84,24 +86,32 @@ return&nbsp;array(
     </div>
     <h2 class="bottomBorder arguement">解释说明</h2>
     <div class="block">
-        <div class="arguement bottomBorder">Swoole的优势不在于单个请求而在于传输协议与并发任务</div>
+        <div class="arguement bottomBorder">Swoole的优势不在于单个请求而在于通信协议与并发任务</div>
         <pre class="box">
 单个请求的效率提升基本无感知,&nbsp;甚至可能因为过多协程的调度导致执行速度更慢
 每个Swoole进程可同时响应多个请求(框架限制为1000),&nbsp;Ngnix与其相比需要启动更多php进程
-Swoole支持的传输协议与并发任务是切实改变开发思维的壮举,&nbsp;当然这些也需要资源的加持
+Swoole支持的通信协议与并发任务是切实改变开发思维的壮举,&nbsp;当然这些也需要资源的加持
 </pre>
         <div class="arguement bottomBorder">脚本超时的设置值为实际时间, 包含数据库, 网络等操作时间, 可能需部分优化</div>
         <pre class="box">
-可以通过两种方式优化
-1.&nbsp;调整启动配置&nbsp;phpIni.max_execution_time&nbsp;的默认值
-2.&nbsp;通过&nbsp;set_time_limit(int)&nbsp;或&nbsp;ini_set(&#039;max_execution_time&#039;,&nbsp;int)&nbsp;动态设置
-
-<a href="https://www.php.net/manual/zh/function.set-time-limit.php#refsect1-function.set-time-limit-notes">php官网说明如下</a>
+<a href="https://www.php.net/set_time_limit#refsect1-function.set-time-limit-notes">php官网说明如下</a>
 set_time_limit()函数和配置指令max_execution_time只影响脚本本身执行的时间。
 任何发生在诸如使用system()的系统调用，流操作，数据库操作等脚本的执行时间不包括其中。
 在Windows上为实际执行时间。
+
+<font color="red">Swoole与Windows行为一致, 默认情况下是无需设置的</font>
+1.&nbsp;计划任务永不超时
+2.&nbsp;消息队列每条是2小时超时,&nbsp;超过分秒级应该改造队列
+3.&nbsp;网络请求若调整执行时间,&nbsp;应设置在ctrl层或入口文件
+
+可以通过两种方式优化
+1.&nbsp;调整启动配置&nbsp;phpIni.max_execution_time&nbsp;的默认值
+2.&nbsp;通过&nbsp;set_time_limit(int)&nbsp;或&nbsp;ini_set(&#039;max_execution_time&#039;,&nbsp;int)&nbsp;动态设置
 </pre>
-        <div class="arguement bottomBorder">若存在全局静态调用&quot;前后包含若干&#039;_&#039;的init方法&quot;, 则仅做类初始化使用, 不可有参数不可有输出</div>
+        <div class="arguement bottomBorder">
+            <font color="red">因常驻内存的原因, 自动寻类加载的文件仅会运行一次</font>
+            若文件包含全局调用, 需改到&quot;前后包含若干&#039;_&#039;的init方法中&quot;(不可有参数不可有输出) 或 配置reinit参数
+        </div>
         <pre>
 &lt;?php
 //全局的,&nbsp;无参数&nbsp;=&gt;&nbsp;正常运行
@@ -190,6 +200,14 @@ $requ-&gt;server&nbsp;=&nbsp;array(
 swoole::fork($call,&nbsp;1,&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;requ&#039;&nbsp;=&gt;&nbsp;$requ
 ));
+</pre>
+    </div>
+    <h2 class="bottomBorder arguement">应用开发</h2>
+    <div class="block">
+        <div class="arguement bottomBorder">HTTP应用开发</div>
+        <pre class="box">
+1.&nbsp;兼容原开发方式,&nbsp;部署同Apache和Ngnix相同,&nbsp;启动Swoole后便可应用
+2.&nbsp;建议Swoole仅作为应用服务器,&nbsp;用Ngnix做代理,&nbsp;转发动态的php请求
 </pre>
         <div class="arguement bottomBorder">WebSocket应用开发</div>
         <pre class="box">
@@ -298,7 +316,7 @@ self::fork($call,&nbsp;1,&nbsp;array(
 ));
 
 //第五步在关闭连接时清理连接标识对应的数据,&nbsp;如:
-unset($requ,&nbsp;$call,&nbsp;$resp)
+unset($requ,&nbsp;$call,&nbsp;$resp);
 </pre>
     </div>
 </div>

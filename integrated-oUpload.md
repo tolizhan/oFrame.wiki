@@ -117,7 +117,7 @@
                     call
                     <span class="fontSize">function, object</span>
                 </div>
-                (null)方法=单个上传成功后回调,对象=对应的事件回调,this=创建的返回对象
+                (null)方法=单个上传成功后回调(等同complete),对象=对应的事件回调,this=创建的返回对象
                 <pre class="block">
 <font color="red">/*其中&quot;0&quot;,&quot;1&quot;,&quot;2&quot;,&quot;3&quot;代表回调函数接收对应参数的位置*/</font>
 &quot;init&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;初始化完成后&nbsp;{
@@ -269,14 +269,38 @@
 &lt;script&gt;
 var&nbsp;file&nbsp;=&nbsp;L.open(&#039;oUpload&#039;,&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;node&#039;&nbsp;&nbsp;:&nbsp;document.getElementById(&#039;oUpload&#039;),
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;auto&#039;&nbsp;&nbsp;:&nbsp;false,
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;multi&#039;&nbsp;:&nbsp;true,
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;&nbsp;:&nbsp;function&nbsp;()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;show&#039;&nbsp;&nbsp;:&nbsp;true,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//显示进度条
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;auto&#039;&nbsp;&nbsp;:&nbsp;false,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//关闭自动上传
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;multi&#039;&nbsp;:&nbsp;true,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//多文件上传
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;&nbsp;:&nbsp;function&nbsp;()&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//上传成功回调
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.title&nbsp;=&nbsp;this.setting(&#039;queueSize&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">//剩余上传数量</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.node.value&nbsp;=&nbsp;arguments[3];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//文件路径
 &nbsp;&nbsp;&nbsp;&nbsp;}
 });
-
 &lt;/script&gt;</pre>
+    </div>
+    <h2 class="bottomBorder arguement">
+        即时上传
+    </h2>
+    <div class="block">
+        demo.html
+        <pre>
+<font color="red">&lt;!--
+ - 不指定&quot;script&quot;就是永久上传到&quot;folder&quot;中
+--&gt;</font>
+&lt;input&nbsp;type=&quot;button&quot;&nbsp;value=&quot;打开oUpload&quot;&nbsp;id=&quot;oUpload&quot;&gt;
+&lt;script&gt;
+L.open(&#039;oUpload&#039;,&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;node&#039;&nbsp;&nbsp;&nbsp;:&nbsp;document.getElementById(&#039;oUpload&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;script&#039;&nbsp;:&nbsp;ROOT_URL&nbsp;+&nbsp;&#039;/demo.php&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//使用上传文件脚本
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;&nbsp;&nbsp;:&nbsp;function&nbsp;()&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//上传成功回调
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(arguments[3]);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//服务端响应内容
+&nbsp;&nbsp;&nbsp;&nbsp;}
+});
+&lt;/script&gt;</pre>
+        demo.php
+        <pre>
+&lt;?php
+print_r($_FILES);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//服务端响应内容</pre>
     </div>
 </div>

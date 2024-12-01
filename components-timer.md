@@ -28,10 +28,10 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大值,&nbsp;[]=指定并发ID(最小值1)
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;try&quot;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;默认[],&nbsp;如:[60,&nbsp;100,&nbsp;...]
 
-&nbsp;&nbsp;&nbsp;&nbsp;#协程任务,&nbsp;taskObj返回任务对象
+&nbsp;&nbsp;&nbsp;&nbsp;#单子任务,&nbsp;taskObj返回任务对象
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;框架标准的回调
 
-&nbsp;&nbsp;&nbsp;&nbsp;#批量协程,&nbsp;taskObj返回&nbsp;{任务标识&nbsp;:&nbsp;任务对象,&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;#多子任务,&nbsp;taskObj返回&nbsp;{任务标识&nbsp;:&nbsp;任务对象,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;list&quot;&nbsp;:&nbsp;任务列表&nbsp;{任务标识&nbsp;:&nbsp;框架回调结构,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;最大并行任务数量
 }</pre>
@@ -169,8 +169,8 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;this&quot;&nbsp;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:o回调唯一值,&nbsp;并发时存在
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:o并发ID,&nbsp;从1开始,&nbsp;并发时存在
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:o数据回传标识,&nbsp;存在时标识回传,&nbsp;协程任务存在
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;任务类型,&nbsp;1=定时器,&nbsp;2=静态任务,&nbsp;4=动态任务,&nbsp;8=子任务
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:o数据回传标识,&nbsp;存在时标识回传,&nbsp;子任务存在
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;任务类型,&nbsp;1=定时器,&nbsp;2=静态任务,&nbsp;4=动态任务,&nbsp;8=单子任务,&nbsp;16=多子任务
 &nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </div>
@@ -257,8 +257,13 @@ print_r(of_base_com_timer::data(null,&nbsp;true,&nbsp;&#039;/&#039;&nbsp;.&nbsp;
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;节点名称&nbsp;:&nbsp;{}
 &nbsp;*&nbsp;}
 &nbsp;*&nbsp;type为4时&nbsp;:&nbsp;获取当前任务,&nbsp;null=当前不在异步中,&nbsp;array={
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;task&quot;&nbsp;:&nbsp;同taskCall方法1参数格式
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cArg&quot;&nbsp;:&nbsp;同taskCall方法2参数格式
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;task&quot;&nbsp;:&nbsp;同task任务参数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cArg&quot;&nbsp;:&nbsp;并发参数,&nbsp;数组=启动并发&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:o回调唯一值,&nbsp;并发时存在
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:o并发ID,&nbsp;从1开始,&nbsp;并发时存在
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:o数据回传标识,&nbsp;存在时标识回传,&nbsp;子任务存在
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;任务类型,&nbsp;1=定时器,&nbsp;2=静态任务,&nbsp;4=动态任务,&nbsp;8=单子任务,&nbsp;16=多子任务
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;}
 &nbsp;*&nbsp;type其它时&nbsp;:&nbsp;如1|2|4为7时&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;concurrent&quot;&nbsp;&nbsp;:&nbsp;type为1的结构,

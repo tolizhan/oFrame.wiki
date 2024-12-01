@@ -21,12 +21,12 @@
                 框架路径/?c=of_base_com_mq
             </li>
             <li>
-                <a href="helpManual-error" target="_blank">错误日志</a>: 
+                <a href="gettingStarted-error" target="_blank">错误日志</a>: 
                 用于查看系统过往运行中产生的错误
                 框架路径/?c=of_base_error_tool
             </li>
             <li>
-                <a href="helpManual-htmlTpl" target="_blank">清除模版</a>: 
+                <a href="gettingStarted-htmlTpl" target="_blank">清除模版</a>: 
                 用于清除模版编译缓存文件
                 框架路径/?c=of_base_htmlTpl_tool
             </li>

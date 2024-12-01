@@ -1,5 +1,5 @@
 ﻿<div class="title">
-    <h1>序言</h1>
+    <h1>了解框架</h1>
 </div>
 <div class="content">
     <h2 class="bottomBorder">
@@ -15,11 +15,11 @@
             <a target="_blank" href="https://github.com/tolizhan/oFrame/blob/master/changelog.txt">变更日志</a>
             <br>
             <ul class="block">
-                <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/thought.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.3.x</a></li>
+                <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/thought.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.4.x</a></li>
                 <li>它基于MVCS, 同时<a href="FAQ-architect">支持多种架构模式</a></li>
-                <li>它拥有简洁的<a href="helpManual-controller#work">开发方式</a>, 简单的<a href="helpManual-htmlTpl">模板引擎</a></li>
+                <li>它拥有简洁的<a href="helpManual-controller#work">开发方式</a>, 简单的<a href="gettingStarted-htmlTpl">模板引擎</a></li>
                 <li>它支持原生的<a href="components-timer">异步操作</a>, 分布式<a href="components-mq">消息队列</a></li>
-                <li>它包含完整的<a href="helpManual-error">错误日志</a>, 丰富的<a href="FAQ-baseExtends">扩展接口</a></li>
+                <li>它包含完整的<a href="gettingStarted-error">错误日志</a>, 丰富的<a href="FAQ-baseExtends">扩展接口</a></li>
                 <li>它的理念是易部署, 易扩展, <a href="FAQ-issue#scaling">易伸缩</a></li>
             </ul>
         </li>
@@ -44,7 +44,7 @@
             <li>
                 三种统一的数据结构
                 <a href="helpManual-controller#callFunc">框架回调结构</a>
-                <a href="helpManual-error#customError">框架错误结构</a>
+                <a href="gettingStarted-error#customError">框架错误结构</a>
                 <a href="helpManual-tool#check">接口响应结构</a>
             </li>
         </ol>

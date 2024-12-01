@@ -109,7 +109,15 @@
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;false=失败稍后重试
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;数字=五年内秒数为xx后秒重试,&nbsp;其它为指定时间戳重试
 &nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;其它=抛出错误稍后重试
-&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;<a href="helpManual-tool#check">接口响应结构</a>=&quot;code&quot;&nbsp;&lt;&nbsp;400为true,&nbsp;反之为false</pre>
+&nbsp;&nbsp;&nbsp;&nbsp;返回&nbsp;<a href="helpManual-tool#check">接口响应结构</a>=&quot;code&quot;&nbsp;&lt;&nbsp;400为true,&nbsp;反之为false
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">注意 回调不能使用类似exit的方式结束回调, 会导致消费进程重启, 降低消费速度</font></pre>
+        </ol>
+    </div>
+    <h2 class="bottomBorder arguement">
+        队列方式
+    </h2>
+    <div class="block">
+        <ol>
             <li>redis 方式的消息队列</li>
             <pre class="nocode">
 <font color="red">切换redis步骤

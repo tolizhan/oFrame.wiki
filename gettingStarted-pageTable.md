@@ -153,11 +153,28 @@ L.data(&#039;paging.before[]&#039;,&nbsp;function(type)&nbsp;{
         分页演示
     </h2>
     <div class="block">
+        控制层 /ctrl/test.php
         <pre>
-class&nbsp;demo_ofControllers&nbsp;{<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/pageTable_layout.jpg" style="float:right; width:600px;">
+/**
+&nbsp;*&nbsp;控制层,&nbsp;在入门演示的基础上增加两方法
+&nbsp;*/
+class&nbsp;class&nbsp;ctrl_test&nbsp;extends&nbsp;L&nbsp;{<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/pageTable_layout.jpg" style="float:right; width:600px;">
 &nbsp;&nbsp;&nbsp;&nbsp;/**
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;<font color="red">通过 echo $this-&gt;paging() 输出分页</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;html模板开发
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;作者&nbsp;:&nbsp;Edgar.lee
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;viewPaging()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//生成默认分页模板
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;view-&gt;_pagingHtml&nbsp;=&nbsp;&amp;$this-&gt;paging();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加载分页视图层
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;display(&#039;/paging.html&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;}
+
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;<font color="red">该方法更合适放在模型层, 这里重点演示</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">通过 echo $this-&gt;paging() 输出分页</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">$params 接收初始化与js共享参数</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">默认方法名须以paging结尾, 受配置_of.com.com::paging.check影响</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
 &nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;paging(<font color="red">$params</font>&nbsp;=&nbsp;array())&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$sql&nbsp;=&nbsp;&#039;SELECT
@@ -181,7 +198,21 @@ class&nbsp;demo_ofControllers&nbsp;{<img src="https://raw.githubusercontent.com/
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;of_base_com_com::paging($config);
 &nbsp;&nbsp;&nbsp;&nbsp;}
-}</pre>
+}
+return&nbsp;true;</pre>
+        视图层 /ctrl/paging.html
+        <pre>&lt;!doctype&nbsp;html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta&nbsp;charset=&quot;UTF-8&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--&lt;?
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;$this-&gt;_pagingHtml;
+&nbsp;&nbsp;&nbsp;&nbsp;?&gt;--&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    访问 /?c=ctrl_test&amp;a=viewPaging
     </div>
     <h2 class="bottomBorder">
         高级分页
@@ -236,5 +267,63 @@ class&nbsp;demo_ofControllers&nbsp;{<img src="https://raw.githubusercontent.com/
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;:&nbsp;共享参数
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;data&#039;&nbsp;&nbsp;&nbsp;:&nbsp;响应的二维数据
 }</pre>
+    </div>
+    <h2 class="bottomBorder">
+        高级演示
+    </h2>
+    <div class="block">
+        控制层 /ctrl/test.php
+        <pre>
+/**
+&nbsp;*&nbsp;控制层,&nbsp;在入门演示的基础上增加两方法
+&nbsp;*/
+class&nbsp;class&nbsp;ctrl_test&nbsp;extends&nbsp;L&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;html模板开发
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;作者&nbsp;:&nbsp;Edgar.lee
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;viewPaging()&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//初始化模板环境,&nbsp;也可以同分页模板一同封装到一起,&nbsp;实际仅加载了OF_URL&nbsp;.&nbsp;&quot;/att/com/com/paging/main.js&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;paging();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加载分页视图层
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;display(&#039;/paging.html&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;}
+
+&nbsp;&nbsp;&nbsp;&nbsp;/**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;<font color="red">因为是自定义模板, 所以$config中不用写除_attr之外的键</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">paging方法可以为静态方法</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
+&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;paging(<font color="red">$params</font>&nbsp;=&nbsp;array())&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$sql&nbsp;=&nbsp;&#039;SELECT
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id,&nbsp;type
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t_questions_info&#039;;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$config&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;_attr&#039;&nbsp;=&gt;&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;data&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&amp;$sql,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;&amp;$params,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;method&#039;&nbsp;=&gt;&nbsp;__METHOD__
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;of_base_com_com::paging($config);
+&nbsp;&nbsp;&nbsp;&nbsp;}
+}
+return&nbsp;true;</pre>
+        视图层 /ctrl/paging.html
+        <pre>&lt;!doctype&nbsp;html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta&nbsp;charset=&quot;UTF-8&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--自定义的模板,&nbsp;注意method属性的回调方法--&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;name=&#039;pagingBlock&#039;&nbsp;method=&#039;ctrl_test::paging&#039;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;name=&#039;pagingItem&#039;&nbsp;id={&#096;id&#096;}&gt;交替显示一{&#096;type&#096;}&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;span&nbsp;name=&#039;pagingItem&#039;&nbsp;id={&#096;id&#096;}&gt;交替显示二{&#096;type&#096;}&lt;/span&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    访问 /?c=ctrl_test&amp;a=viewPaging
     </div>
 </div>

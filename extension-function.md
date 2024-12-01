@@ -13,7 +13,7 @@
                     <div class="arguement bottomBorder">$key<span>指定获取的常量值,null返回所有常量,未找到返回null</span></div>
                     可以获取的常量 : <pre class="block">
 {
-&nbsp;&nbsp;&nbsp;&nbsp;&#039;file&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;代替扩展类中__FILE__魔术常量,如&nbsp;L::getText(&#039;使用语言包&#039;,&nbsp;array(&#039;file&#039;&nbsp;=&gt;&nbsp;<font color="red">$this-&gt;_getConst(&#039;__FILE__&#039;)</font>,&nbsp;&#039;line&#039;&nbsp;=&gt;&nbsp;__LINE__))
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;file&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展文件路径,&nbsp;等同__FILE__魔术常量
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;eKey&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展的扩展键
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;eDbPre&#039;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展的数据库前缀
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;eDir&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展根目录的磁盘路径
@@ -22,20 +22,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;sUrl&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;当前扩展存储目录的网络路径
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;matchUri&#039;&nbsp;:&nbsp;当前匹配的页面地址
 }</pre>
-                </li>
-            </ul>
-        </li>
-        <li>
-            <h4 class="arguement">自动识别__FILE__魔术常量</h4>
-            <ul class="box">
-                <li>
-                    <div class="arguement bottomBorder">$key<span>传递 __FILE__ 魔术常量时</span></div>
-                    由于类文件特殊的编译方式导致__FILE__不能在类文件中正确使用,可以使用下列方法自动转换 : 
-                    <pre class="block">
-在扩展类中调用&nbsp;:&nbsp;$this-&gt;_getConst(__FILE__)&nbsp;===&nbsp;$this-&gt;_getConst(&#039;file&#039;);
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;_getConst(__FILE__)&nbsp;!==&nbsp;__FILE__;
-常规脚本中调用&nbsp;:&nbsp;$this-&gt;_getConst(__FILE__)&nbsp;!==&nbsp;$this-&gt;_getConst(&#039;file&#039;);
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;_getConst(__FILE__)&nbsp;===&nbsp;__FILE__;</pre>
                 </li>
             </ul>
         </li>
@@ -168,6 +154,11 @@ print_r($this-&gt;_sql(&#039;SELECT&nbsp;&quot;sql演示&quot;&nbsp;test&#039;))
                 <li>
                     <div class="arguement bottomBorder">$type<span>钩子类型</span></div>
                     私有钩子以&#039;_&#039;开头,内置钩子以&#039;::&#039;开头,其余为公有钩子<br>
+                    <pre class="block">
+<font color="red">::halt</font>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;页面运行结束时触发
+<font color="red">::sqlBefore</font>&nbsp;&nbsp;&nbsp;&nbsp;执行sql前触发
+<font color="red">::sqlAfter</font>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;执行sql后触发
+<font color="red">::view</font>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载模板文件时触发</pre>
                 </li>
                 <li>
                     <div class="arguement bottomBorder">$callback<span>触发时调用的方法</span></div>
@@ -193,18 +184,15 @@ $this-&gt;_addHook(&#039;_s&#039;,&nbsp;array($this,&nbsp;&#039;callbackPrivateH
                 <li>
                     <div class="arguement bottomBorder">$type<span>钩子类型</span></div>
                     无法触发其它扩展的私有类型钩子<br>
-                    <font color="red">::halt</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 页面运行结束时触发<br>
-                    <font color="red">::sqlBefore</font> &nbsp; 执行sql前触发<br>
-                    <font color="red">::sqlAfter</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 执行sql后触发<br>
-                    <font color="red">::view</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 加载模板文件时触发
                 </li>
                 <li>
                     <div class="arguement bottomBorder">$params<span>传递参数</span></div>
                     由触发方法的第一个参数接收,默认为null<br>
-                    <font color="red">::halt</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {&#039;parse&#039; : 接受一个参数的方法(str=返回响应的字符串,obj=将响应字符串解析并返回<a href="components-hParse">hParse</a>对象)}<br>
-                    <font color="red">::sqlBefore</font> &nbsp;&nbsp;&nbsp; {&#039;sql&#039; : &amp;执行的sql语句, &#039;key&#039; : 连接池}<br>
-                    <font color="red">::sqlAfter</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {&#039;sql&#039; : &amp;执行的sql语句, &#039;result&#039; : &amp;返回的结果集, &#039;key&#039; : 连接池}<br>
-                    <font color="red">::view</font> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {&#039;tplDir&#039; : &amp;加载的模板路径, &#039;viewObj&#039; : 传递到模板路径中的参数对象}
+                    <pre class="block">
+<font color="red">::halt</font>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&#039;parse&#039;&nbsp;:&nbsp;是一个返回引用值的方法,&nbsp;调用时传递一个参数(&quot;str&quot;=返回响应的字符串,&quot;obj&quot;=将响应字符串解析并返回<a href="components-hParse">hParse</a>对象)}
+<font color="red">::sqlBefore</font>&nbsp;&nbsp;&nbsp;&nbsp;{&#039;sql&#039;&nbsp;:&nbsp;&amp;执行的sql语句,&nbsp;&#039;key&#039;&nbsp;:&nbsp;连接池}
+<font color="red">::sqlAfter</font>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&#039;sql&#039;&nbsp;:&nbsp;&amp;执行的sql语句,&nbsp;&#039;result&#039;&nbsp;:&nbsp;&amp;返回的结果集,&nbsp;&#039;key&#039;&nbsp;:&nbsp;连接池}
+<font color="red">::view</font>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&#039;tplDir&#039;&nbsp;:&nbsp;&amp;加载的模板路径,&nbsp;&#039;viewObj&#039;&nbsp;:&nbsp;传递到模板路径中的参数对象}</pre>
                 </li>
             </ul><pre>
 //钩子演示

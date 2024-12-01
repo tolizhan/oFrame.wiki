@@ -326,7 +326,7 @@ switch(&nbsp;$name&nbsp;)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPRPC_Client&#039;,&nbsp;false)&nbsp;||&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPRPC_Server&#039;,&nbsp;false)&nbsp;||&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class_exists(&#039;PHPRPC_Date&#039;,&nbsp;false)&nbsp;||&nbsp;of::event(&#039;of::loadClass&#039;,&nbsp;array(
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;classPre&#039;&nbsp;=&gt;&nbsp;&#039;PHPRPC_&#039;,&nbsp;&#039;mapping&#039;&nbsp;=&gt;&nbsp;substr(OF_DIR,&nbsp;strlen(ROOT_DIR))&nbsp;.&nbsp;&#039;/addin/phprpc/phprpc_&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;filter&#039;&nbsp;=&gt;&nbsp;&#039;PHPRPC_&#039;,&nbsp;&#039;router&#039;&nbsp;=&gt;&nbsp;substr(OF_DIR,&nbsp;strlen(ROOT_DIR))&nbsp;.&nbsp;&#039;/addin/phprpc/phprpc_&#039;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),&nbsp;true);
 }</pre>
         </li>
@@ -345,7 +345,7 @@ switch(&nbsp;$name&nbsp;)&nbsp;{
         <li>
             <span class="arguement">
                 &amp;getHtmlTpl($params)
-                <span>获取html模板的编译文件路径 <a href="helpManual-htmlTpl">参看模板引擎</a></span>
+                <span>获取html模板的编译文件路径 <a href="gettingStarted-htmlTpl">参看模板引擎</a></span>
             </span>
         </li>
     </ul>

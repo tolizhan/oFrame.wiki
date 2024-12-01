@@ -34,12 +34,12 @@
         <h4 class="arguement">涉及功能</h4>
         <ol>
             <li>单点登录系统(负责帐号及权限管理) <a href="helpManual-sso">sso</a></li>
-            <li>htmlLoad html共享(负责静态html实现include功能) <a href="helpManual-htmlTpl#htmlLoad">htmlLoad</a></li>
-            <li>html模版引擎(负责无缝将html和php整合) <a href="helpManual-htmlTpl">htmlTpl</a></li>
-            <li>js数据填充工具(负责将数据动态填充到界面) <a href="integrated-oFill">oFill</a></li>
+            <li>htmlLoad html共享(负责静态html实现include功能) <a href="gettingStarted-htmlTpl#htmlLoad">htmlLoad</a></li>
+            <li>html模版引擎(负责无缝将html和php整合) <a href="gettingStarted-htmlTpl">htmlTpl</a></li>
+            <li>js数据填充工具(负责将数据动态填充到界面) <a href="integrated-oFill">oFill(仅演示, 正式使用Vue)</a></li>
             <li>接口规则验证(负责校验数据是否符合指定规矩) <a href="components-data">data::rule</a></li>
             <li>接口测试工具(负责接口单元测试) <a href="helpManual-tool">tool::check</a></li>
-            <li>错误日志(负责记录前后端数据库的错误)<a href="helpManual-error">errorLog</a></li>
+            <li>错误日志(负责记录前后端数据库的错误)<a href="gettingStarted-error">errorLog</a></li>
         </ol>
     </div>
     <h2 id="index" class="bottomBorder">
@@ -290,7 +290,7 @@ public&nbsp;function&nbsp;apiTest()&nbsp;{
     </h2>
     <div class="block">
         <ol>
-            <li>在debug模式下,出现错误时会有醒目的<a href="helpManual-error">信息提示</a></li>
+            <li>在debug模式下,出现错误时会有醒目的<a href="gettingStarted-error">信息提示</a></li>
             <li>不管是否debug模式,都可以通过访问 <font color="red">框架目录/index.php?c=of_base_error_tool</font> 来查阅以往错误的详细信息</li>
         </ol>
     </div>
