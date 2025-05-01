@@ -54,13 +54,9 @@
             <li><a href="integrated-echarts"><span>图表插件</span><br><span>echarts</span></a></li>
             <li><a href="integrated-wDate"><span>日期插件</span><br><span>wDate</span></a></li>
             <li><a href="integrated-zTree"><span>树形插件</span><br><span>zTree</span></a></li>
-            <li><a href="integrated-oUpload"><span>上传插件</span><br><span>oUpload</span></a></li>
-            <li><a href="integrated-oFill"><span>数据填充</span><br><span>oFill</span></a></li>
-            <li><a href="integrated-ofPlayer"><span>播放器</span><br><span>ofplayer</span></a></li>
-            <li><a href="integrated-oEditor"><span>富文本</span><br><span>oEdit</span></a></li>
             <li><a href="integrated-tip"><span>操作提示</span><br><span>tip</span></a></li>
             <li><a href="integrated-oDialogDiv"><span>弹出层</span><br><span>oDialogDiv</span></a></li>
-            <li><a href="integrated-oFileManager"><span>磁盘管理</span><br><span>oFileManager</span></a></li>
+            <li><a href="integrated-oUpload"><span>上传插件</span><br><span>oUpload</span></a></li>
         </ul>
     </li>
     <li>

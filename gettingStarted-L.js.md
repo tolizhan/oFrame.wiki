@@ -23,8 +23,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;context&quot;&nbsp;:&nbsp;指定方法回调的this对象,默认window
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;header&quot;&nbsp;&nbsp;:&nbsp;设置请求头{键&nbsp;:&nbsp;值,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;字符串=post数据,{&#039;get&#039;:obj|str,&nbsp;&#039;post&#039;:obj|str}=综合数据
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;error&quot;&nbsp;&nbsp;&nbsp;:&nbsp;错误时回调(请求对象)
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;success&quot;&nbsp;:&nbsp;成功时回调(请求的文本,&nbsp;请求对象)
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;error&quot;&nbsp;&nbsp;&nbsp;:&nbsp;错误时回调(响应文本,&nbsp;请求对象)
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;success&quot;&nbsp;:&nbsp;成功时回调(响应文本,&nbsp;请求对象)
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;url&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;请求地址,默认当前网址
 }</pre>
             </div>
@@ -39,13 +39,14 @@
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;config&quot;&nbsp;:&nbsp;生成的配置文件(完整value对象参数)
 &nbsp;*&nbsp;}
 &nbsp;*/
-L.ajax({&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//方式一
+L.ajax({&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//方式一
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;data&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{&#039;get&#039;&nbsp;:&nbsp;{&#039;c&#039;&nbsp;:&nbsp;5},&nbsp;&#039;post&#039;&nbsp;:&nbsp;{&#039;a&#039;&nbsp;:&nbsp;6}},
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;success&quot;&nbsp;:&nbsp;function(data)&nbsp;{&nbsp;alert(data);&nbsp;}
 });
-L.ajax(&#039;&#039;,&nbsp;{&#039;get&#039;&nbsp;:&nbsp;{&#039;c&#039;&nbsp;:&nbsp;5},&nbsp;&#039;post&#039;&nbsp;:&nbsp;{&#039;a&#039;&nbsp;:&nbsp;6}},&nbsp;function(data){&nbsp;&nbsp;&nbsp;&nbsp;//方式二
+L.ajax(&#039;&#039;,&nbsp;{&#039;get&#039;&nbsp;:&nbsp;{&#039;c&#039;&nbsp;:&nbsp;5},&nbsp;&#039;post&#039;&nbsp;:&nbsp;{&#039;a&#039;&nbsp;:&nbsp;6}},&nbsp;function(data){&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//方式二
 &nbsp;&nbsp;&nbsp;&nbsp;alert(data);
-})</pre>
+})
+alert(await&nbsp;L.ajax(xxx)&nbsp;+&nbsp;&#039;&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//方式三</pre>
     </div>
     <h2 class="bottomBorder"> L.browser </h2>
     <div class="block"> 判断浏览器类型(IE, chrome, friefox)及版本
@@ -158,13 +159,13 @@ L.event(document.body,&nbsp;&#039;click&#039;,&nbsp;{&#039;isBubble&#039;&nbsp;:
     <h2 class="bottomBorder arguement"> L.json(value, encode = false) <span class="fontSize">json的编码与解码,失败返回undefined</span> </h2>
     <ul class="block">
         <li><span class="arguement"> value <span>对象=转成字符串, 字符串=转成对象</span> </span></li>
-        <li><span class="arguement"> encode <span>true=强制编码成字符串</span> </span></li>
+        <li><span class="arguement"> encode <span>默认=根据类型判断, true=强制编码, false=强制解码</span> </span></li>
     </ul>
     <div class="block">
         <pre>L.json({&#039;a&#039;&nbsp;:&nbsp;2});&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;&#039;{&quot;a&quot;&nbsp;:&nbsp;2}&#039;
 L.json(&#039;{&quot;a&quot;&nbsp;:&nbsp;2}&#039;);&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;{&quot;a&quot;&nbsp;:&nbsp;2}</pre>
     </div>
-    <h2 class="bottomBorder arguement"> L.open(name, param = undefined, win = window) <span class="fontSize">打开对应插件, 根据 OF_URL/addin/config.js 文件</span> </h2>
+    <h2 class="bottomBorder arguement"> L.open(name, param = undefined, win = window) <span class="fontSize">打开 _of.link.addin.jConfig 对应插件, 并合并 OF_URL/addin/config.js 配置</span> </h2>
     <ul class="block">
         <li> 
             <span class="arguement"> name <span>插件名称</span> </span>
@@ -207,58 +208,6 @@ window.L.openCom(&#039;oDialogDiv&#039;)(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(mm?&#039;你点击了确认&#039;:&#039;你点击了取消&#039;)
 &nbsp;&nbsp;&nbsp;&nbsp;}]
 );
-&lt;/script&gt;</pre>
-                </li>
-                <li>
-                    <div class="arguement bottomBorder">oFM<span>加载文件管理系统</span></div>
-                    oFM全称oFileManager,一个文件管理系统,同时继承了oDialogDiv,ofPlayer,oEditor及Uploadify<a href="integrated-oFileManager#LoFM">详细</a>
-                    <pre>
-&lt;script&gt;
-window.L.openCom(&#039;oFM&#039;)(
-&nbsp;&nbsp;&nbsp;&nbsp;function(systemObj,callBackObj)&nbsp;&nbsp;&nbsp;&nbsp;//当用户选择指定文件时,回调函数
-&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alert(systemObj.url);
-&nbsp;&nbsp;&nbsp;&nbsp;},
-&nbsp;&nbsp;&nbsp;&nbsp;{&#039;lizhan&#039;:5},&nbsp;&nbsp;&nbsp;&nbsp;//回调参数,作为第二个参数传的给selectFileCallBackFun
-&nbsp;&nbsp;&nbsp;&nbsp;false,&nbsp;&nbsp;&nbsp;&nbsp;//选择后自动关闭文件浏览器页面,默认true
-&nbsp;&nbsp;&nbsp;&nbsp;{fileExt:&#039;txt;doc&#039;,browseDir:&#039;/.&#039;,selectExt:&#039;exe;txt&#039;}&nbsp;&nbsp;&nbsp;&nbsp;//系统参数,定义权限路径等等操作
-);
-&lt;/script&gt;</pre>
-                </li>
-                <li>
-                    <div class="arguement bottomBorder">oEditor<span>加载富文本编辑器</span></div>
-                    整合在oFileManager上,<a href="integrated-oEditor">详细</a>
-                    <pre>&lt;textarea&nbsp;id=&quot;myArea1&quot;&nbsp;style=&quot;width:50%;&nbsp;height:300px;&nbsp;display:none;&quot;&gt;&lt;/textarea&gt;
-&lt;script&gt;
-if(window.L.openCom(&#039;oEditor&#039;))
-{
-&nbsp;&nbsp;&nbsp;&nbsp;var&nbsp;oEditorObj=new&nbsp;oEditor(
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fullPanel&nbsp;:&nbsp;true&nbsp;&nbsp;&nbsp;&nbsp;//显示全部操作按钮
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,maxHeight&nbsp;:&nbsp;300&nbsp;&nbsp;&nbsp;&nbsp;//最大滚动条出现高度
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,CustomConfig:
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AnswerSelect:&nbsp;&nbsp;&nbsp;&nbsp;//答案关系,包括类型,回调等等
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AnswerType:&quot;textbox&quot;&nbsp;&nbsp;&nbsp;&nbsp;//插入答案的类型
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,oFileManager:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//oFileManager配置文件
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;quickUploadDir:{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//各类型的文件快速上传路径
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;img&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/pictures/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//图片快速上传文件夹
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,media&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/media/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体快速上传文件夹
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,attachment&nbsp;:&nbsp;&#039;/attachment/..quickUpload&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体快速上传文件夹
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,browseDir:{&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//各类型文件预览文件夹
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;img&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/pictures&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//图片预览文件夹
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,media&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&#039;/media&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//媒体预览文件夹
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,attachment&nbsp;:&nbsp;&#039;/attachment&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//附件上传文件夹
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;).panelInstance(&#039;myArea1&#039;);
-}
 &lt;/script&gt;</pre>
                 </li>
                 <li>
@@ -366,7 +315,7 @@ L.search(data,&nbsp;&#039;1&#039;,&nbsp;&#039;m.c&#039;);&nbsp;&nbsp;&nbsp;&nbsp
     <h2 class="bottomBorder arguement"> L.type(value, type = null) <span class="fontSize">获取指定参数的原型,类似于typeof</span> </h2>
     <ul class="block">
         <li><span class="arguement"> value <span>指定获取原型的参数</span> </span></li>
-        <li><span class="arguement"> type <span>true=是数组或对象, false=是否引用传值, null(默认)=返回原型字符串</span> </span></li>
+        <li><span class="arguement"> type <span>true=是数组或对象, false=是基础数据类型, null(默认)=返回原型字符串</span> </span></li>
     </ul>
     <div class="block">
         <pre>L.type([]);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;&quot;array&quot;
@@ -387,7 +336,7 @@ L.type(&#039;&#039;,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;false</pre>
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">&#039;[]&#039;和&#039;.&#039;对数组和对象均适用,如:window.m = {&#039;c&#039; : []}; L.var(&#039;m[c].d&#039;, 5); 此时 m.c.d 等于 5;</font>
 &nbsp;*&nbsp;返回结构&nbsp;:
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">读取时,返回读取数据,失败返回undefined</font>
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">赋值时,返回{&#039;obj&#039; : obj对象, &#039;val&#039; : val值}对象</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">赋值时,返回{&#039;obj&#039; : obj对象, &#039;val&#039; : val值, &#039;pos&#039; : pos位置的数据}对象, &#039;key&#039; : 最后一个键</font>
 &nbsp;*/
 var&nbsp;m&nbsp;=&nbsp;{};
 L.val(m,&nbsp;&#039;c[].5&#039;,&nbsp;10);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;m.c[0][5]&nbsp;===&nbsp;10

@@ -7,9 +7,8 @@
         <ol>
             <li>版本要求 php &gt;= 7.1 swoole &gt;= 4.4 <font color="red">尽量使用高版本 系统代码不用调整</font> <a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/swoole.pps">实现方式</a></li>
             <li>除sockets与swoole必须的扩展外, 尽量减少扩展降低可能的冲突, 并留意扩展是否可协程化</li>
-            <li>若使用HTTP协议, 建议通过<a href="https://wiki.swoole.com/zh-cn/#/http_server?id=httpserver">代理方式</a>, 用Ngnix转发php到Swoole</li>
             <li>通过修改框架配置文件, 来保持程序始终运行在Swoole环境中</li>
-            <li>启动命令&quot;[sudo -u 用户名 [空格分隔的&quot;key=val&quot;环境变量]] php swoole.php [open:指定服务<font color="red">(优于conf.system.open)</font>] [conf:启动配置绝对路径]&quot;, []项可选</li>
+            <li>启动命令&quot;[sudo -u 用户名 [空格分隔的&quot;key=val&quot;环境变量]] php swoole.php [open:指定服务<font color="red">(优于conf.system.open)</font>] [conf:绝对路径或JSON配置]&quot; &gt;&gt; log &amp;, []项可选</li>
             <li><a href="https://wiki.swoole.com/zh-cn/#/server/methods?id=reload">安全停止和重启命令</a> &quot;kill -[15|10] pid&quot;</li>
         </ol>
     </div>
@@ -17,7 +16,7 @@
     <div class="block">
         <div class="arguement bottomBorder">框架配置</div>
         <pre>
-//强制使用网络方式
+//强制使用网络方式,&nbsp;保证网络&quot;异步请求回调&quot;也在Swoole中
 _of.com.net.isCli&nbsp;=&nbsp;false;
 //异步请求网络,&nbsp;<font color="red">注意端口正确</font>
 _of.com.net.async&nbsp;=&nbsp;&#039;http://127.0.0.1:8888/&#039;;
@@ -39,6 +38,8 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cycle&#039;&nbsp;=&gt;&nbsp;0,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//工作进程超过该内存会安全重启,&nbsp;支持K&nbsp;M&nbsp;G单位(如:&nbsp;1G),&nbsp;默认0不限制
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;memory&#039;&nbsp;=&gt;&nbsp;0,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//启动配置的绝对路径,&nbsp;仅在启动参数conf为json格式中生效,&nbsp;json中配置优先级高于路径中配置,&nbsp;如&quot;conf:{&#039;system&#039;:{&#039;config&#039;:&#039;/var/www/xxx.php&#039;}}&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;config&#039;&nbsp;=&gt;&nbsp;&#039;&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//健康检查网址,&nbsp;可用于初始化,&nbsp;约10s一次(如:&nbsp;http://127.0.0.1:8888/include/of/index.php),&nbsp;默认&quot;&quot;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;health&#039;&nbsp;=&gt;&nbsp;&#039;&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//路由规则,&nbsp;格式不含GET的路径后再与GET合并,&nbsp;参考preg_replace前两参数,&nbsp;如:&nbsp;{&quot;@^(/[^/]+)/.*$@&quot;&nbsp;:&nbsp;&quot;$1.php?a=1&quot;,&nbsp;...}
@@ -127,7 +128,7 @@ if&nbsp;(true)&nbsp;{class::init();}
 //同时也意味着其它初始化作用的方法名无效&nbsp;=&gt;&nbsp;<font color="red">无法每次运行</font>,&nbsp;这类情况可配置reinit参数
 class::abcd();
 </pre>
-        <div class="arguement bottomBorder">仅实现pcntl_signal和pcntl_signal_dispatch两个方法且仅处理SIGTERM信号</div>
+        <div class="arguement bottomBorder">信号处理仅实现pcntl_signal和pcntl_signal_dispatch两个方法的SIGTERM信号</div>
         <pre>
 &lt;?php
 //安装SIGTERM信号处理器
@@ -207,7 +208,7 @@ swoole::fork($call,&nbsp;1,&nbsp;array(
         <div class="arguement bottomBorder">HTTP应用开发</div>
         <pre class="box">
 1.&nbsp;兼容原开发方式,&nbsp;部署同Apache和Ngnix相同,&nbsp;启动Swoole后便可应用
-2.&nbsp;建议Swoole仅作为应用服务器,&nbsp;用Ngnix做代理,&nbsp;转发动态的php请求
+2.&nbsp;建议Swoole仅作为应用服务器,&nbsp;<a href="https://wiki.swoole.com/zh-cn/#/http_server?id=httpserver">用Ngnix做代理</a>,&nbsp;转发动态的php请求
 </pre>
         <div class="arguement bottomBorder">WebSocket应用开发</div>
         <pre class="box">
@@ -218,7 +219,7 @@ swoole::fork($call,&nbsp;1,&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;done({&quot;link&quot;&nbsp;:&nbsp;连接ID})
 3.&nbsp;响应对象包含两个方法
 &nbsp;&nbsp;&nbsp;&nbsp;push(string&nbsp;|&nbsp;array&nbsp;|&nbsp;信息对象&nbsp;$data)&nbsp;推送信息,&nbsp;数组参数转会为json,&nbsp;成功返回true,&nbsp;失败返回false
-&nbsp;&nbsp;&nbsp;&nbsp;clase()&nbsp;发送关闭帧并关闭连接,&nbsp;成功返回true,&nbsp;失败返回false
+&nbsp;&nbsp;&nbsp;&nbsp;close()&nbsp;发送关闭帧并关闭连接,&nbsp;成功返回true,&nbsp;失败返回false
 4.&nbsp;支持文本ping&nbsp;pong帧处理,&nbsp;受open_websocket_ping_frame或open_websocket_pong_frame参数影响,&nbsp;自动响应数据
 &nbsp;&nbsp;&nbsp;&nbsp;{&quot;ping&quot;&nbsp;:&nbsp;&quot;pong&quot;,&nbsp;&quot;Ping&quot;&nbsp;:&nbsp;&quot;Pong&quot;,&nbsp;&quot;PING&quot;&nbsp;:&nbsp;&quot;PONG&quot;}
 </pre>

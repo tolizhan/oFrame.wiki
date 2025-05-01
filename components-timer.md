@@ -154,7 +154,7 @@ return&nbsp;array(
 );
 </pre>
     </div>
-    <h2 id="static" class="bottomBorder arguement">
+    <h2 id="task" class="bottomBorder arguement">
         计划任务回调
         <span class="fontSize">动态与静态计划任务回调结构统一</span>
     </h2>
@@ -352,6 +352,36 @@ print_r(of_base_com_timer::info(7));
         <div class="box">
             <div class="arguement bottomBorder">返回</div>
             <pre class="block">true=有变动,&nbsp;false=未变动</pre>
+        </div>
+    </div>
+    <h2 class="bottomBorder arguement">
+        二次开发
+    </h2>
+    <div class="block">
+        <ol>
+            <li>文件夹 /of/accy/com/timer 下存储着不同方式的异步任务对接文件</li>
+            <li>目前有已封装 <font color="red">default swoole</font></li>
+            <li>
+                可以通过配置文件 _of.com.timer.fork.adapter 设置,
+                <a href="helpManual-swoole">参考配置方式</a>
+            </li>
+            <li>开发更多的存储方式, 要实现以下方法</li>
+        </ol>
+    </div>
+    <h2 class="bottomBorder arguement">
+        public static function fork($params)
+        <span class="fontSize">启动异步任务</span>
+    </h2>
+    <div class="block">
+        <div class="box">
+            <div class="arguement bottomBorder">params<span>array</span></div>
+            <pre class="block">接收参数结构&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;回调方法,
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义参数,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;type&quot;&nbsp;:&nbsp;任务类型(<a href="#task">同计划任务回调结构中的&quot;type&quot;</a>),&nbsp;...}
+&nbsp;&nbsp;&nbsp;&nbsp;]
+}</pre>
         </div>
     </div>
 </div>

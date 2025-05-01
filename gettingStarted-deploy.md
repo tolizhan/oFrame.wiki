@@ -8,7 +8,7 @@
     <div class="block">
         <h4 class="arguement">测试部署</h4>
         <ol>
-            <li>部署一个php &gt;= 5.2的网络环境 <a href="helpManual-swoole">Swoole环境部署</a></li>
+            <li>部署一个php &gt;= 5.2的网络环境, <a href="helpManual-swoole">若需Swoole环境另见</a></li>
             <li>下载框架代码 <a href="https://github.com/tolizhan/oFrame/">https://github.com/tolizhan/oFrame/</a> 或 <a href="https://gitee.com/tolizhan/oFrame/">https://gitee.com/tolizhan/oFrame/</a></li>
             <li>解压到任意可访问的路径 <font color="red">Linux下 创建 /data 文件, 给 -R 可读写权限</font></li>
             <li>访问框架根目录, 显示界面并且没有红色报错便部署成功</li>
@@ -24,7 +24,7 @@
             <li>若为<a href="FAQ-issue#scaling">分布式架构</a>, 将各节点/data文件夹挂载到同一个目录</li>
             <li><font color="red">如没特殊需求, 以下三项可忽略</font></li>
             <li>框架可放在任意路径下,也可以改名,这里我们确定在&quot;/include/of&quot;</li>
-            <li>修改rootDir键值为strtr(substr(__FILE__, 0, -22), &#039;\\&#039;, &#039;/&#039;) <font color="red">目的是定义磁盘根路径到 &quot;/include/of&quot;</font></li>
+            <li>修改配置ofDir为&quot;/include/of&quot;, 修改rootDir键值为strtr(substr(__FILE__, 0, -22), &#039;\\&#039;, &#039;/&#039;) <font color="red">目的是定义磁盘根路径到 &quot;/include/of&quot;</font></li>
             <li>修改rootUrl键值 <font color="red">若rootDir为挂载路径, 将导致rootUrl自动计算出错, 此时需要指定</font></li>
         </ol>
         <h4 id="access" class="arguement">系统访问</h4>

@@ -46,9 +46,9 @@
         <li>
             <div class="arguement bottomBorder">mode<span>boolean, string, array</span></div>
             <pre class="block">
-false(默认)&nbsp;=&nbsp;同步提交
-true&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;无结果异步提交
-回调结构&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;异步回调符合&nbsp;of::callFunc&nbsp;结构(不能带递资源参数),&nbsp;接收响应结果
+false(默认)&nbsp;=&nbsp;同步请求
+true&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;无结果异步请求
+回调结构&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;异步请求回调符合&nbsp;of::callFunc&nbsp;结构(不能带资源参数),&nbsp;接收响应结果
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">若url为&quot;&quot;, 则仅触发回调不发生网络请求</font></pre>
         </li>
     </ul>

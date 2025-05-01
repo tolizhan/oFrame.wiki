@@ -108,11 +108,11 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;*&nbsp;of::loadClass&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载新类前调用&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="FAQ-architect#route">应用演示</a>
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;注册参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;filter&quot;&nbsp;:*匹配的类前缀触发回调
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;router&quot;&nbsp;:&nbsp;映射前缀,字符串=类前缀替换该字符串(第一个字符不为&quot;/&quot;时会把&quot;_&quot;替换为&quot;/&quot;做为寻类路径)
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;函数回调,不能与router共存
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;router&quot;&nbsp;:&nbsp;路由模式,&nbsp;映射前缀,字符串=类前缀替换该字符串(第一个字符不为&quot;/&quot;时会把&quot;_&quot;替换为&quot;/&quot;做为寻类路径)
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;回调模式,&nbsp;函数回调,不能与router共存
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&nbsp;回调参数,用[_]键指定触发参数位置
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;回调模式下生效&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;:&nbsp;类名
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&amp;代码,&nbsp;更改执行的代码,&nbsp;null=不更改
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&amp;路径,&nbsp;更改代码的路径,&nbsp;null=不更改
@@ -464,7 +464,7 @@ print_r($result);</pre>
 }
 4.&nbsp;含&quot;.&quot;的字符串,&nbsp;会从of::config中读取对应配置后按上述格式解析,&nbsp;配合<a href="gettingStarted-config#dynamic">动态配置</a>更灵活</pre>
                 <pre>
-//调用静态方法
+//调用函数
 $call&nbsp;=&nbsp;&#039;action&#039;;
 //调用静态方法
 $call&nbsp;=&nbsp;&#039;className::action&#039;;
@@ -485,8 +485,8 @@ $call&nbsp;=&nbsp;array(
 function&nbsp;action($a&nbsp;=&nbsp;&#039;a&#039;,&nbsp;$b&nbsp;=&nbsp;&#039;b&#039;,&nbsp;$c&nbsp;=&nbsp;&#039;c&#039;)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;$a,&nbsp;$b,&nbsp;$c;
 }
-of::callFunc(&#039;action&#039;,&nbsp;&#039;-&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//-bc
-of::callFunc(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//m-n
+of::callFunc(&#039;action&#039;,&nbsp;&#039;-&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//输出:&nbsp;-bc
+of::callFunc(array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//输出:&nbsp;m-n
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;action&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(&#039;m&#039;,&nbsp;&#039;_&#039;&nbsp;=&gt;&nbsp;0,&nbsp;&#039;n&#039;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&quot;_&quot;键为&quot;-&quot;参数的位置
 ),&nbsp;&#039;-&#039;);

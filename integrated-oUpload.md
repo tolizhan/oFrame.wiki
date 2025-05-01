@@ -54,7 +54,7 @@
                     file
                     <span class="fontSize">string</span>
                 </div>
-                (&quot;&quot;)指定带路径扩增名的文件,默认自动生成相同扩展的文件名
+                (&quot;&quot;)指定带路径扩增名的文件,默认自动生成相同扩展的文件名, 不能覆盖已存在文件
             </li>
             <li>
                 <div class="bottomBorder arguement">
@@ -198,7 +198,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;:&nbsp;1428613192753
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;},
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;3&quot;:&nbsp;&quot;/27/144219143014573902.txt&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//服务器响应数据,pagepath前缀
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;3&quot;:&nbsp;&quot;/27/144219143014573902.txt&quot;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//服务器响应数据,&nbsp;默认script返回OF_DATA之后的存储路径
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;4&quot;:&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;fileCount&quot;:&nbsp;0,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//剩余未上传个数
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;speed&quot;:&nbsp;2.772867244525547&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//平均速度&nbsp;kb/s
@@ -261,8 +261,8 @@
  -      &quot;uniqid&quot;  : 唯一区分值
  -      &quot;node&quot;    : 上传节点对象
  -      &quot;cancel&quot;  : 取消上传方法(文件ID(默认取消全部))
- -      &quot;upload&quot;  : 上传文件方法(文件ID(默认取消全部), 检查回调(false=默认尝试,true=上传))
- -      &quot;setting&quot; : 设置读取方法(读写值, 对应值(不写便是读取))
+ -      &quot;upload&quot;  : 上传文件方法(文件ID(默认上传全部), 检查回调(false=默认尝试,true=上传))
+ -      &quot;setting&quot; : 设置读取方法(读写值(支持&quot;配置信息, queueSize, 自定义值&quot;), 对应值(不写便是读取))
  -  }
 --&gt;</font><img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/integrated/oUpload_demo.jpg" class="right">
 &lt;input&nbsp;type=&quot;button&quot;&nbsp;value=&quot;打开oUpload&quot;&nbsp;id=&quot;oUpload&quot;&gt;

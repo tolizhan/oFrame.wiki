@@ -36,7 +36,6 @@
             <li>单点登录系统(负责帐号及权限管理) <a href="helpManual-sso">sso</a></li>
             <li>htmlLoad html共享(负责静态html实现include功能) <a href="gettingStarted-htmlTpl#htmlLoad">htmlLoad</a></li>
             <li>html模版引擎(负责无缝将html和php整合) <a href="gettingStarted-htmlTpl">htmlTpl</a></li>
-            <li>js数据填充工具(负责将数据动态填充到界面) <a href="integrated-oFill">oFill(仅演示, 正式使用Vue)</a></li>
             <li>接口规则验证(负责校验数据是否符合指定规矩) <a href="components-data">data::rule</a></li>
             <li>接口测试工具(负责接口单元测试) <a href="helpManual-tool">tool::check</a></li>
             <li>错误日志(负责记录前后端数据库的错误)<a href="gettingStarted-error">errorLog</a></li>
@@ -224,17 +223,17 @@ public&nbsp;function&nbsp;getMsgs()&nbsp;{
 }</pre>
         <h4 class="arguement">数据填充 /flow/view/index.html</h4>
         <pre>
-&lt;div&nbsp;id=&quot;ibox&quot;&nbsp;_style=&quot;&#039;display:&nbsp;none;&#039;&quot;&nbsp;class=&quot;ibox-content&quot;&gt;<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/demo_api.jpg" class="right">
+&lt;div&nbsp;id=&quot;ibox&quot;&nbsp;_style=&quot;&#039;display:&nbsp;none;&#039;&quot;&nbsp;class=&quot;ibox-content&quot;&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;name=&quot;list&quot;&nbsp;class=&quot;feed-activity-list&quot;&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class=&quot;feed-element&quot;&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;img&nbsp;name=&quot;img&quot;&nbsp;class=&quot;pull-left&nbsp;img-circle&quot;&nbsp;src=&quot;&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;v-for=&quot;item&nbsp;in&nbsp;list&quot;&nbsp;class=&quot;feed-element&quot;&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;img&nbsp;name=&quot;img&quot;&nbsp;class=&quot;pull-left&nbsp;img-circle&quot;&nbsp;:src=&quot;VIEW_URL&nbsp;+&nbsp;item.img&quot;&nbsp;src=&quot;img/a1.jpg&quot;&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&nbsp;class=&quot;media-body&nbsp;&quot;&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;small&nbsp;name=&quot;time&quot;&nbsp;class=&quot;pull-right&quot;&gt;&lt;/small&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;strong&nbsp;name=&quot;name&quot;&gt;&lt;/strong&gt;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;font&nbsp;name=&quot;title&quot;&gt;&lt;/font&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;small&nbsp;name=&quot;time&quot;&nbsp;class=&quot;pull-right&quot;&nbsp;v-text=&quot;item.msgs&quot;&gt;5分钟前&lt;/small&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;strong&nbsp;name=&quot;name&quot;&nbsp;v-text=&quot;item.name&quot;&gt;谨斯里&lt;/strong&gt;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;font&nbsp;name=&quot;title&quot;&nbsp;v-text=&quot;item.title&quot;&gt;上传了一个文件&lt;/font&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;small&nbsp;name=&quot;msgs&quot;&nbsp;class=&quot;text-muted&quot;&gt;&lt;/small&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;small&nbsp;name=&quot;msgs&quot;&nbsp;class=&quot;text-muted&quot;&nbsp;v-text=&quot;item.time&quot;&gt;2014.11.8&nbsp;12:22&lt;/small&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/gettingStarted/demo_api.jpg" class="right">
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;
 &lt;/div&gt;
@@ -244,14 +243,11 @@ public&nbsp;function&nbsp;getMsgs()&nbsp;{
 $.post(ROOT_URL&nbsp;+&nbsp;&#039;/flow/index.php?c=flow_ctrl_main&amp;a=getMsgs&amp;size=5&#039;,&nbsp;function&nbsp;(data)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;//标准响应结构
 &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(data.code&nbsp;===&nbsp;200)&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">利用 oFill 填充数据</font>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L.open(&#039;oFill&#039;)($(&#039;#ibox&#039;).show(),&nbsp;data.data,&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;:&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;fill&#039;&nbsp;:&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;img&#039;&nbsp;:&nbsp;function&nbsp;()&nbsp;{
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.value&nbsp;=&nbsp;VIEW_URL&nbsp;+&nbsp;this.value;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">利用 Vue 填充数据</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var&nbsp;app&nbsp;=&nbsp;new&nbsp;Vue({
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;el:&nbsp;$(&#039;#ibox&#039;).show().get(0),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list:&nbsp;data.data.list
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});
 &nbsp;&nbsp;&nbsp;&nbsp;}
