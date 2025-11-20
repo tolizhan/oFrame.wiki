@@ -68,6 +68,8 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;log_level&#039;&nbsp;=&gt;&nbsp;SWOOLE_LOG_WARNING,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//协程抢占式调度,&nbsp;默认false关闭,&nbsp;若为true对密集运算的协程更友好(需更多CPU资源)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;enable_preemptive_scheduler&#039;&nbsp;=&gt;&nbsp;false,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//清理1天内未发送请求的客户端
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;heartbeat_check_interval&#039;&nbsp;=&gt;&nbsp;43200,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最大数据包
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;package_max_length&#039;&nbsp;=&gt;&nbsp;ini_get(&#039;post_max_size&#039;)的字节数,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//更多参考<a href="https://wiki.swoole.com/zh-cn/#/server/setting">TCP/UDP</a>与<a href="https://wiki.swoole.com/zh-cn/#/http_server?id=%e9%85%8d%e7%bd%ae%e9%80%89%e9%a1%b9">HTTP</a>配置
@@ -213,12 +215,12 @@ swoole::fork($call,&nbsp;1,&nbsp;array(
         <div class="arguement bottomBorder">WebSocket应用开发</div>
         <pre class="box">
 1.&nbsp;WebSocket连接时先加载入口文件,&nbsp;需返回至少包含&quot;info&quot;的回调数组,&nbsp;{&quot;init&quot;&nbsp;:&nbsp;初始回调,&nbsp;&quot;info&quot;&nbsp;:&nbsp;信息回调,&nbsp;&quot;done&quot;&nbsp;:&nbsp;结束回调}
-2.&nbsp;回调符合框架回调结构,&nbsp;每个回调触发时接受一个数组参数,&nbsp;结构如下
+2.&nbsp;回调符合框架回调结构,&nbsp;每个回调触发时可正常读取连接时的参数(如:&nbsp;$_GET),&nbsp;同时接收一个数组参数,&nbsp;结构如下
 &nbsp;&nbsp;&nbsp;&nbsp;init({&quot;link&quot;&nbsp;:&nbsp;连接ID,&nbsp;&quot;resp&quot;&nbsp;:&nbsp;响应对象})
 &nbsp;&nbsp;&nbsp;&nbsp;info({&quot;link&quot;&nbsp;:&nbsp;连接ID,&nbsp;&quot;resp&quot;&nbsp;:&nbsp;响应对象,&nbsp;&quot;info&quot;&nbsp;:&nbsp;<a href="https://wiki.swoole.com/zh-cn/#/websocket_server?id=websocket%e6%95%b0%e6%8d%ae%e5%b8%a7%e5%b8%a7%e7%b1%bb">信息对象</a>})
 &nbsp;&nbsp;&nbsp;&nbsp;done({&quot;link&quot;&nbsp;:&nbsp;连接ID})
 3.&nbsp;响应对象包含两个方法
-&nbsp;&nbsp;&nbsp;&nbsp;push(string&nbsp;|&nbsp;array&nbsp;|&nbsp;信息对象&nbsp;$data)&nbsp;推送信息,&nbsp;数组参数转会为json,&nbsp;成功返回true,&nbsp;失败返回false
+&nbsp;&nbsp;&nbsp;&nbsp;push(string&nbsp;|&nbsp;array&nbsp;|&nbsp;信息对象&nbsp;$data,&nbsp;$code&nbsp;=&nbsp;<a href="https://wiki.swoole.com/zh-cn/#/websocket_server?id=%E6%95%B0%E6%8D%AE%E5%B8%A7%E7%B1%BB%E5%9E%8B">WEBSOCKET_OPCODE_TEXT</a>)&nbsp;推送信息,&nbsp;数组参数转会为json,&nbsp;成功返回true,&nbsp;失败返回false
 &nbsp;&nbsp;&nbsp;&nbsp;close()&nbsp;发送关闭帧并关闭连接,&nbsp;成功返回true,&nbsp;失败返回false
 4.&nbsp;支持文本ping&nbsp;pong帧处理,&nbsp;受open_websocket_ping_frame或open_websocket_pong_frame参数影响,&nbsp;自动响应数据
 &nbsp;&nbsp;&nbsp;&nbsp;{&quot;ping&quot;&nbsp;:&nbsp;&quot;pong&quot;,&nbsp;&quot;Ping&quot;&nbsp;:&nbsp;&quot;Pong&quot;,&nbsp;&quot;PING&quot;&nbsp;:&nbsp;&quot;PONG&quot;}

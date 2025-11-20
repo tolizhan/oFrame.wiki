@@ -99,13 +99,17 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;文件路径,&nbsp;默认&nbsp;代码触发文件
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;line&quot;&nbsp;:&nbsp;错误行数,&nbsp;默认&nbsp;代码触发行数
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;of::config&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载框架最新配置时触发,&nbsp;如:&nbsp;of::congif(xxx,&nbsp;yyy,&nbsp;4);
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;config&quot;&nbsp;:&amp;框架配置
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;of::dispatch&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;调度信息变化时调用
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;class&quot;&nbsp;&nbsp;:&nbsp;&amp;调度类名
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;action&quot;&nbsp;:&nbsp;&amp;调度方法
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;check&quot;&nbsp;&nbsp;:&nbsp;&amp;校验参数
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;*&nbsp;of::loadClass&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载新类前调用&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="FAQ-architect#route">应用演示</a>
+&nbsp;*&nbsp;of::loadClass&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载新类前调用
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;注册参数&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;filter&quot;&nbsp;:*匹配的类前缀触发回调
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;router&quot;&nbsp;:&nbsp;路由模式,&nbsp;映射前缀,字符串=类前缀替换该字符串(第一个字符不为&quot;/&quot;时会把&quot;_&quot;替换为&quot;/&quot;做为寻类路径)
@@ -191,6 +195,25 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;}
 &nbsp;*/</pre>
+        <pre>
+&lt;?php
+//演示通过&#039;of::loadClass&#039;事件生成一个新的事件
+of::event(&#039;of::loadClass&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;filter&#039;&nbsp;=&gt;&nbsp;&#039;of_base_com_timer&#039;,
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;function&nbsp;($params)&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//读取源代码
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;code&#039;]&nbsp;||&nbsp;$params[&#039;code&#039;]&nbsp;=&nbsp;file_get_contents(OF_DIR&nbsp;.&nbsp;&#039;/base/com/timer.php&#039;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//定位修改方法
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$temp&nbsp;=&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//定位到getCron方法
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;strpos($params[&#039;code&#039;],&nbsp;&#039;getCron()&nbsp;{&#039;),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//准备注入的事件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;of::event(__METHOD__,&nbsp;true,&nbsp;array(\&#039;cron\&#039;&nbsp;=&gt;&nbsp;&amp;$cron));&#039;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//将事件注入到return前的位置
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$params[&#039;code&#039;]&nbsp;=&nbsp;preg_replace(&quot;@^(.{{$temp[0]}}.*?)(return)@s&quot;,&nbsp;&quot;\${1}{$temp[1]}}\${2}&quot;,&nbsp;$params[&#039;code&#039;]);
+&nbsp;&nbsp;&nbsp;&nbsp;}
+));</pre>
     </div>
     <h2 id="link" class="bottomBorder arguement">
         of::link($name, $args, $code, $static = true)

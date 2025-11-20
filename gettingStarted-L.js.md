@@ -333,7 +333,7 @@ L.type(&#039;&#039;,&nbsp;true);&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;false</pre>
 &nbsp;*&nbsp;注意说明&nbsp;:
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">&#039;[].`&#039;是关键词,使用时前面加&#039;`&#039;, 如:&#039;m.a`.c&#039;代表m[&#039;a.c&#039;]</font>
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">&#039;[xxx]&#039;的值不存在时创建数组,&#039;.&#039;创建对象</font>
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">&#039;[]&#039;和&#039;.&#039;对数组和对象均适用,如:window.m = {&#039;c&#039; : []}; L.var(&#039;m[c].d&#039;, 5); 此时 m.c.d 等于 5;</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">&#039;[]&#039;和&#039;.&#039;对数组和对象均适用,如:window.m = {&#039;c&#039; : []}; L.val(&#039;m[c].d&#039;, 5); 此时 m.c.d 等于 5;</font>
 &nbsp;*&nbsp;返回结构&nbsp;:
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">读取时,返回读取数据,失败返回undefined</font>
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">赋值时,返回{&#039;obj&#039; : obj对象, &#039;val&#039; : val值, &#039;pos&#039; : pos位置的数据}对象, &#039;key&#039; : 最后一个键</font>

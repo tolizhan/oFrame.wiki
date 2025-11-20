@@ -55,7 +55,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-1&nbsp;&nbsp;&nbsp;=&nbsp;不计算页数,&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;默认&nbsp;=&nbsp;data是数组时为-1,&nbsp;sql时查询总长
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&nbsp;终端与服务的共享数据,&nbsp;默认={},&nbsp;<font color="red">此处为防注入数据(即:&quot;&#039;&quot; =&gt; &quot;\&#039;&quot;), 操作时请注意这一点</font>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;size&quot;&nbsp;&nbsp;&nbsp;:&nbsp;每页数据量,&nbsp;默认=_of.com.com::paging.size&nbsp;||&nbsp;10
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;size&quot;&nbsp;&nbsp;&nbsp;:&nbsp;每页数据量,&nbsp;默认=_of.com.com.paging.size&nbsp;||&nbsp;10
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">以下存在页头时生效</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;action&quot;&nbsp;:&nbsp;翻页动作html,&nbsp;默认=系统内部生成,&nbsp;<font color="red">具体参考高级分页-&gt;模版元素</font>
@@ -136,18 +136,23 @@ L.data(&#039;paging.before[]&#039;,&nbsp;function(type)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;false;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//阻止之后的回调及分页请求
 });
 </pre>
-        </div></li>
+            </div>
+        </li>
     </ul>
     <h2 class="bottomBorder arguement">
         分页安全
         <span class="fontSize">为了保证系统安全,增加分页授权概念,通过判断用户或简单验证是否允许访问分页</span>
     </h2>
     <div class="block">
-        <span class="arguement"> 配置 _of.com.com::paging.check 设置 </span>
+        <span class="arguement"> 配置 _of.com.com.paging.check 设置 </span>
         <div class="box">
             <div class="arguement bottomBorder">字符串<span>以@开头的字符串作为正则验证是否通过</span></div>
             <div class="arguement bottomBorder">系统回调<span>符合系统回调规范,接收参数为&quot;类名::方法名&quot;格式</span></div>
         </div>
+        <pre>
+//若使用框架的单点登录,&nbsp;如此配置可实现仅登录才能访问分页
+_of.com.com.paging.check&nbsp;=&nbsp;array(&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;of_base_sso_tool::user&#039;,&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(null,&nbsp;&#039;&#039;));
+</pre>
     </div>
     <h2 class="bottomBorder">
         分页演示
@@ -165,7 +170,7 @@ class&nbsp;class&nbsp;ctrl_test&nbsp;extends&nbsp;L&nbsp;{<img src="https://raw.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
 &nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;viewPaging()&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//生成默认分页模板
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;view-&gt;_pagingHtml&nbsp;=&nbsp;&amp;$this-&gt;paging();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;view-&gt;_pagingHtml&nbsp;=&nbsp;$this-&gt;paging();
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//加载分页视图层
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;display(&#039;/paging.html&#039;);
 &nbsp;&nbsp;&nbsp;&nbsp;}
@@ -174,7 +179,7 @@ class&nbsp;class&nbsp;ctrl_test&nbsp;extends&nbsp;L&nbsp;{<img src="https://raw.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;描述&nbsp;:&nbsp;<font color="red">该方法更合适放在模型层, 这里重点演示</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">通过 echo $this-&gt;paging() 输出分页</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">$params 接收初始化与js共享参数</font>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">默认方法名须以paging结尾, 受配置_of.com.com::paging.check影响</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">默认方法名须以paging结尾, 受配置_of.com.com.paging.check影响</font>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*/
 &nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;function&nbsp;paging(<font color="red">$params</font>&nbsp;=&nbsp;array())&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$sql&nbsp;=&nbsp;&#039;SELECT

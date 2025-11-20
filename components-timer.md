@@ -26,7 +26,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;:&nbsp;执行时间,&nbsp;五年内秒数=xx后秒执行,&nbsp;其它=指定时间
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;框架标准的回调&nbsp;<font color="red">接收 &quot;自身&quot; 数组做系统参数,可以修改其变量,如try,达到定时执行效果 </font>
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大值,&nbsp;[]=指定并发ID(最小值1)
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;try&quot;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;默认[],&nbsp;如:[60,&nbsp;100,&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;try&quot;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;&quot;call&quot;返回false时会隔首个数字秒后重试,&nbsp;默认[],&nbsp;如:[60,&nbsp;100,&nbsp;...]
 
 &nbsp;&nbsp;&nbsp;&nbsp;#单子任务,&nbsp;taskObj返回任务对象
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;框架标准的回调
@@ -52,7 +52,7 @@
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#096;time&#096;&nbsp;int(11)&nbsp;NOT&nbsp;NULL&nbsp;DEFAULT&nbsp;&#039;0&#039;&nbsp;COMMENT&nbsp;&#039;执行时间戳&#039;,
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#096;task&#096;&nbsp;mediumtext&nbsp;NOT&nbsp;NULL&nbsp;COMMENT&nbsp;&#039;存储调用数据{&quot;call&quot;:回调结构,&quot;try&quot;:尝试次数}&#039;,
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PRIMARY&nbsp;KEY&nbsp;(&#096;hash&#096;),
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;&#096;根据时间查询执行范围&#096;&nbsp;(&#096;time&#096;)&nbsp;USING&nbsp;BTREE
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KEY&nbsp;&#096;idx_time&#096;&nbsp;(&#096;time&#096;)&nbsp;USING&nbsp;BTREE
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;ENGINE=InnoDB&nbsp;DEFAULT&nbsp;CHARSET=utf8mb4&nbsp;COMMENT=&#039;框架计划任务存储列表&#039;;
 &nbsp;*/
 of_base_com_timer::task(array(
@@ -243,32 +243,37 @@ print_r(of_base_com_timer::data(null,&nbsp;true,&nbsp;&#039;/&#039;&nbsp;.&nbsp;
 &lt;?php
 /**
 &nbsp;*&nbsp;type为1时&nbsp;:&nbsp;并发的任务&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;任务ID&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;任务ID&nbsp;:&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;统一回调结构
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;list&quot;&nbsp;:&nbsp;运行的任务列表&nbsp;{
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;并发ID&nbsp;:&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;datetime&quot;&nbsp;&nbsp;:&nbsp;任务启动时间
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;timestamp&quot;&nbsp;:&nbsp;任务启动时间戳
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;:&nbsp;任务启动时间戳
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;}
 &nbsp;*&nbsp;type为2时&nbsp;:&nbsp;分布定时器&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;节点名称&nbsp;:&nbsp;{}
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;节点名称&nbsp;:&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nodeAddr&quot;&nbsp;:&nbsp;节点IP地址
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nodeTime&quot;&nbsp;:&nbsp;启动时间,&nbsp;<font color="red">若出现与部署时间差距较大, 可能是当前主机的系统异常重启</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nodeSort&quot;&nbsp;:&nbsp;在返回列表中的位置,&nbsp;从0开始
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;sortTime&quot;&nbsp;:&nbsp;排序时间,&nbsp;每次nodeSort变更时更新,&nbsp;<font color="red">若出现与nodeTime差距较大, 可能是其它节点或&quot;_ofSelf&quot;服务异常</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;prevSort&quot;&nbsp;:&nbsp;列表位置变更前的位置,&nbsp;未变更为-1,&nbsp;<font color="red">若出现比nodeSort小的情况, 可能是_ofSelf的K-V被第三方改写的问题</font>
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;}
 &nbsp;*&nbsp;type为4时&nbsp;:&nbsp;获取当前任务,&nbsp;null=当前不在异步中,&nbsp;array={
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;task&quot;&nbsp;:&nbsp;同task任务参数
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cArg&quot;&nbsp;:&nbsp;并发参数,&nbsp;数组=启动并发&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:o回调唯一值,&nbsp;并发时存在
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:o并发ID,&nbsp;从1开始,&nbsp;并发时存在
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:o数据回传标识,&nbsp;存在时标识回传,&nbsp;子任务存在
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;任务类型,&nbsp;1=定时器,&nbsp;2=静态任务,&nbsp;4=动态任务,&nbsp;8=单子任务,&nbsp;16=多子任务
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;task&quot;&nbsp;:&nbsp;同task任务参数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cArg&quot;&nbsp;:&nbsp;并发参数,&nbsp;数组=启动并发&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cMd5&quot;&nbsp;:o回调唯一值,&nbsp;并发时存在
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cCid&quot;&nbsp;:o并发ID,&nbsp;从1开始,&nbsp;并发时存在
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:o数据回传标识,&nbsp;存在时标识回传,&nbsp;子任务存在
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;任务类型,&nbsp;1=定时器,&nbsp;2=静态任务,&nbsp;4=动态任务,&nbsp;8=单子任务,&nbsp;16=多子任务
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;}
 &nbsp;*&nbsp;type其它时&nbsp;:&nbsp;如1|2|4为7时&nbsp;{
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;concurrent&quot;&nbsp;&nbsp;:&nbsp;type为1的结构,
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;taskTrigger&quot;&nbsp;:&nbsp;type为2的结构,
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nowTaskInfo&quot;&nbsp;:&nbsp;type为4的结构
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;concurrent&quot;&nbsp;&nbsp;:&nbsp;type为1的结构,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;taskTrigger&quot;&nbsp;:&nbsp;type为2的结构,
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;nowTaskInfo&quot;&nbsp;:&nbsp;type为4的结构
 &nbsp;*&nbsp;}
 &nbsp;*/
 print_r(of_base_com_timer::info(7));
@@ -290,8 +295,7 @@ print_r(of_base_com_timer::info(7));
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[1]&nbsp;=&gt;&nbsp;Array
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[datetime]&nbsp;=&gt;&nbsp;2023-12-11&nbsp;17:19:00
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[timestamp]&nbsp;=&gt;&nbsp;1702286340
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[time]&nbsp;=&gt;&nbsp;1702286340
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
@@ -300,7 +304,11 @@ print_r(of_base_com_timer::info(7));
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[da3c61c0c3bd31efcb4c17d5b2d754d5]&nbsp;=&gt;&nbsp;Array
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(
-&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[time]&nbsp;=&gt;&nbsp;1702286078
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[nodeAddr]&nbsp;=&gt;&nbsp;127.0.0.1
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[nodeTime]&nbsp;=&gt;&nbsp;1702286078
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[nodeSort]&nbsp;=&gt;&nbsp;0
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[sortTime]&nbsp;=&gt;&nbsp;1702286078
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[prevSort]&nbsp;=&gt;&nbsp;-1
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[nowTaskInfo]&nbsp;=&gt;&nbsp;Array
@@ -367,21 +375,18 @@ print_r(of_base_com_timer::info(7));
             </li>
             <li>开发更多的存储方式, 要实现以下方法</li>
         </ol>
-    </div>
-    <h2 class="bottomBorder arguement">
-        public static function fork($params)
-        <span class="fontSize">启动异步任务</span>
-    </h2>
-    <div class="block">
-        <div class="box">
-            <div class="arguement bottomBorder">params<span>array</span></div>
-            <pre class="block">接收参数结构&nbsp;{
+        <h4 class="arguement bottomBorder">public static function fork($params)<span>启动异步任务</span></h4>
+        <div class="block">
+            <div class="box">
+                <div class="arguement bottomBorder">params<span>array</span></div>
+                <pre class="block">接收参数结构&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;asCall&quot;&nbsp;:&nbsp;回调方法,
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;params&quot;&nbsp;:&nbsp;[
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义参数,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&quot;type&quot;&nbsp;:&nbsp;任务类型(<a href="#task">同计划任务回调结构中的&quot;type&quot;</a>),&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;]
 }</pre>
+            </div>
         </div>
     </div>
 </div>

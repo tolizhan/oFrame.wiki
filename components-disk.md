@@ -82,18 +82,26 @@ while&nbsp;(of_base_com_disk::each($path,&nbsp;$data,&nbsp;true))&nbsp;{&nbsp;&n
 }</pre>
     </div>
     <h2 class="bottomBorder arguement">
-        of_base_com_disk::none($path)
-        <span class="fontSize">判断文件夹是否为空</span>
+        of_base_com_disk::none($path, $mode = 3)
+        <span class="fontSize">判断磁盘路径是否为空</span>
     </h2>
     <ul class="block">
         <li>
             <div class="arguement bottomBorder">path<span>string</span></div>
-            磁盘目录
+            磁盘路径
+        </li>
+        <li>
+            <div class="arguement bottomBorder">mode<span>int</span></div>
+            对比模式, 0=不对比, 默认3(1+2)=判断文件夹是否为空
         </li>
     </ul>
     <div class="block">
         <pre>
 &lt;?php
+/*
+&nbsp;*&nbsp;mode为0时&nbsp;:&nbsp;1=路径不存在,&nbsp;2=空文件夹,&nbsp;4=空文件,&nbsp;8=非空文件夹,&nbsp;16=非空文件
+&nbsp;*&nbsp;mode非0时&nbsp;:&nbsp;返回布尔结果,&nbsp;如&nbsp;3时路径不存在或文件夹为空时返回true
+&nbsp;*/
 of_base_com_disk::none(&#039;C:/windows/temp&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//true=不存在或空文件夹,&nbsp;false=非空文件夹</pre>
     </div>
     <h2 class="bottomBorder arguement">

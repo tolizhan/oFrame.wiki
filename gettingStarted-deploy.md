@@ -41,7 +41,7 @@
                 <font color="red">(注意删除新版中不存在的文件)</font>
             </li>
             <li>查看旧版到新版本号的变更日志 changelog.txt</li>
-            <li>按照日志中&quot;-&quot;开头的变化从低到高版升级当前系统</li>
+            <li>按照日志中&quot;-&quot;开头的不兼容点, 从低到高版升级当前系统</li>
         </ol>
     </div>
     <h2 class="bottomBorder arguement">

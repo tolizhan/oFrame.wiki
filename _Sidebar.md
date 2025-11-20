@@ -38,12 +38,12 @@
             <li><a href="components-hParse"><span>HTML解析</span><br><span>使php可以用jQuery方式来操作html字符串</span></a></li>
             <li><a href="components-csv"><span>CSV 操作</span><br><span>对csv生成及解析的封装</span></a></li>
             <li><a href="components-kv"><span>Key-Value</span><br><span>K-V 数据存储</span></a></li>
-            <li><a href="components-mq"><span>消息队列</span><br><span>消息队列封装</span></a></li>
-            <li><a href="components-timer"><span>计划任务</span><br><span>定时异步执行函数</span></a></li>
             <li><a href="components-disk"><span>磁盘封装</span><br><span>关于磁盘操作的方法</span></a></li>
             <li><a href="components-net"><span>网络封装</span><br><span>关于网络通信的方法</span></a></li>
             <li><a href="components-str"><span>文本封装</span><br><span>关于字符串的操作方法</span></a></li>
             <li><a href="components-data"><span>数据封装</span><br><span>关于数据结构的操作方法</span></a></li>
+            <li><a href="components-timer"><span>计划任务</span><br><span>定时异步执行函数</span></a></li>
+            <li><a href="components-mq"><span>消息队列</span><br><span>消息队列封装</span></a></li>
         </ul>
     </li>
     <li>

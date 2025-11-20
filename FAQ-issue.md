@@ -85,6 +85,19 @@ of_base_com_net::request(URL);</pre>
         三, 上述无效时, 添加&quot;调试代码&quot;, 记录每个节点位置, 再分析排查
         <pre>linux&nbsp;查看异步进程&nbsp;printf&nbsp;&#039;%b\n\n&#039;&nbsp;$(ps&nbsp;aux&nbsp;--sort&nbsp;-rss&nbsp;|&nbsp;grep&nbsp;\\.php&nbsp;|&nbsp;sed&nbsp;&#039;s/&nbsp;/%20/g;s/%/\\x/g&#039;)</pre>
     </div>
+    <h2 class="bottomBorder">
+        如何发现潜在问题
+    </h2>
+    <div class="block">
+        <img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/FAQ/issue_perf.png" width="100%">
+        <ol>
+            <li>打开 <a href="FAQ-management">计划任务控制台</a>, 检查如上页面信息</li>
+            <li>&quot;_ofSelf&quot;K-V服务负载过高: 如果控制台页面加载速度慢(如concurrent&lt;10000时, 加载时间&gt;1s为慢), 那么可检查CPU或慢日志</li>
+            <li>&quot;_ofSelf&quot;K-V服务异常改写: 若prevSort比nodeSort数字小且不为-1, 可能是_ofSelf的K-V被第三系统改写的问题</li>
+            <li>系统异常重启: 若nodeTime与部署时间差距较大, 可能是当前主机的系统异常重启</li>
+            <li>分布环境异常: 若sortTime与nodeTime差距较大, 可能是其它节点或&quot;_ofSelf&quot;服务异常</li>
+        </ol>
+    </div>
     <h2 id="scaling" class="bottomBorder">
         如何提升系统性能
     </h2>
@@ -92,11 +105,11 @@ of_base_com_net::request(URL);</pre>
         <ol>
             <li>配置多个系统副本, OF_DATA目录共享, <a href="gettingStarted-config#ofConfig">配置 &quot;_of.nodeName&quot; 区分不同副本</a></li>
             <li>将所有 <a href="components-kv">kv 配置成非files模式</a>, 如redis分布式模式, 注意 default 和 _ofSelf 有默认配置</li>
-            <li>切换数据锁, 如<a href="components-data#lock">切到swooleRedis 配置_of.com.data.lock 挂载多个磁盘</a></li>
+            <li>切换数据锁, 如<a href="components-data#lock">配置 _of.com.data.lock 挂载多个磁盘</a></li>
             <li>使用分布式数据库, 如<a href="gettingStarted-deploy#db">TIDB</a></li>
             <li>消息队列使用非MySQL方式, 如<a href="components-mq">redis方式</a></li>
             <li>减少不必要 SESSION 生成, 如serv层的API, 可以<a href="helpManual-session">通过 _of.session.autoStart 配置</a></li>
-            <li>SESSION切到非files模式, 如kv<a href="components-data#lock">(依赖数据锁)</a>或db(不依赖磁盘), 最好用cookie绑定将files分布式独立存储</li>
+            <li>SESSION切到非files模式, 如kv<a href="components-data#lock">(依赖数据锁)</a>或db(不依赖磁盘), 也可用cookie绑定将files分布式独立存储</li>
             <li>动态计划任务切换到db模式, <a href="components-timer">配置_of.com.timer.task</a></li>
         </ol>
         <pre class="box">
