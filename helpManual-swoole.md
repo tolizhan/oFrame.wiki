@@ -140,7 +140,7 @@ pcntl_signal(15,&nbsp;SIG_DFL);
 //检查信号
 pcntl_signal_dispatch();
 </pre>
-        <div class="arguement bottomBorder">&amp;swoole::data($name, $data = array()) 进程内共享数据</div>
+        <div class="arguement bottomBorder">&amp;swoole::data($name, $data = array(), $time = 86400) 进程内共享数据</div>
         <ul class="box">
             <li>
                 <div class="arguement bottomBorder">name<span>string</span></div>
@@ -148,7 +148,11 @@ pcntl_signal_dispatch();
             </li>
             <li>
                 <div class="arguement bottomBorder">data<span>array</span></div>
-                初始数据, 默认空数组
+                初始数据, 默认[]=创建(data首次默认值, time每次都生效), true=读取, false=删除
+            </li>
+            <li>
+                <div class="arguement bottomBorder">time<span>int</span></div>
+                过期时间, data为数组时生效, 默认86400=一天有效, 0=永不过期
             </li>
         </ul>
         <pre>
@@ -162,7 +166,8 @@ $data&nbsp;=&nbsp;&amp;swoole::data(&#039;test&#039;,&nbsp;array(&#039;init&#039
         <ul class="box">
             <li>
                 <div class="arguement bottomBorder">call<span>callback</span></div>
-                符合框架回调结构, 包含协程逻辑, 可以是匿名函数
+                符合框架回调结构, 包含协程逻辑
+                <font color="red">回调中调用of::dispatch()返回{&quot;class&quot; : &quot;swoole&quot;, &quot;action&quot; : &quot;fork&quot;}数组</font>
             </li>
             <li>
                 <div class="arguement bottomBorder">mode<span>int</span></div>

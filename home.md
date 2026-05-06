@@ -104,6 +104,14 @@
     </h2>
     <ul class="block">
         <li>Edgar tolizhan@gmail.com</li>
+        <li>Don liziyu@gmail.com</li>
+        <li>Ace qq934740389@gmail.com</li>
+        <li>Arkewoo 8426406@qq.com</li>
+        <li>Barlow Liu toxingwang@gmail.com</li>
+        <li>Leez 709529151@qq.com</li>
+        <li>Lishichen lishichen0530@gmail.com</li>
+        <li>Zoro zhuyh1419@gmail.com</li>
+        <li>Zzstudy 949727925@qq.com</li>
     </ul>
     <h2 class="bottomBorder">
         许可协议

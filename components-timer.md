@@ -26,14 +26,24 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;time&quot;&nbsp;:&nbsp;执行时间,&nbsp;五年内秒数=xx后秒执行,&nbsp;其它=指定时间
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;框架标准的回调&nbsp;<font color="red">接收 &quot;自身&quot; 数组做系统参数,可以修改其变量,如try,达到定时执行效果 </font>
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;并发数量,&nbsp;0=不设置,&nbsp;n=最大值,&nbsp;[]=指定并发ID(最小值1)
-&nbsp;&nbsp;&nbsp;&nbsp;&quot;try&quot;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;&quot;call&quot;返回false时会隔首个数字秒后重试,&nbsp;默认[],&nbsp;如:[60,&nbsp;100,&nbsp;...]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;try&quot;&nbsp;&nbsp;:&nbsp;尝试相隔秒数,&nbsp;&quot;call&quot;返回false时会隔首个数字秒后重试,&nbsp;默认[],&nbsp;如:[60,&nbsp;100,&nbsp;...],
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;logs&quot;&nbsp;:&nbsp;调试日志,&nbsp;默认关闭,&nbsp;参考<a href="#log">#开启调试日志.data参数设置</a>,&nbsp;数字=&quot;#开启调试日志.data.mode&quot;参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="red">注意: 未指定&quot;cNum&quot;时须指定&quot;#开启调试日志.data.mark&quot;才能生效</font>
 
 &nbsp;&nbsp;&nbsp;&nbsp;#单子任务,&nbsp;taskObj返回任务对象
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;框架标准的回调
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;logs&quot;&nbsp;:&nbsp;调试日志,&nbsp;默认关闭,&nbsp;设置时须指定mark&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:&nbsp;调试标识,&nbsp;确保同一时间为唯一值,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;}
 
 &nbsp;&nbsp;&nbsp;&nbsp;#多子任务,&nbsp;taskObj返回&nbsp;{任务标识&nbsp;:&nbsp;任务对象,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;list&quot;&nbsp;:&nbsp;任务列表&nbsp;{任务标识&nbsp;:&nbsp;框架回调结构,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;cNum&quot;&nbsp;:&nbsp;最大并行任务数量
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;logs&quot;&nbsp;:&nbsp;调试日志,&nbsp;默认关闭,&nbsp;设置时须指定mark&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:&nbsp;调试标识,&nbsp;确保同一时间为唯一值,&nbsp;单个子任务的调试标识为&nbsp;&quot;调试标识.任务标识&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </div>
         <div class="box">
@@ -125,7 +135,7 @@ foreach&nbsp;($list&nbsp;as&nbsp;$k&nbsp;=&gt;&nbsp;&amp;$v)&nbsp;{
     <div class="block">
         <pre>
 &lt;?php
-/**
+/**<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/components/timer_cronLogs.png" style="height: 300px; float: right;">
 &nbsp;*&nbsp;<font color="red">OF_URL/index.php?c=of_base_com_timer 激活计划任务</font>
 &nbsp;*&nbsp;<font color="red">call 与 try 参考 of_base_com_timer::task 动态计划任务</font>
 &nbsp;*&nbsp;<font color="red">time 参数 符合 linux crontab 语法定义, &quot;* * * * *&quot; 分 时 日 月 星期(0-6 0为星期日)</font>
@@ -142,14 +152,15 @@ foreach&nbsp;($list&nbsp;as&nbsp;$k&nbsp;=&gt;&nbsp;&amp;$v)&nbsp;{
 &nbsp;*&nbsp;&quot;0&nbsp;20-7/2&nbsp;*&nbsp;*&nbsp;*&quot;&nbsp;晚上8点到早上7点之间,&nbsp;每隔2小时执行
 &nbsp;*/
 return&nbsp;array(
-&nbsp;&nbsp;&nbsp;&nbsp;array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//可以定义键值
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;time&#039;&nbsp;=&gt;&nbsp;&#039;*/2&nbsp;*/5,1,*,14-30/3&nbsp;*&nbsp;*&nbsp;1&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//符合&nbsp;linux&nbsp;crontab&nbsp;语法定义
+&nbsp;&nbsp;&nbsp;&nbsp;array(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//可以定义键值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;time&#039;&nbsp;=&gt;&nbsp;&#039;*/2&nbsp;*/5,1,*,14-30/3&nbsp;*&nbsp;*&nbsp;1&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//符合&nbsp;linux&nbsp;crontab&nbsp;语法定义
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;=&gt;&nbsp;array(
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;demo_ofControllers::cc&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//回调方法,返回&nbsp;false&nbsp;认为失败
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(&#039;自定义参数1&#039;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义参数,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;asCall&#039;&nbsp;=&gt;&nbsp;&#039;demo_ofControllers::cc&#039;,&nbsp;&nbsp;&nbsp;//回调方法,返回&nbsp;false&nbsp;认为失败
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;params&#039;&nbsp;=&gt;&nbsp;array(&#039;自定义参数1&#039;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//自定义参数,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;),
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;=&gt;&nbsp;3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//有且仅有3个并发一起执行
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;try&#039;&nbsp;&nbsp;=&gt;&nbsp;array(60,&nbsp;120,&nbsp;300)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;cNum&#039;&nbsp;=&gt;&nbsp;3,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//有且仅有3个并发一起执行
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;try&#039;&nbsp;&nbsp;=&gt;&nbsp;array(60,&nbsp;120,&nbsp;300),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;logs&#039;&nbsp;=&gt;&nbsp;1,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//调试日志,&nbsp;默认关闭,&nbsp;参考<a href="#normal">#动态任务</a>
 &nbsp;&nbsp;&nbsp;&nbsp;)
 );
 </pre>
@@ -361,6 +372,60 @@ print_r(of_base_com_timer::info(7));
             <div class="arguement bottomBorder">返回</div>
             <pre class="block">true=有变动,&nbsp;false=未变动</pre>
         </div>
+    </div>
+    <h2 id="log" class="bottomBorder arguement">
+        of_base_com_timer::log($name, $data = array())
+        <span class="fontSize">记录调试信息</span>
+    </h2>
+    <div class="block">
+        <div class="box">
+            <pre class="block prettyprint prettyprinted">
+#开启调试日志
+name&nbsp;:&nbsp;固定null
+data&nbsp;:&nbsp;调试参数,&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;mark&quot;&nbsp;:&nbsp;调试标识,&nbsp;唯一字符串,&nbsp;并发任务下默认为&nbsp;&quot;{$cArg[&#039;cMd5&#039;]}.{$cArg[&#039;cCid&#039;]}&quot;,&nbsp;非并发未指定该值不生效,&nbsp;<font color="red">如图进入控制台中输入&quot;mark&quot;查询</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;addr&quot;&nbsp;:&nbsp;服务器IP,&nbsp;默认&nbsp;$_SERVER[&#039;SERVER_ADDR&#039;]
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;mode&quot;&nbsp;:&nbsp;调试模式,&nbsp;默认&nbsp;1=自动日志,&nbsp;2=回溯日志,&nbsp;3=1|2日志
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;size&quot;&nbsp;:&nbsp;调用深度,&nbsp;默认&nbsp;1&nbsp;-&nbsp;count(debug_backtrace()),&nbsp;会删掉trace后几位的回溯
+&nbsp;&nbsp;&nbsp;&nbsp;&quot;call&quot;&nbsp;:&nbsp;日志回调,&nbsp;每次添加日志时会回调,&nbsp;默认&nbsp;null,&nbsp;回调参数结构&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;:&nbsp;调试名称,&nbsp;本次调用的名称,&nbsp;一个字符串,&nbsp;&quot;.&quot;为用户定义,&nbsp;&quot;_&quot;为系统定义,&nbsp;其它为自动日志
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;logs&quot;&nbsp;:&amp;调试日志&nbsp;{<img src="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/img/components/timer_traceLogs.png" style="height: 300px; float: right;">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;debug&quot;&nbsp;:&nbsp;调试数据&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;调试名称&nbsp;:&nbsp;每次调用将对应名称记录移到日志最后&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;count&quot;&nbsp;&nbsp;&nbsp;:&nbsp;调用次数,&nbsp;每次调用相同名称会累加,&nbsp;1=首次调用
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;memory&quot;&nbsp;&nbsp;:&nbsp;内存占用,&nbsp;示例:&nbsp;2M
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;timeout&quot;&nbsp;:&nbsp;执行超时,&nbsp;ini_get(&#039;max_execution_time&#039;)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;logTime&quot;&nbsp;:&nbsp;调试时间,&nbsp;示例:&nbsp;2018-01-01&nbsp;00:00:00
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;logData&quot;&nbsp;:&nbsp;调试数据,&nbsp;建议是数组
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;trace&quot;&nbsp;:&nbsp;调用回溯&nbsp;{}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
+}
+
+#记录调试日志
+name&nbsp;:&nbsp;调试名称,
+&nbsp;&nbsp;&nbsp;&nbsp;str=用户级,&nbsp;每次调用将对应名称前面加&quot;.&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;arr=系统级[调试名称],&nbsp;原样记录,&nbsp;可作特定功能使用,&nbsp;建议前缀使用&quot;_&quot;
+data&nbsp;:&nbsp;调试数据,&nbsp;建议是数组,&nbsp;会记录到对应名称的日志中</pre>
+        </div>
+        <div class="box">开启中返回调试标识, 未开启或二次开启返回null</div>
+        <pre>
+&lt;?php
+//开启调试日志
+$mark&nbsp;=&nbsp;of_base_com_timer::log(null,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;mark&#039;&nbsp;=&gt;&nbsp;&#039;testMark&#039;,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//<font color="red">确保同一时间为唯一值, 最后一次更新后一天过期</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;call&#039;&nbsp;=&gt;&nbsp;function&nbsp;($params)&nbsp;{print_r($params);},&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//$params.logs.debug._init.logData&nbsp;可查看启动参数
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;mode&#039;&nbsp;=&gt;&nbsp;1&nbsp;|&nbsp;2
+));
+var_dump($mark);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//输出&nbsp;testMark
+
+//记录调试日志
+$temp&nbsp;=&nbsp;of_base_com_timer::log(&#039;abc&#039;,&nbsp;array(
+&nbsp;&nbsp;&nbsp;&nbsp;&#039;data&#039;&nbsp;=&gt;&nbsp;array(&#039;testData&#039;)
+));
+var_dump($temp);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//输出&nbsp;testMark</pre>
     </div>
     <h2 class="bottomBorder arguement">
         二次开发

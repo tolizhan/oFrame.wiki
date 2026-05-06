@@ -94,10 +94,13 @@ of::config(&#039;<font color="red">_of</font>.xx.cc&#039;);&nbsp;&nbsp;&nbsp;&nb
 &nbsp;*&nbsp;of::halt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;代码执行结束后回调
 &nbsp;*&nbsp;of::error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;自定义异常或错误
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;对象=异常对象,&nbsp;数组=指定错误&nbsp;{
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;memo&quot;&nbsp;:&nbsp;作备忘录,&nbsp;默认&nbsp;false=正常抛出错误,&nbsp;true=不算错误仅存日志
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;错误类型,&nbsp;字符串类型,&nbsp;默认&nbsp;自动判断
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;错误代码,&nbsp;默认&nbsp;E_USER_NOTICE
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误描述,&nbsp;默认&nbsp;&quot;Unknown&nbsp;error&quot;
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;文件路径,&nbsp;默认&nbsp;代码触发文件
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;line&quot;&nbsp;:&nbsp;错误行数,&nbsp;默认&nbsp;代码触发行数
+&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;uuid&quot;&nbsp;:&nbsp;错误标识
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 &nbsp;*&nbsp;of::config&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加载框架最新配置时触发,&nbsp;如:&nbsp;of::congif(xxx,&nbsp;yyy,&nbsp;4);
 &nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;触发参数&nbsp;:&nbsp;{
@@ -239,6 +242,35 @@ of::event(&#039;of::loadClass&#039;,&nbsp;array(
             </li>
         </ul>
     </div>
+    <h2 class="bottomBorder arguement">
+        of::error($data = true, $info = null)
+        <span class="fontSize">记录最后一次错误</span>
+    </h2>
+    <div class="block">
+        <div class="box">
+            <div class="arguement bottomBorder">参数使用说明</div>
+            <pre class="block">
+描述&nbsp;:&nbsp;记录最后一次错误
+参数&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;#自定义错误(布尔|对象|数组)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;默认true=读取错误,&nbsp;false=删除错误,&nbsp;对象=异常对象,&nbsp;数组=指定错误&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;memo&quot;&nbsp;:&nbsp;作备忘录,&nbsp;默认&nbsp;false=正常抛出错误,&nbsp;true=不算错误仅存日志,&nbsp;str=相当{&quot;memo&quot;:true,&quot;type&quot;:str}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;&nbsp;:&nbsp;错误类型,&nbsp;字符串类型,&nbsp;默认&nbsp;自动判断
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;code&quot;&nbsp;:&nbsp;错误代码,&nbsp;默认&nbsp;E_USER_NOTICE
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误描述,&nbsp;默认&nbsp;&quot;Unknown&nbsp;error&quot;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;file&quot;&nbsp;:&nbsp;文件路径,&nbsp;默认&nbsp;代码触发文件
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;line&quot;&nbsp;:&nbsp;错误行数,&nbsp;默认&nbsp;代码触发行数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+
+&nbsp;&nbsp;&nbsp;&nbsp;#接管错误处理(xxx,&nbsp;布尔)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info=true时,&nbsp;接管错误,&nbsp;传框架回调结构,&nbsp;接收&quot;指定错误|异常对象|null结束&quot;参数
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;还可以通过重新设置&#039;of::halt&#039;,&nbsp;&#039;of_db::error&#039;及内置错误异常来更深入处理错误
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info=false时,&nbsp;直接存储错误,&nbsp;符合自定义错误数组格式
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;通过接管错误回调处理后,&nbsp;调用of::error(自定义错误数组格式,&nbsp;false)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;info&nbsp;:&nbsp;true=接管错误处理,&nbsp;false=直接存储错误</pre>
+        </div>
+    </div>
     <h2 id="work" class="bottomBorder arguement">
         of::work($code, $info = &#039;&#039;, $data = array())
         <span class="fontSize">管理工作流程</span>
@@ -375,7 +407,7 @@ $result&nbsp;=&nbsp;of::work(null,&nbsp;function&nbsp;($params)&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;trigger_error(&#039;产生一个错误&#039;);
 &nbsp;&nbsp;&nbsp;&nbsp;//无错误返回&nbsp;null,&nbsp;否则返回&nbsp;{&quot;code&quot;&nbsp;:&nbsp;编码,&nbsp;&quot;info&quot;&nbsp;:&nbsp;错误,&nbsp;&quot;file&quot;&nbsp;:&nbsp;路径,&nbsp;&quot;line&quot;&nbsp;:&nbsp;行数,&nbsp;...}
 &nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;&#039;是否产生错误:&nbsp;&#039;,&nbsp;of::work(&#039;error&#039;)&nbsp;?&nbsp;&#039;是&#039;&nbsp;:&nbsp;&#039;否&#039;,&nbsp;&quot;&amp;ltbr&amp;gt\n&quot;;
-&nbsp;&nbsp;&nbsp;&nbsp;//清除当前工作错误
+&nbsp;&nbsp;&nbsp;&nbsp;//清除当前工作错误,&nbsp;<font color="red">of::error(bool)等同of::work(&#039;error&#039;,bool)</font>
 &nbsp;&nbsp;&nbsp;&nbsp;of::work(&#039;error&#039;,&nbsp;false);
 
 &nbsp;&nbsp;&nbsp;&nbsp;//添加延迟调用到工作结束前(依然在事务中)
