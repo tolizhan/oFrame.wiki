@@ -163,7 +163,7 @@ L::get(&#039;a.c&#039;,&nbsp;&#039;none&#039;)&nbsp;===&nbsp;&#039;none&#039;;
                 </div>
             </div>
         </li>
-        <li> <span class="arguement"> cookie($name, $value = null, $expire = null, $path = &#039;/&#039;, $domain = null, $secure = false, $httpOnly = false) <span>设定cookie</span> </span>
+        <li> <span class="arguement"> cookie($name, $value = null, $expire = 0, $path = &#039;/&#039;, $domain = &#039;&#039;, $secure = false, $httpOnly = false) <span>设定cookie</span> </span>
             <div class="box">
                 <div class="arguement bottomBorder">name<span>string</span></div>
                 <div class="block">

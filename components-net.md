@@ -100,19 +100,32 @@ $str&nbsp;=&nbsp;&quot;5\r\nabcde\r\n1\r\nf0&quot;;
 echo&nbsp;of_base_com_net::dechunk($str);&nbsp;&nbsp;&nbsp;&nbsp;//结果&nbsp;abcdef,&nbsp;失败返回&nbsp;false</pre>
     </div>
     <h2 class="bottomBorder arguement">
-        of_base_com_net::cookie($isArr = true)
-        <span class="fontSize">辅助 request 设置读取请求站的cookie</span>
+        of_base_com_net::cookie($config, &amp;$cookie)
+        <span class="fontSize">设置读取请求站的cookie, 读取时返回cookie格式字符串, 否则返回null</span>
     </h2>
     <ul class="block">
         <li>
-            <div class="arguement bottomBorder">config<span>array *为必填项</span></div>
-            <pre class="block">{
+            <div class="arguement bottomBorder">config<span>array</span></div>
+            <pre class="block">cookie配置&nbsp;{
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;domain&quot;&nbsp;:*指定权限域名
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;path&quot;&nbsp;&nbsp;&nbsp;:*指定有效路径
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;&nbsp;&nbsp;:&nbsp;empty=读取有效cookie,&nbsp;字符串=设置cookie
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;value&quot;&nbsp;&nbsp;:&nbsp;null=删除name,&nbsp;字符串=设置name
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;expire&quot;&nbsp;:&nbsp;empty(默认)=不过期,&nbsp;value的过期时间格式
 &nbsp;&nbsp;&nbsp;&nbsp;&quot;encode&quot;&nbsp;:&nbsp;是否对value进行&nbsp;RFC&nbsp;1738&nbsp;编码,默认=true
+}</pre>
+        </li>
+        <li>
+            <div class="arguement bottomBorder">cookie<span>array|null</span></div>
+            <pre class="block">上下文cookie列表&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;反转的域名&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;有效路径&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cookie键&nbsp;:&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;value&quot;&nbsp;&nbsp;:&nbsp;cookie值
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;expire&quot;&nbsp;:&nbsp;过期时间戳
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }</pre>
         </li>
     </ul>

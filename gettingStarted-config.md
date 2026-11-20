@@ -112,7 +112,7 @@ return&nbsp;array(
         <pre>
 &lt;?php
 return&nbsp;array(
-&nbsp;&nbsp;&nbsp;&nbsp;//用__FILE__表示的站点根目录,&nbsp;修改substr的第二参数即可,&nbsp;null=通过磁盘遍历寻找(建议仅框架文件夹为链接时使用)
+&nbsp;&nbsp;&nbsp;&nbsp;//用__FILE__表示的站点根目录,&nbsp;修改substr的第三参数即可,&nbsp;null=通过磁盘遍历寻找(建议仅框架文件夹为链接时使用)
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;rootDir&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;strtr(substr(__FILE__,&nbsp;0,&nbsp;-22),&nbsp;&#039;\\&#039;,&nbsp;&#039;/&#039;),
 &nbsp;&nbsp;&nbsp;&nbsp;//域名到产品根目录地址,&nbsp;根路径为空字符串,&nbsp;null=尝试自动计算
 &nbsp;&nbsp;&nbsp;&nbsp;&#039;rootUrl&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;null,
@@ -281,6 +281,8 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;adapter&#039;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;files&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//禁止&nbsp;js&nbsp;读取&nbsp;session_id
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;httpOnly&#039;&nbsp;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;true,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//设置严格会话模式,&nbsp;true=当客户端指定的会话ID不存在时会替换新的
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;strictMode&#039;&nbsp;&nbsp;=&gt;&nbsp;true,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//正则匹配&quot;调度类名::方法名&quot;判断是否自动开启,&nbsp;默认&quot;&quot;=不自动开启,&nbsp;以&quot;@&quot;开头的字符串=正则匹配
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#039;autoStart&#039;&nbsp;&nbsp;&nbsp;=&gt;&nbsp;&#039;@^(?!(serv|of)(_|\b))@&#039;,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//最大生存时间(分钟)
@@ -324,7 +326,7 @@ return&nbsp;array(
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;...
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;ipList&quot;&nbsp;&nbsp;&nbsp;:&nbsp;验证IP列表,&nbsp;支持IP&nbsp;v4&nbsp;v6,&nbsp;字符串=指定配置路径(结构同数组),&nbsp;数组={
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;blocklist&quot;&nbsp;:o黑名单,&nbsp;在范围内会被拦截&nbsp;[
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;blocklist&quot;&nbsp;:o黑名单,&nbsp;在范围内会被拦截,&nbsp;优先级高于白名单&nbsp;[
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;字符串=为固定IP,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小IP,&nbsp;大IP]=IP范围,
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...

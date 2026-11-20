@@ -18,12 +18,12 @@
             <li>打开框架配置/include/of/config.php</li>
             <li>修改config键值为null <font color="red">目的是删除 demo 对框架的重写</font></li>
             <li>修改debug键值, <font color="red">生产环境一定要改为&quot;字符串&quot;密码, 防止生产环境敏感信息泄漏, <a href="FAQ-management">带密码访问控制台</a></font></li>
-            <li>修改db键值连接一个数据库</li>
+            <li>修改db键值连接一个数据库, 建议K-V使用非files方式</li>
             <li>根据实际需求开关 preloaded 中对应的模块</li>
             <li>删除/demo文件夹</li>
-            <li>若为<a href="FAQ-issue#scaling">分布式架构</a>, 将各节点/data文件夹挂载到同一个目录</li>
-            <li><font color="red">如没特殊需求, 以下三项可忽略</font></li>
-            <li>框架可放在任意路径下,也可以改名,这里我们确定在&quot;/include/of&quot;</li>
+            <li>若为<a href="FAQ-issue#scaling">分布式架构</a>, 将各节点/data文件夹挂载到同一个共享目录</li>
+            <li><font color="red">如没特殊需求, 以下项可忽略</font></li>
+            <li>框架可放在任意路径下, 如果改名, 需同步修改ofDir键值, 这里我们确定在&quot;/include/of&quot;</li>
             <li>修改配置ofDir为&quot;/include/of&quot;, 修改rootDir键值为strtr(substr(__FILE__, 0, -22), &#039;\\&#039;, &#039;/&#039;) <font color="red">目的是定义磁盘根路径到 &quot;/include/of&quot;</font></li>
             <li>修改rootUrl键值 <font color="red">若rootDir为挂载路径, 将导致rootUrl自动计算出错, 此时需要指定</font></li>
         </ol>
@@ -31,7 +31,7 @@
         <ol>
             <li>URL格式可以通过系统入口定制<br>
                 如: /index.php?c=控制类&amp;a=方法名 或 /index.php/控制类/方法名 等</li>
-            <li>CLI模式可以通过&quot;$GLOBALS键值:url编码&quot;来设置超全局变量 <font color="red">可通过 _TZ指定时区, _IP指定IP, _RL指定ROOT_URL</font><br>
+            <li>CLI模式可以通过&quot;$GLOBALS键值:url编码&quot;来设置超全局变量 <font color="red">可通过 _TZ指定时区, _IP指定服务器IP, _RL指定ROOT_URL</font><br>
                 如: php /index.php &quot;_TZ:Europe/London&quot; &quot;get:c=demo_index&amp;a=index&quot; &quot;post:test=demo&quot; 设置$GLOBALS[&#039;_GET&#039;] 和 $GLOBALS[&#039;_POST&#039;]值</li>
         </ol>
         <h4 class="arguement">框架升级</h4>

@@ -104,7 +104,7 @@ of_base_com_net::request(URL);</pre>
     <div class="block">
         <ol>
             <li>配置多个系统副本, OF_DATA目录共享, <a href="gettingStarted-config#ofConfig">配置 &quot;_of.nodeName&quot; 区分不同副本</a></li>
-            <li>将所有 <a href="components-kv">kv 配置成非files模式</a>, 如redis分布式模式, 注意 default 和 _ofSelf 有默认配置</li>
+            <li>将所有 <a href="components-kv">kv 配置成非files模式</a>, 如redis分布式模式, 注意 default 和 _ofSelf 有默认配置, <font color="red">注意: &quot;_ofSelf&quot;为框架是使用, 不同系统不能共用存储</font></li>
             <li>切换数据锁, 如<a href="components-data#lock">配置 _of.com.data.lock 挂载多个磁盘</a></li>
             <li>使用分布式数据库, 如<a href="gettingStarted-deploy#db">TIDB</a></li>
             <li>消息队列使用非MySQL方式, 如<a href="components-mq">redis方式</a></li>

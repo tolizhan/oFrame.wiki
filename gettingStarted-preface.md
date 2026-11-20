@@ -7,7 +7,7 @@
     </h2>
     <ul class="block">
         <li>orange-framework 是模块化轻量级php框架, 简称 OF</li>
-        <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/thought.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.5.x</a></li>
+        <li>框架本身是套<a href="https://raw.githubusercontent.com/wiki/tolizhan/oFrame/resource/att/thought.pps">解决方案</a>, 兼容全浏览器及<a href="FAQ-namespace">php5.2~8.6.x</a></li>
         <li>它基于MVCS, 同时<a href="FAQ-architect">支持多种架构模式</a></li>
         <li>它拥有简洁的<a href="helpManual-controller#work">开发方式</a>, 简单的<a href="gettingStarted-htmlTpl">模板引擎</a></li>
         <li>它支持原生的<a href="components-timer">异步操作</a>, 分布式<a href="components-mq">消息队列</a></li>

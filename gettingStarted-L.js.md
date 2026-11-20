@@ -46,7 +46,7 @@ L.ajax({&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 L.ajax(&#039;&#039;,&nbsp;{&#039;get&#039;&nbsp;:&nbsp;{&#039;c&#039;&nbsp;:&nbsp;5},&nbsp;&#039;post&#039;&nbsp;:&nbsp;{&#039;a&#039;&nbsp;:&nbsp;6}},&nbsp;function(data){&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//方式二
 &nbsp;&nbsp;&nbsp;&nbsp;alert(data);
 })
-alert(await&nbsp;L.ajax(xxx)&nbsp;+&nbsp;&#039;&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//方式三</pre>
+alert(await&nbsp;L.ajax(xxx)&nbsp;+&nbsp;&#039;&#039;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//方式三,&nbsp;失败为&quot;&quot;</pre>
     </div>
     <h2 class="bottomBorder"> L.browser </h2>
     <div class="block"> 判断浏览器类型(IE, chrome, friefox)及版本
